@@ -172,3 +172,38 @@ Technical notes may use elastic.co/docs and elastic.co/guide. Where the current 
 - `python3 .github/scripts/check-readme-counts.py --check`
 - `python3 .github/scripts/check-internal-links.py`
 - `bash .github/scripts/validate-frontmatter.sh`
+
+## Q-006: SRE and reliability topic page - link the postmortems, interviews and troubleshooting guides
+
+- status: approved
+- added: 2026-11-24
+- source: Search Console, last 28 days: /topics/sre-and-reliability has 690 impressions, position 9.2, 0 clicks
+- allow: `topics/sre-and-reliability.md`
+
+### Spec
+
+`topics/sre-and-reliability.md` is a hub page, and its Learn, Compare, Reference, Build and Certify sections link none of the five postmortem study guides, the SRE interview guide, the SRE playlist or the CI/CD and Terraform troubleshooting guides, although the page's own mermaid flow has a "Postmortem + action items" step. Add the missing links and a short reading order; change nothing else on the page (the SLO/mermaid intro, Certify and Roadmap sections stay as they are).
+
+Covered elsewhere: resources/playlist-sre-1hour.md (a one-hour SRE reading order that already lists the CrowdStrike postmortem under "Postmortem case studies for context"), resources/certification-roadmap-devops-sre.md (career-track cert roadmap, already linked from the page's Roadmap section), resources/interview-prep/sre-interview.md (SRE interview questions, not linked from the topic page), resources/troubleshooting/cicd-pipeline-troubleshooting.md and resources/troubleshooting/terraform-state-and-drift-troubleshooting.md (not in the page's troubleshooting line), resources/postmortem-aws-s3-2017.md, resources/postmortem-cloudflare-regex-2019.md, resources/postmortem-gcp-networking-2019.md, resources/postmortem-crowdstrike-2024.md, resources/postmortem-aws-dynamodb-dns-2025.md (the five postmortem guides), exams/gcp/cloud-devops-engineer/notes/sre-and-monitoring.md (SRE notes for one cert). This item adds only the topic-page links and ordering; it writes no new teaching content.
+
+Lines the item builds on (the files have them exactly so):
+> topics/sre-and-reliability.md:43: ## Reference
+> topics/sre-and-reliability.md:49: - [Troubleshooting: AWS](../resources/troubleshooting/aws-troubleshooting.md), [Azure](../resources/troubleshooting/azure-troubleshooting.md), [GCP](../resources/troubleshooting/gcp-troubleshooting.md), [Kubernetes](../resources/troubleshooting/kubernetes-troubleshooting.md)
+> topics/sre-and-reliability.md:53: ## Build
+
+Changes:
+- Append to line 49's list (same bullet, same style) links to `../resources/troubleshooting/cicd-pipeline-troubleshooting.md` and `../resources/troubleshooting/terraform-state-and-drift-troubleshooting.md`.
+- Insert a new `## Learn from real incidents` section between Reference and Build, one bullet per postmortem guide with a one-clause description taken from that guide's own opening lines (read each file first; do not add facts the guide lacks): `../resources/postmortem-aws-s3-2017.md`, `../resources/postmortem-cloudflare-regex-2019.md`, `../resources/postmortem-gcp-networking-2019.md`, `../resources/postmortem-crowdstrike-2024.md`, `../resources/postmortem-aws-dynamodb-dns-2025.md`.
+- Insert a `## Prepare and practise` section before Certify (after Build) linking `../resources/interview-prep/sre-interview.md` and `../resources/playlist-sre-1hour.md`, one clause each.
+- Keep the `---` separators between sections, as the page has them.
+
+### Done when
+
+- `grep -qF 'postmortem-crowdstrike-2024.md' topics/sre-and-reliability.md`
+- `grep -qF 'postmortem-aws-dynamodb-dns-2025.md' topics/sre-and-reliability.md`
+- `grep -qF 'interview-prep/sre-interview.md' topics/sre-and-reliability.md`
+- `grep -qF 'cicd-pipeline-troubleshooting.md' topics/sre-and-reliability.md`
+- `grep -qF 'terraform-state-and-drift-troubleshooting.md' topics/sre-and-reliability.md`
+- `grep -qF '## Learn from real incidents' topics/sre-and-reliability.md`
+- `python3 .github/scripts/check-internal-links.py`
+- `bash .github/scripts/validate-frontmatter.sh`
