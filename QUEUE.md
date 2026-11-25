@@ -207,3 +207,53 @@ Changes:
 - `grep -qF '## Learn from real incidents' topics/sre-and-reliability.md`
 - `python3 .github/scripts/check-internal-links.py`
 - `bash .github/scripts/validate-frontmatter.sh`
+
+## Q-007: AZ-400 guide - retirement notice and Microsoft's current five skill areas
+
+- status: approved
+- added: 2026-11-25
+- source: TODO.md "Rewrites that wait on new outlines" (AZ-400 updated 07-27, "next: restructure AZ-305/AZ-400 against current outlines"); also docs/content-gaps-2026-11-25.md wave 1 item 1
+- allow: `exams/azure/az-400/README.md`, `exams/azure/az-400/fact-sheet.md`, `docs/certs.json`
+
+### Spec
+
+Microsoft's AZ-400 study guide (https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-400, read 2026-11-25) says: "This certification, related exam, and renewal assessments will be retired on February 1, 2027." The exam page (https://learn.microsoft.com/en-us/credentials/certifications/exams/az-400/) carries the same date. The study guide's "Skills measured as of July 27, 2026" has five skill areas; the guide's README lists ten numbered domains. Fix the AZ-400 half of the TODO line only (not AZ-305), with the smallest change that makes the guide right; do not deepen or rewrite the notes.
+
+Covered elsewhere: exams/azure/az-400/README.md (ten older domain headings with objective bullets), exams/azure/az-400/fact-sheet.md (six older "Domain N" headings with weights), resources/certification-roadmap-devops-sre.md (an AZ-400 domain breakdown with older weights), resources/practice-questions/azure-devops-engineer-az-400.md (a five-area table with older weights), docs/content-gaps-2026-11-25.md (the review that found the retirement and the domain mismatch; not a reader-facing guide). A `git grep` for 'AZ-401', 'Agentic DevOps' and '2027-02-01' found them only in that review. This item adds the retirement notice and the current skill areas to the exam guide itself; the roadmap and practice-question pages are out of scope.
+
+Lines the item builds on (the files have them exactly so):
+> exams/azure/az-400/README.md:1: # Microsoft DevOps Engineer Expert (AZ-400)
+> exams/azure/az-400/README.md:3: ## Exam Overview
+> exams/azure/az-400/README.md:16: ## Exam Domains
+> exams/azure/az-400/README.md:18: ### 1. Configure Processes and Communications (10-15%)
+> exams/azure/az-400/README.md:156: ### 10. Implement Continuous Feedback (10-15%)
+> exams/azure/az-400/fact-sheet.md:2: last-updated: 2026-05-03
+> exams/azure/az-400/fact-sheet.md:5: # Azure AZ-400 DevOps Engineer Expert - Comprehensive Fact Sheet
+> exams/azure/az-400/fact-sheet.md:23: ## Domain 1: DevOps Strategy and Transformation (10-15%)
+
+Changes:
+- `fact-sheet.md`: add `exam-retires: 2027-02-01` to the frontmatter. Leave `last-updated` unchanged (the sheet is not being re-verified). Under the H1 add a short notice: the certification, exam and renewal assessments retire on February 1, 2027 (link the study guide), and the "Domain N" sections below follow an older outline; link the README's skill areas.
+- `README.md`: keep the H1 unchanged (build-certs-index.py reads "retired" in the H1 as already retired, and the exam is still live). Above `## Exam Overview` add a notice with the date written "February 1, 2027", saying that after it the certification can no longer be earned or renewed (exam page). Link Microsoft's announcement that the notice itself links (https://techcommunity.microsoft.com/blog/skills-hub-blog/new-microsoft-certified-agentic-devops-engineer-expert/4528356) and the AZ-401 study guide (https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-401, titled "Designing and Implementing Microsoft Agentic DevOps Solutions"). State no AZ-401 availability date or status: that study guide shows none.
+- `README.md`: replace everything under `## Exam Domains` up to, not including, the closing "Remember:" line with the study guide's five areas, each as a `###` heading in exactly this text, with a plain hyphen in the weights:
+  - `### Design and implement processes and communications (10-15%)`: traceability and flow of work; metrics and queries for DevOps; collaboration and communication.
+  - `### Design and implement a source control strategy (10-15%)`: branching strategies; configure and manage repositories.
+  - `### Design and implement build and release pipelines (50-55%)`: package management strategy; testing strategy for pipelines; pipelines; deployments; infrastructure as code; maintain pipelines.
+  - `### Develop a security and compliance plan (10-15%)`: authentication and authorization methods; managing sensitive information in automation; security and compliance scanning.
+  - `### Implement an instrumentation strategy (5-10%)`: monitoring for a DevOps environment; analyze metrics from instrumentation.
+  Fetch the study guide and use its subsection names and objective bullets under each heading. Say "Skills measured as of July 27, 2026" and link the study guide.
+- Do not change the exam-details bullets (duration, questions, cost, prerequisites): they are outside this item.
+- Run `python3 .github/scripts/build-certs-index.py` so `docs/certs.json` records the retirement date.
+
+### Done when
+
+- `grep -qF 'exam-retires: 2027-02-01' exams/azure/az-400/fact-sheet.md`
+- `grep -qF 'February 1, 2027' exams/azure/az-400/README.md`
+- `grep -qF 'February 1, 2027' exams/azure/az-400/fact-sheet.md`
+- `grep -qF 'Design and implement build and release pipelines (50-55%)' exams/azure/az-400/README.md`
+- `grep -qF 'study-guides/az-401' exams/azure/az-400/README.md`
+- `grep -qF '"exam_retires": "2027-02-01"' docs/certs.json`
+- `python3 .github/scripts/build-certs-index.py --check`
+- `python3 .github/scripts/build-provider-indexes.py --check`
+- `python3 .github/scripts/build-flashcards.py --check`
+- `python3 .github/scripts/check-internal-links.py`
+- `bash .github/scripts/validate-frontmatter.sh`
