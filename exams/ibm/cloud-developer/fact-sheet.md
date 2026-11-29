@@ -104,6 +104,9 @@ last-updated: 2026-11-22
 - **[📖 Database Connection Best Practices](https://cloud.ibm.com/docs/databases-for-postgresql?topic=databases-for-postgresql-connection-strings)**
 
 ### 4. AI and Watson Services Integration (15%)
+
+> **Renamed (read 2026-11-29):** Watson Studio is now watsonx.ai Studio and Watson Machine Learning is now watsonx.ai Runtime ([IBM watsonx FAQ](https://www.ibm.com/docs/en/SSYOK8/wsj/getting-started/faq.html)); Watson Assistant is now watsonx Assistant ([IBM docs](https://cloud.ibm.com/docs/watson-assistant?topic=watson-assistant-getting-started)).
+
 - Watson Assistant integration
 - Watson Discovery API
 - Watson Natural Language Understanding

@@ -513,7 +513,11 @@ useRedis().catch(console.error);
 
 ## Watson AI Services
 
+> **Renamed services (read 2026-11-29).** These notes keep the Watson names the retired exam used. Today: Watson Assistant is **watsonx Assistant** ([IBM docs: Getting started with watsonx Assistant](https://cloud.ibm.com/docs/watson-assistant?topic=watson-assistant-getting-started)); "The Watson Studio service is now named watsonx.ai Studio" and "The Watson Machine Learning service is now named watsonx.ai Runtime" ([IBM watsonx FAQ](https://www.ibm.com/docs/en/SSYOK8/wsj/getting-started/faq.html)). Natural Language Understanding, Speech to Text, Text to Speech and Discovery still carry the Watson name. Code samples and SDK packages (`ibm-watson`) still use the old names.
+
 ### Watson Assistant
+
+> **Renamed service.** Now **watsonx Assistant** ([IBM docs: Getting started with watsonx Assistant](https://cloud.ibm.com/docs/watson-assistant?topic=watson-assistant-getting-started), read 2026-11-29); the `ibm-watson` SDK and the console button still say Watson Assistant.
 
 ```javascript
 // watson-assistant.js

@@ -192,6 +192,9 @@ The IBM Cloud Advocate certification validates foundational knowledge of IBM Clo
 ### 6. AI, Machine Learning, and Data Analytics (12%)
 
 #### Watson AI Services
+
+> **Renamed (read 2026-11-29):** Watson Studio is now watsonx.ai Studio and Watson Machine Learning is now watsonx.ai Runtime ([IBM watsonx FAQ](https://www.ibm.com/docs/en/SSYOK8/wsj/getting-started/faq.html)); Watson Assistant is now watsonx Assistant ([IBM docs](https://cloud.ibm.com/docs/watson-assistant?topic=watson-assistant-getting-started)).
+
 - **Watson Studio**
   - Data science and ML platform
   - Jupyter notebooks

@@ -330,7 +330,7 @@ last-updated: 2026-11-22
 - Event Streams (Kafka) for event ingestion
 - Cloudant for storing processed data
 - Object Storage for raw data archival
-- Watson IoT Platform for device management
+- Watson IoT Platform for device management  (retired: IBM told customers it would "sunset the Watson IoT Platform service on IBM Cloud effective December 1st, 2023 without a direct replacement", per the customer email quoted by [The Register, 2022-11-15](https://www.theregister.com/2022/11/15/ibm_set_to_retire_watson/); a new design needs another device-management service)
 - Time Series Database for metrics
 - Grafana for visualization
 - API Connect for external API access
