@@ -40,9 +40,9 @@ What the exam wants is the reasoning: the Host Map answers "which hosts in this 
 
 ## Using metrics
 
-### Metrics Explorer and the Metrics Summary
+### Metrics Explorer and the Metrics Catalog
 
-The **Metrics Summary** page lists the metrics Datadog has received, with their type, unit, the tags they carry and how many timeseries they produce. It is where you check that a custom metric arrived and how it is tagged. The **Metrics Explorer** lets you graph a metric quickly by choosing the aggregation, the scope and the grouping, without building a dashboard.
+The **Metrics Catalog** page lists the metrics Datadog has received, with their type, unit, the tags they carry and how many timeseries they produce. It is where you check that a custom metric arrived and how it is tagged. The **Metrics Explorer** lets you graph a metric quickly by choosing the aggregation, the scope and the grouping, without building a dashboard.
 
 ### The query editor
 
@@ -179,7 +179,7 @@ A short example shows how the pieces connect. A team tags every host with `env`,
 - **Group by** - a control or query clause that splits data into separate groups by a tag.
 - **Fill** - the Host Map setting that chooses the metric shown as hexagon color.
 - **Size** - the Host Map setting that chooses the metric shown as hexagon size.
-- **Metrics Summary** - the page that lists received metrics with their type, tags and timeseries counts.
+- **Metrics Catalog** - the page that lists received metrics with their type, tags and timeseries counts.
 - **Metrics Explorer** - the page for quickly graphing a metric with chosen aggregation and scope.
 - **Scope** - the part of a query, in braces, that selects data by tag.
 - **Function** - a transformation applied to a metric query, such as rate, rollup or timeshift.

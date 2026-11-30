@@ -108,7 +108,7 @@ A pragmatic habit: build a search one pipe at a time. Run the search, look at th
 index=web | table _time, host, status, uri
 ```
 
-It discards other fields from the *display*. Use it to tidy results for reading or exporting. Commas between field names are optional, and wildcards work (`table *`). Be careful about one thing: `table` is a transforming-style display command that ends the event view, so later commands that need other fields will not have them.
+It discards other fields from the *display*. Use it to tidy results for reading or exporting. Commas between field names are optional, and wildcards work (`table *`). Be careful about one thing: only the fields you name survive `table`, so later commands that need other fields will not have them.
 
 ### rename
 

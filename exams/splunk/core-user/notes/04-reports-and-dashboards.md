@@ -118,7 +118,7 @@ There are two natural starting points.
 
 **From the Dashboards page.** Choose **Dashboards** in the app navigation, then **Create New Dashboard**. You give it a title and permissions, choose the builder, and then add panels.
 
-The distinction between a panel based on an **inline search** and a panel that **references a report** is subtle and good exam material. A panel with an inline search is its own copy: changes to the original search do not affect it. A panel that points at a report picks up the report's search, so editing the report updates the panel, and changing the report's permissions can change who sees the panel's data.
+The distinction between a panel based on an **inline search** and a panel that **references a report** is subtle and good exam material. A panel with an inline search is its own copy: changes to the original search do not affect it. A panel that points at a report runs the report's search, so changing the report's permissions can change who sees the panel's data. Changes to the report's visualization are not passed to the panel automatically; you change the panel's visualization in the dashboard editor.
 
 ---
 
@@ -126,7 +126,7 @@ The distinction between a panel based on an **inline search** and a panel that *
 
 From the Reports page, open a report's **Edit** menu or use **Add to Dashboard** after saving. Choose the dashboard and a panel title. In the dashboard editor you can also select **Add Panel** and then **New from Report**, choosing a saved report from the list.
 
-Whatever route you use, notice that the panel's contents follow the report's visualization settings. A report saved as a pie chart appears as a pie chart. If you want the same search drawn differently on a dashboard, you either save a second report or switch the panel's visualization in the dashboard editor.
+Whatever route you use, notice that a new panel starts from the report's visualization settings. A report saved as a pie chart appears as a pie chart. If you want the same search drawn differently on a dashboard, you either save a second report or switch the panel's visualization in the dashboard editor.
 
 ---
 

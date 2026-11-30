@@ -118,7 +118,7 @@ Host Map (data visualization and utilization),"a view that draws each host as a 
 Group by (data visualization and utilization),a control or query clause that splits data into separate groups by a tag.,"notes,data-visualization-and-utilization"
 Fill (data visualization and utilization),the Host Map setting that chooses the metric shown as hexagon color.,"notes,data-visualization-and-utilization"
 Size (data visualization and utilization),the Host Map setting that chooses the metric shown as hexagon size.,"notes,data-visualization-and-utilization"
-Metrics Summary (data visualization and utilization),"the page that lists received metrics with their type, tags and timeseries counts.","notes,data-visualization-and-utilization"
+Metrics Catalog (data visualization and utilization),"the page that lists received metrics with their type, tags and timeseries counts.","notes,data-visualization-and-utilization"
 Metrics Explorer (data visualization and utilization),the page for quickly graphing a metric with chosen aggregation and scope.,"notes,data-visualization-and-utilization"
 Scope (data visualization and utilization),"the part of a query, in braces, that selects data by tag.","notes,data-visualization-and-utilization"
 Function (data visualization and utilization),"a transformation applied to a metric query, such as rate, rollup or timeshift.","notes,data-visualization-and-utilization"

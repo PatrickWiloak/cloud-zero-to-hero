@@ -146,16 +146,16 @@ Your first hour with a new Agent follows a pattern: install, confirm the service
 
 Every host in Datadog is identified by a **hostname**, and that name matters a great deal: it is the key that ties together metrics, logs, traces, tags and integrations from the same machine, and it is how the host is billed and listed. If a host's name changes or differs between data sources, you can end up with the same machine appearing twice.
 
-The Agent decides its hostname by trying sources in a fixed **order of precedence**, using the first that gives an answer. In broad strokes:
+The Agent collects several candidate names (run `datadog-agent status` to see them) and picks one by trying these rules **in order**, taking the first that matches:
 
-1. A hostname **you set explicitly** in configuration (the `hostname` setting or the `DD_HOSTNAME` variable). This always wins, which is why it is the safe way to fix a naming problem.
-2. A hostname read from a **file**, when that option is configured.
-3. The name given by a **container environment or a cloud provider** when the Agent runs in one, so that a cloud instance is matched with the cloud integration's view of it.
-4. The **operating system's** hostname, or its fully qualified domain name.
+1. **`agent-hostname`**: a hostname you set explicitly in the Agent configuration (the `hostname` setting or `DD_HOSTNAME`), unless it starts with `ip-` or `domu`. This is the safe way to fix a naming problem.
+2. **`hostname`** (`hostname -f` on Linux): the DNS hostname, if it is not an EC2 default such as `ip-192-0-0-1`.
+3. **`instance-id`**: the EC2 instance ID, if the Agent can reach the EC2 metadata endpoint.
+4. **`hostname`** again as a fallback, even if it is an EC2 default.
 
-The exact order, and the detail for each environment, is in the docs page **Canonical Hostnames** (named in the 2022 exam guide's study list; Agent hostname is still a domain 2 subdomain). Read it before you book, as the order has special cases for containers and cloud providers. The idea to retain is "explicit setting first, then environment-supplied names, then the operating system".
+If a name is a common non-unique one such as `localhost.localdomain`, that rule fails and the next is tried. The other names are not thrown away: Datadog keeps them as **aliases** of the chosen host, visible in the Infrastructure List's inspect panel. The idea to retain is "explicit setting first, then DNS name, then cloud instance ID".
 
-A **canonical hostname** is the one name the Agent settles on. Datadog applies some rules to make it a good identifier: names are lowercased, and certain generic names such as `localhost` are not accepted as the canonical name. Check what the Agent decided with:
+A **canonical hostname** is the one name the Agent settles on. Generic names such as `localhost` are not accepted as the canonical name. Check what the Agent decided with:
 
 ```bash
 sudo datadog-agent hostname

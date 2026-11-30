@@ -25,5 +25,6 @@ Three weeks at 4 to 6 hours per week. The guide gives no weights, so the plan sp
 
 - [ ] Read note 05 and run `status`, `configcheck`, `check` and read the log
 - [ ] Read note 06 and build a dashboard with a template variable and a multi-alert monitor
+- [ ] Take the [32 practice questions](../../../resources/practice-questions/datadog-fundamentals.md) and re-read notes for misses
 - [ ] Re-read [scenarios](./scenarios.md) and [strategy](./strategy.md)
 - [ ] Re-read every doc page the exam guide names under Documentation

@@ -194,7 +194,7 @@ The same setting can be given in several places. The rule of thumb is that **env
 
 **An integration shows no metrics.** Run `status` to see if the check is listed. If missing, check that `conf.yaml` (not just the example) exists in the right directory and that YAML parses; use `configcheck`. If listed with an error, read it and run `check <name>` for the detail. If it runs clean but returns nothing, the technology may need permission for the monitoring user.
 
-**Custom metrics from an application never arrive.** In `status`, check the DogStatsD section for received counts. If zero, the application is not reaching the Agent: verify the address and the UDP port, and in containers verify the app is not pointing at its own `localhost`. If counts rise but the metric is missing in the web interface, check the metric name and tags in the Metrics Summary.
+**Custom metrics from an application never arrive.** In `status`, check the DogStatsD section for received counts. If zero, the application is not reaching the Agent: verify the address and the UDP port, and in containers verify the app is not pointing at its own `localhost`. If counts rise but the metric is missing in the web interface, check the metric name and tags in the Metrics Catalog.
 
 **Everything stopped after a config edit.** Read the end of `agent.log`, find the parse error, restore the backed-up file and restart.
 

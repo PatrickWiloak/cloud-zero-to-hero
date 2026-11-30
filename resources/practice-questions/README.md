@@ -1,12 +1,12 @@
 ---
-last-updated: 2026-08-09
+last-updated: 2026-11-30
 ---
 
 # Practice Questions
 
 Scenario-based practice question banks, one per certification. Every bank follows the house format: a short scenario, four options, and a collapsible answer with a "why" that also explains the distractors. See [template.md](./template.md) for the format and [CONTRIBUTING.md](../../CONTRIBUTING.md) for how to add one.
 
-**Coverage: 151 of 151 cert directories.** Counts and this index are derived from `docs/certs.json`; do not edit the tables by hand expecting them to stick, regenerate instead.
+**Coverage: 158 banks across the four sites.** No script builds this index: add a line here when you add a bank.
 
 > These banks are original scenario questions for study. They contain no verbatim vendor exam content.
 
@@ -239,6 +239,10 @@ Scenario-based practice question banks, one per certification. Every bank follow
 
 - [CCSK v5 - Certificate of Cloud Security Knowledge](https://security.noblerworks.com/resources/practice-questions/cloud-security-alliance-ccsk/)
 
+### Datadog (1)
+
+- [Datadog Fundamentals](./datadog-fundamentals.md)
+
 ### Offensive Security (1)
 
 - [Offensive Security Certified Professional (OSCP / PEN-200)](https://security.noblerworks.com/resources/practice-questions/offensive-security-oscp-pen-200/)
@@ -250,6 +254,10 @@ Scenario-based practice question banks, one per certification. Every bank follow
 ### ServiceNow (1)
 
 - [ServiceNow Certified System Administrator (CSA)](./servicenow-csa.md)
+
+### Splunk (1)
+
+- [Splunk Core Certified User](./splunk-core-user.md)
 
 ### VMware (1)
 

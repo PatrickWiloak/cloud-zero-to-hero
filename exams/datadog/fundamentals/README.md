@@ -53,6 +53,7 @@ Schedule in the [practice plan](./practice-plan.md). Reasoning traps are in [sce
 - **[📖 Datadog Fundamentals exam guide (PDF)](https://www.datadoghq.com/pdf/datadog-fundamentals-exam-guide-aug-2026.pdf)** - the outline this guide follows (August 2026 edition)
 - **[📖 Datadog documentation](https://docs.datadoghq.com/)** - the primary source
 - **[📖 Datadog Learning Center](https://learn.datadoghq.com/)** - courses named in the exam guide (some pages need an account)
+- [Practice questions](../../../resources/practice-questions/datadog-fundamentals.md) - 32 original questions in this repo
 
 Datadog offers a free trial; check its current terms for hands-on practice.
 

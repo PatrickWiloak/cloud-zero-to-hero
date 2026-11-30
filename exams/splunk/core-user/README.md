@@ -53,6 +53,7 @@ Schedule in the [practice plan](./practice-plan.md). Common mistakes are in [sce
 - **[📖 Test blueprint (PDF)](https://www.splunk.com/en_us/pdfs/training/splunk-test-blueprint-user.pdf)** - the domains and weights this guide follows
 - **[📖 Splunk Search Tutorial](https://docs.splunk.com/Documentation/Splunk/latest/SearchTutorial/WelcometotheSearchTutorial)** - hands-on walk-through with sample data
 - **[📖 Splunk Search Reference](https://docs.splunk.com/Documentation/Splunk/latest/SearchReference/WhatsInThisManual)** - every command
+- [Practice questions](../../../resources/practice-questions/splunk-core-user.md) - 33 original questions in this repo
 
 A free way to practice is a Splunk Enterprise trial installed locally or a Splunk Cloud trial; check Splunk's current download page for terms.
 

@@ -24,5 +24,6 @@ Three weeks at 4 to 6 hours per week. Searching, fields and the search language 
 
 - [ ] Read note 05 and create a small CSV lookup, a definition and an automatic lookup
 - [ ] Read note 06 and create a scheduled alert with throttling
+- [ ] Take the [33 practice questions](../../../resources/practice-questions/splunk-core-user.md) and re-read notes for misses
 - [ ] Re-read [scenarios](./scenarios.md) and [strategy](./strategy.md)
 - [ ] Re-read the blueprint line by line and mark any line you cannot explain aloud
