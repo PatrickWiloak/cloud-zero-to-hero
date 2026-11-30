@@ -52,6 +52,7 @@ If you want exam coverage, head back to the [Study Hub](../../STUDY-HUB.md).
 | [Multi-account strategy and landing zones](./multi-account-and-landing-zones.md) | One account has stopped being enough |
 | [Well-Architected explained](./well-architected-explained.md) | You want the shared checklist behind every provider's architecture advice |
 | [Cloud cost basics](./cloud-cost-basics.md) | The bill went up and nobody decided to spend more |
+| [Cloud egress and data transfer costs](./cloud-egress-and-data-transfer-costs.md) | The transfer line on your bill is bigger than the compute line |
 
 ## ☸️ Containers and Orchestration
 

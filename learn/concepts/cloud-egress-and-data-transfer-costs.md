@@ -1,5 +1,5 @@
 ---
-last-updated: 2026-11-13
+last-updated: 2026-11-30
 difficulty: intermediate
 reading-time: 9 min
 ---
@@ -60,17 +60,19 @@ The common tiers, from cheapest to most expensive in general:
 
 The shape is the same everywhere. The details are not.
 
-- **AWS** bills data transfer between availability zones in the same region. Traffic between zones is charged in each direction, so a request-and-response pair pays twice. Traffic within one zone over private IPs is not charged. See the AWS architecture blog on data transfer costs for worked patterns.
+- **AWS** bills data transfer between availability zones in the same region. Traffic between zones is charged in each direction, so a request-and-response pair pays twice (the EC2 pricing page lists cross-zone transfer as charged "in each direction"). Traffic within one zone over private IPs is not charged. Some managed paths are exceptions: the AWS architecture blog notes that RDS Multi-AZ replication between primary and standby carries no extra transfer charge.
 - **Google Cloud** does not charge for egress within the same zone over internal IPs, but does charge for traffic between zones in a region and between regions. Internet egress price depends on the **Network Service Tier** you pick: Premium (traffic rides Google's backbone as far as possible) or Standard (traffic exits to the public internet closer to the source).
-- **Azure** bills outbound internet data and inter-region transfer. Inbound is free. Check the bandwidth pricing page for how traffic between availability zones is treated, because that has been the most changeable row.
+- **Azure** bills outbound internet data and inter-region transfer. As of 2026-11-30 the bandwidth pricing page lists inbound transfer and transfer within the same availability zone as free. Check that page for how traffic between availability zones is treated, because that has been the most changeable row.
 
 **[📖 AWS: Overview of data transfer costs for common architectures](https://aws.amazon.com/blogs/architecture/overview-of-data-transfer-costs-for-common-architectures/)** - the clearest official walk through which hops are billed and which are not
+
+**[📖 AWS: Amazon EC2 On-Demand pricing (Data Transfer section)](https://aws.amazon.com/ec2/pricing/on-demand/)** - the cross-zone and cross-region transfer rules for EC2 and related services
 
 **[📖 Google Cloud: VPC network pricing](https://cloud.google.com/vpc/network-pricing)** - the full table of same-zone, cross-zone, cross-region and internet rules
 
 **[📖 Google Cloud: Network Service Tiers overview](https://cloud.google.com/network-tiers/docs/overview)** - Premium versus Standard and what each means for routing
 
-**[📖 Azure: Bandwidth pricing](https://azure.microsoft.com/en-us/pricing/details/bandwidth/)** - inbound, outbound and inter-region rules by zone
+**[📖 Azure: Bandwidth pricing](https://azure.microsoft.com/en-us/pricing/details/bandwidth/)** - inbound, same-zone, inter-region and internet egress rules, priced by source continent
 
 ## A worked example: finding the hidden hops
 
@@ -136,7 +138,13 @@ This flowchart shows the order of questions to ask when a transfer crosses a bou
 
 ## Leaving a provider
 
-Moving all your data out of a provider is egress like any other, so a large migration can be a large line item. If you are planning one, estimate the transfer volume early and check each vendor's current pricing and terms page. Do not assume any fee will be reduced. See the [cloud-to-cloud migration guide](../../resources/migration-guides/cloud-to-cloud.md).
+Moving all your data out of a provider is egress like any other, so a large migration can be a large line item. In 2024 AWS, Google Cloud and Azure each announced a way to waive internet egress fees for customers moving their data off the platform. The waivers come with conditions (for example, a support request or application first, and on Azure, cancelling your subscriptions within a time limit), and they do not cover ordinary day-to-day egress. Estimate the transfer volume early and read each vendor's current terms before you count on a waiver. See the [cloud-to-cloud migration guide](../../resources/migration-guides/cloud-to-cloud.md).
+
+**[📖 AWS: Free data transfer out to internet when moving out of AWS](https://aws.amazon.com/blogs/aws/free-data-transfer-out-to-internet-when-moving-out-of-aws/)** - the AWS announcement and how to request it
+
+**[📖 Google Cloud: Eliminating data transfer fees when migrating off Google Cloud](https://cloud.google.com/blog/products/networking/eliminating-data-transfer-fees-when-migrating-off-google-cloud)** - the Google Cloud announcement and its conditions
+
+**[📖 Azure: Free data transfer out to internet when leaving Azure](https://azure.microsoft.com/updates/now-available-free-data-transfer-out-to-internet-when-leaving-azure/)** - the Azure update and its process
 
 ## How to see your own transfer costs
 
