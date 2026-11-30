@@ -19,8 +19,8 @@ Working task list for **cloud-zero-to-hero** (Cloud Zero to Hero, https://cloud.
 
 ## README refresh (2026-11-24)
 - [ ] 2026-11-24 Same stale gitGood promo (13 banks/608 Q, 1,950+, $64/yr; live is 49 exams, 3,500+, $48/yr) is in the data-, security- and ai-zero-to-hero READMEs + home.md; port this repo's 11-24 wording.
-- [ ] 2026-11-24 Pat: upload `assets/brand/social-preview-1280x640.png` as the GitHub social preview (Settings > General; API can't set it).
-- [ ] 2026-11-24 Pat: post the Cloud Zero to Hero LinkedIn draft (in the 11-24 session; link cloud.noblerworks.com).
+- [x] 2026-11-24 Pat: upload `assets/brand/social-preview-1280x640.png` as the GitHub social preview (Settings > General; API can't set it). ✅ 2026-11-30 already set: GraphQL usesCustomOpenGraphImage=true.
+- [x] 2026-11-24 Pat: post the Cloud Zero to Hero LinkedIn draft (in the 11-24 session; link cloud.noblerworks.com). ✅ 2026-11-30 suggestion, not a to-do (11-25 rule); draft stays at ~/.cache/scratch/linkedin-cloud-z2h-2026-11-24/post.txt
 
 ## Community (2026-10-27)
 
