@@ -1,5 +1,13 @@
 # Microsoft DevOps Engineer Expert (AZ-400)
 
+## Important Notice
+
+**The AZ-400 exam retires on February 1, 2027.** Until then it can still be taken; after that date you can no longer earn or renew the Microsoft Certified: DevOps Engineer Expert certification. Microsoft names its successor as **Microsoft Certified: Agentic DevOps Engineer Expert** (Exam AZ-401, *Designing and Implementing Microsoft Agentic DevOps Solutions*), in beta as of November 2026. This site has no AZ-401 guide yet.
+
+Source: [Exam AZ-400 on Microsoft Learn](https://learn.microsoft.com/en-us/credentials/certifications/exams/az-400/) and [New Microsoft Certified: Agentic DevOps Engineer Expert](https://techcommunity.microsoft.com/blog/skills-hub-blog/new-microsoft-certified-agentic-devops-engineer-expert/4528356)
+
+---
+
 ## Exam Overview
 
 The DevOps Engineer Expert certification validates skills to combine people, processes, and technologies to continuously deliver valuable products and services that meet end user needs and business objectives. DevOps engineers design and implement strategies for collaboration, code, infrastructure, source control, security, compliance, continuous integration, testing, delivery, monitoring, and feedback.
