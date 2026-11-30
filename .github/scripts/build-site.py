@@ -32,6 +32,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import importlib.util
 import json
 import os
@@ -62,6 +63,11 @@ CERTS_JSON = REPO / "docs" / "certs.json"
 ROOT_FILES = ["README.md", "STUDY-HUB.md"]
 CONTENT_DIRS = ["learn", "resources", "exams", "topics", "docs", "assets", ".templates"]
 # TODO.md and CLAUDE.md are repo-internal (task list, agent instructions): not site pages (Patrick, 2026-10-31).
+# Internal audit working files under docs/ (gap reviews, fact-verification passes) are
+# never staged either (2026-11-30). Excluded at staging rather than via mkdocs.yml
+# `exclude_docs`: the nav and directory indexes are generated from the staged tree, so an excluded
+# page would stay listed in the nav and the generated docs/ index. Globs match the repo-relative path.
+EXCLUDED_DOC_GLOBS = ["docs/content-gaps-*", "docs/verification-*", "docs/VERIFICATION-*"]
 ABOUT_FILES = ["CONTRIBUTING.md", "CHANGELOG.md"]
 
 # MkDocs ignores dot-directories inside docs_dir, but `.templates/` holds three
@@ -261,6 +267,8 @@ def iter_source_files() -> list[Path]:
             )
             for fn in sorted(filenames):
                 p = Path(dirpath) / fn
+                if any(fnmatch.fnmatchcase(p.relative_to(REPO).as_posix(), g) for g in EXCLUDED_DOC_GLOBS):
+                    continue
                 if p.suffix.lower() in STATIC_SUFFIXES or p.suffix == ".md":
                     found.append(p)
     return found

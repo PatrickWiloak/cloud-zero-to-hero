@@ -15,7 +15,8 @@ Working task list for **cloud-zero-to-hero** (Cloud Zero to Hero, https://cloud.
 ## Gap re-check (2026-11-30, verifying a Gemini audit)
 - [x] 2026-11-30 STUDY-HUB paths + 3 lab tags moved from DVA-C02/SAP-C02 to DVA-C03/SAP-C03; lab map regenerated.
 - [ ] Datadog Fundamentals and Splunk Core User have no bank in `resources/practice-questions/` (every other active cert has one; the 11-25 review missed it).
-- [ ] 2026-12-07 Pat: all four Z2H sites publish internal `docs/content-gaps-*`, `VERIFICATION-*` pages (e.g. ai.noblerworks.com/docs/content-gaps-2026-11-25/); keep public or add to `exclude_docs` in all four?
+- [x] 2026-11-30 This site no longer stages `docs/content-gaps-*` / `docs/verification-*` (`EXCLUDED_DOC_GLOBS` in build-site.py; `exclude_docs` alone leaves them in the generated nav and docs index).
+- [ ] 2026-12-07 Same exclusion for data-, security- and ai-zero-to-hero (data has an uncommitted `exclude_docs` from another session; check its strict build).
 
 ## README refresh (2026-11-24)
 - [ ] 2026-11-24 Same stale gitGood promo (13 banks/608 Q, 1,950+, $64/yr; live is 49 exams, 3,500+, $48/yr) is in the data-, security- and ai-zero-to-hero READMEs + home.md; port this repo's 11-24 wording.
