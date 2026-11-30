@@ -1,7 +1,7 @@
 ---
 last-updated: 2026-05-03
 certs:
-  - aws/associate/developer-dva-c02
+  - aws/associate/developer-dva-c03
   - azure/az-204
   - gcp/cloud-developer
 ---

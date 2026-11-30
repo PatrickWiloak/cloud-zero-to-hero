@@ -79,11 +79,11 @@ What's your starting point?
 │
 ├─ Have some cloud experience (6-18 months)
 │  ├─ Want infrastructure focus → AWS SAA-C03 | Azure AZ-104 | GCP Associate Cloud Engineer | OCI Architect Associate
-│  ├─ Want development focus  → AWS DVA-C02 | GCP Cloud Developer | OCI Developer Associate
+│  ├─ Want development focus  → AWS DVA-C03 | GCP Cloud Developer | OCI Developer Associate
 │  └─ Want operations focus   → AWS CloudOps SOA-C03 | Azure AZ-104 | OCI Operations Associate | RHCSA
 │
 ├─ Senior practitioner (18+ months)
-│  ├─ Architecture        → AWS SAP-C02 | Azure AZ-305 | GCP Cloud Architect | OCI Architect Professional
+│  ├─ Architecture        → AWS SAP-C03 | Azure AZ-305 | GCP Cloud Architect | OCI Architect Professional
 │  ├─ DevOps              → AWS DOP-C02 | Azure AZ-400 | GCP Cloud DevOps Engineer
 │  └─ Specialty           → AWS Advanced Networking | AWS SAP on AWS | AWS Quantum | OpenShift EX280
 │
@@ -107,12 +107,12 @@ Heading toward security, data or AI? The decision trees for those live on the [S
 **Foundations → Associate → Professional**
 1. AWS Cloud Practitioner *or* Azure AZ-900 *or* GCP Cloud Digital Leader
 2. AWS Solutions Architect Associate (SAA-C03) *or* Azure AZ-104 *or* GCP Associate Cloud Engineer
-3. AWS Solutions Architect Professional (SAP-C02) *or* Azure AZ-305 *or* GCP Cloud Architect
+3. AWS Solutions Architect Professional (SAP-C03) *or* Azure AZ-305 *or* GCP Cloud Architect
 4. Multi-cloud add-on: Terraform Associate, Kubernetes CKA
 
 ### DevOps / SRE Track
 1. Foundational cloud cert in your primary cloud
-2. AWS DVA-C02 *or* GCP Cloud Developer *or* AWS CloudOps SOA-C03
+2. AWS DVA-C03 *or* GCP Cloud Developer *or* AWS CloudOps SOA-C03
 3. AWS DOP-C02 *or* Azure AZ-400 *or* GCP Cloud DevOps Engineer
 4. Specialization: Kubernetes CKA → CKAD, Terraform Associate, Prometheus PCA, OpenTelemetry OTCA, IBM Cloud SRE
 
@@ -192,7 +192,7 @@ Top picks based on industry demand and salary impact:
 3. [GCP Associate Cloud Engineer](./exams/gcp/cloud-engineer/) - foundational GCP
 4. [CKA (Certified Kubernetes Administrator)](./exams/kubernetes/cka/) - Kubernetes ops
 5. [Terraform Associate](./exams/hashicorp/terraform-associate/) - IaC standard
-6. [AWS Solutions Architect Professional (SAP-C02)](./exams/aws/professional/solutions-architect-pro-sap-c02/) - senior architect
+6. [AWS Solutions Architect Professional (SAP-C03)](./exams/aws/professional/solutions-architect-pro-sap-c03/) - senior architect
 7. [Azure DevOps Engineer (AZ-400)](./exams/azure/az-400/) - Azure expert DevOps
 8. [AWS DevOps Engineer Professional (DOP-C02)](./exams/aws/professional/devops-engineer-pro-dop-c02/) - senior AWS DevOps
 9. [FinOps Certified Practitioner](./exams/finops/certified-practitioner/) - cloud cost discipline
@@ -207,7 +207,7 @@ Top picks based on industry demand and salary impact:
 |-----------|-------------------|-------------|----------|
 | **Fundamentals** | 2-4 weeks | 1-2 hr | CLF-C02, AZ-900, GCP Digital Leader, KCNA |
 | **Associate** | 6-10 weeks | 2-3 hr | SAA-C03, AZ-104, CKA, RHCSA, Terraform Associate |
-| **Professional** | 10-16 weeks | 2-4 hr | SAP-C02, AZ-305, AZ-400, GCP Cloud Architect |
+| **Professional** | 10-16 weeks | 2-4 hr | SAP-C03, AZ-305, AZ-400, GCP Cloud Architect |
 | **Specialty** | 8-14 weeks | 2-4 hr | AWS Advanced Networking, SAP on AWS, CCNP ENCOR |
 
 ### Beginner Fundamentals

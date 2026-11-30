@@ -1,7 +1,7 @@
 ---
 last-updated: 2026-11-07
 certs:
-  - aws/professional/solutions-architect-pro-sap-c02
+  - aws/professional/solutions-architect-pro-sap-c03
   - azure/az-305
   - gcp/cloud-architect
 ---

@@ -15,10 +15,10 @@ Which [hands-on projects](./README.md) back up which certification. Doing the la
 | Cert | Labs |
 |------|------|
 | [AWS Certified CloudOps Engineer - Associate (SOA-C03)](../../exams/aws/associate/cloudops-engineer-soa-c03/) | [Hands-On Project: Set Up a Monitoring Stack](./setup-monitoring-stack.md) |
-| [AWS Certified Developer - Associate (DVA-C02)](../../exams/aws/associate/developer-dva-c02/) | [Hands-On Project: Build a Serverless Application](./serverless-application.md) |
+| [AWS Certified Developer - Associate (DVA-C03)](../../exams/aws/associate/developer-dva-c03/) | [Hands-On Project: Build a Serverless Application](./serverless-application.md) |
 | [AWS Certified DevOps Engineer - Professional (DOP-C02)](../../exams/aws/professional/devops-engineer-pro-dop-c02/) | [Hands-On Project: Build a CI/CD Pipeline](./build-ci-cd-pipeline.md) |
 | [AWS Certified Solutions Architect - Associate (SAA-C03)](../../exams/aws/associate/solutions-architect-saa-c03/) | [Hands-On Project: Deploy a 3-Tier Application](./deploy-3-tier-app.md) |
-| [AWS Certified Solutions Architect - Professional (SAP-C02)](../../exams/aws/professional/solutions-architect-pro-sap-c02/) | [Hands-On Project: Build a Landing Zone](./build-a-landing-zone.md), [Hands-On Project: Disaster Recovery Drill](./disaster-recovery-drill.md) |
+| [AWS Certified Solutions Architect - Professional (SAP-C03)](../../exams/aws/professional/solutions-architect-pro-sap-c03/) | [Hands-On Project: Build a Landing Zone](./build-a-landing-zone.md), [Hands-On Project: Disaster Recovery Drill](./disaster-recovery-drill.md) |
 
 ### Azure
 
