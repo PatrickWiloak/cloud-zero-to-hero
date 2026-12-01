@@ -174,7 +174,7 @@
       "name": "AWS Certified Developer - Associate (DVA-C02)",
       "exam_code": "DVA-C02",
       "level": "associate",
-      "status": "active",
+      "status": "retired",
       "duration": "130 minutes",
       "questions": "65 scored questions",
       "passing_score": "720/1000",
@@ -1152,7 +1152,7 @@
         "scenarios.md": true,
         "strategy.md": true
       },
-      "last_updated": "2026-11-25",
+      "last_updated": "2026-12-01",
       "exam_version": null,
       "exam_retires": null
     },
@@ -1332,7 +1332,7 @@
         "scenarios.md": true,
         "strategy.md": true
       },
-      "last_updated": "2026-10-14",
+      "last_updated": "2026-12-01",
       "exam_version": null,
       "exam_retires": null
     },

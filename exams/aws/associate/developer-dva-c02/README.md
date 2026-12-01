@@ -1,8 +1,8 @@
-# AWS Certified Developer - Associate (DVA-C02)
+# AWS Certified Developer - Associate (DVA-C02) - RETIRED
 
 ## Important Notice
 
-**The DVA-C02 exam retires on November 30, 2026.** Until then it can still be taken; after that date this guide describes a withdrawn exam. The last day to sit DVA-C02 is November 30, 2026. **DVA-C03** registration opened October 27, 2026 and its outline is published: this guide is **superseded by the [DVA-C03 guide](../developer-dva-c03/README.md)**, which also lists what changed. DVA-C03 is in use from December 1, 2026.
+**The DVA-C02 exam was retired on November 30, 2026** (its last exam day). This guide now describes a withdrawn exam and is kept for credential holders; AWS credentials stay valid for three years from the date earned. **DVA-C03** registration opened October 27, 2026 and its outline is published: this guide is **superseded by the [DVA-C03 guide](../developer-dva-c03/README.md)**, which also lists what changed. DVA-C03 is in use from December 1, 2026.
 
 Source: [AWS Certified Developer - Associate](https://aws.amazon.com/certification/certified-developer-associate/)
 

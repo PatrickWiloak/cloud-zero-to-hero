@@ -119,7 +119,7 @@ For a developer who has a working prototype and now has to run it for real users
 7. **[Evals for LLMs](https://ai.noblerworks.com/learn/concepts/evals-for-llms/)** (AI) - the regression tests for a non-deterministic system.
 8. **[Guardrails architecture](https://ai.noblerworks.com/build/patterns/guardrails-architecture/)** (AI) - the controls that sit around the model.
 
-**Matching certifications:** [Azure AI-102](https://ai.noblerworks.com/certifications/azure/ai-102/), [HashiCorp Terraform Associate](https://cloud.noblerworks.com/exams/hashicorp/terraform-associate/) and [AWS Developer Associate](https://cloud.noblerworks.com/exams/aws/associate/developer-dva-c02/).
+**Matching certifications:** [Azure AI-103](https://ai.noblerworks.com/certifications/azure/ai-103/), [HashiCorp Terraform Associate](https://cloud.noblerworks.com/exams/hashicorp/terraform-associate/) and [AWS Developer Associate](https://cloud.noblerworks.com/exams/aws/associate/developer-dva-c03/).
 
 ## 7. Cloud engineer who runs data platforms
 

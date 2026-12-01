@@ -1,5 +1,5 @@
 ---
-last-updated: 2026-10-14
+last-updated: 2026-12-01
 applies-to: Associate Google Workspace Administrator exam guide, checked 2026-10-14
 ---
 

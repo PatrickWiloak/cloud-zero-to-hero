@@ -1,5 +1,5 @@
 ---
-last-updated: 2026-11-25
+last-updated: 2026-12-01
 ---
 
 # Google Cloud Professional Cloud Architect - Fact Sheet
