@@ -1,5 +1,5 @@
 ---
-last-updated: 2026-05-03
+last-updated: 2026-12-03
 difficulty: any
 reading-time: 4 min
 ---
@@ -46,7 +46,19 @@ flowchart LR
 - [Architecture pattern: multi-region active-active](../resources/architecture-patterns/multi-region-active-active.md) - the always-on shape
 - [Architecture pattern: chaos engineering](../resources/architecture-patterns/chaos-engineering-patterns.md) - failure-injection patterns
 - [Architecture pattern: cell-based architecture](../resources/architecture-patterns/cell-based-architecture.md) - blast-radius reduction
-- [Troubleshooting: AWS](../resources/troubleshooting/aws-troubleshooting.md), [Azure](../resources/troubleshooting/azure-troubleshooting.md), [GCP](../resources/troubleshooting/gcp-troubleshooting.md), [Kubernetes](../resources/troubleshooting/kubernetes-troubleshooting.md)
+- [Troubleshooting: AWS](../resources/troubleshooting/aws-troubleshooting.md), [Azure](../resources/troubleshooting/azure-troubleshooting.md), [GCP](../resources/troubleshooting/gcp-troubleshooting.md), [Kubernetes](../resources/troubleshooting/kubernetes-troubleshooting.md), [CI/CD pipelines](../resources/troubleshooting/cicd-pipeline-troubleshooting.md), [Terraform state and drift](../resources/troubleshooting/terraform-state-and-drift-troubleshooting.md)
+
+---
+
+## Learn from real incidents
+
+The "Postmortem + action items" step in the flow above, as study guides built from public postmortems. Read them in this order, oldest first:
+
+1. [AWS S3 us-east-1 outage, 2017](../resources/postmortem-aws-s3-2017.md) - a typo in a command removed far more S3 servers than intended
+2. [GCP networking outage, 2019](../resources/postmortem-gcp-networking-2019.md) - a network configuration change interacted with software bugs and degraded multiple US regions for ~4 hours
+3. [Cloudflare global outage from a regex, 2019](../resources/postmortem-cloudflare-regex-2019.md) - one WAF regex update brought CPUs to 100% across the global network for ~30 minutes
+4. [CrowdStrike faulty content update, 2024](../resources/postmortem-crowdstrike-2024.md) - a Rapid Response Content update to the Falcon sensor on Windows caused a system crash on sensors that received it
+5. [AWS us-east-1 DynamoDB DNS event, 2025](../resources/postmortem-aws-dynamodb-dns-2025.md) - a DNS fault on the DynamoDB regional endpoint started a chain of failures across many AWS services
 
 ---
 
@@ -54,6 +66,13 @@ flowchart LR
 
 - [Set up a monitoring stack](../resources/hands-on-projects/setup-monitoring-stack.md) - Prometheus + Grafana + Alertmanager
 - [Run a DR drill](../resources/hands-on-projects/disaster-recovery-drill.md) - tested failover, measured RTO / RPO
+
+---
+
+## Prepare and practise
+
+- [SRE, 1 hour](../resources/playlist-sre-1hour.md) - seven reads in order, ~60 minutes, start here if you are new to SRE
+- [SRE interview guide](../resources/interview-prep/sre-interview.md) - reliability principles, incident management, observability and common interview scenarios
 
 ---
 
