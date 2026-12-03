@@ -1,5 +1,6 @@
 ---
 last-updated: 2026-05-03
+exam-retires: 2027-02-02
 ---
 
 # CCNA (200-301) - Fact Sheet
