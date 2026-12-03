@@ -50,7 +50,10 @@ SKIP_PATHS = {os.path.join(".", ".site-src"), os.path.join(".", "site"),
 # The site's landing page template. Its links are written relative to the stage
 # root, where the build renders it as README.md, not relative to the directory it
 # is stored in. The `--strict` site build validates them there.
-SKIP_FILES = {os.path.join(".", ".github", "site", "home.md")}
+# QUEUE.md (the content loops' work queue, not on the site) quotes lines from other
+# files verbatim, links and all, so their relative links resolve from those files,
+# not from QUEUE.md (2026-12-03: 4 false "BROKEN" in cloud, 10 in data).
+SKIP_FILES = {os.path.join(".", ".github", "site", "home.md"), os.path.join(".", "QUEUE.md")}
 EXTERNAL = re.compile(r"^(https?:|mailto:|tel:)")
 LINK = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 # Plain HTML anchors, as used in the "Check yourself" answers: <a href="#frag">.
