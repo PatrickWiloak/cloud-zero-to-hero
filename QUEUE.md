@@ -175,10 +175,11 @@ Technical notes may use elastic.co/docs and elastic.co/guide. Where the current 
 
 ## Q-006: SRE and reliability topic page - link the postmortems, interviews and troubleshooting guides
 
-- status: approved
+- status: done
 - added: 2026-11-24
 - source: Search Console, last 28 days: /topics/sre-and-reliability has 690 impressions, position 9.2, 0 clicks
 - allow: `topics/sre-and-reliability.md`
+- result: 2026-12-03 loop/queue-q-006 (not pushed) - done-when + gate passed, reviewer approved: Adds exactly the specified links and sections, with descriptions taken from each guide's own opening lines and nothing e
 
 ### Spec
 
