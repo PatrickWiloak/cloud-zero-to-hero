@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [2026-12-02] - Search index pruned; exam pages link to gitGood practice
+
+### Changed
+
+- Google crawled the four Zero to Hero sites after the 2026-10-21 move, then from 2026-11-14 filed most pages as "Crawled - currently not indexed". The per-exam template pages (fact sheet, study plan, scenarios, strategy) read nearly the same from exam to exam, so the site now marks them `noindex, follow` and leaves them out of `sitemap.xml` (1199 -> 935 URLs), unless one earned 25+ Google impressions (`.github/site/search-earned.txt`). Repo housekeeping pages (changelog, contributing, `docs/`) are noindexed too. The pages stay on the site and in the nav.
+
+### Added
+
+- 61 exam landing pages carry a short link to the same exam's practice questions on gitGood.dev (`.github/site/gitgood-practice.json`); gitGood's cert pages link back.
+
 ## [2026-11-25] - Site look brought in line with gitGood
 
 ### Changed

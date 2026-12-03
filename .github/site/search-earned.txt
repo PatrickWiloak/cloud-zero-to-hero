@@ -1,0 +1,21 @@
+# Per-exam template pages that stay in the search index although their kind is
+# noindexed (site_hooks.py THIN_CERT_PAGES): each earned >= 25 Google impressions
+# in Search Console, 2026-09-01..2026-12-01 (pulled 2026-12-02). One site path per line.
+exams/aws/associate/solutions-architect-saa-c03/fact-sheet/
+exams/azure/az-104/fact-sheet/
+exams/finops/certified-engineer/strategy/
+exams/finops/certified-practitioner/fact-sheet/
+exams/finops/certified-practitioner/scenarios/
+exams/finops/certified-practitioner/strategy/
+exams/finops/certified-professional/strategy/
+exams/gcp/cloud-developer/fact-sheet/
+exams/gcp/cloud-developer/practice-plan/
+exams/github/administration/fact-sheet/
+exams/github/administration/practice-plan/
+exams/github/administration/scenarios/
+exams/github/foundations/scenarios/
+exams/hashicorp/consul-associate/fact-sheet/
+exams/hashicorp/consul-associate/strategy/
+exams/kubernetes/capa/fact-sheet/
+exams/kubernetes/cka/fact-sheet/
+exams/kubernetes/kcna/scenarios/

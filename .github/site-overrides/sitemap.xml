@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+{#- MkDocs 1.6.1's sitemap.xml, plus one test: a page the site hook marks
+    "noindex" (site_hooks.py search_hidden) is left out, so the sitemap only
+    offers Google pages we want indexed (2026-12-02). Byte-identical in all
+    four Zero to Hero repos. -#}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for file in pages -%}
+    {% if not file.page.is_link and (file.page.abs_url or file.page.canonical_url) and 'noindex' not in (file.page.meta.robots or '') %}
+    <url>
+         <loc>{% if file.page.canonical_url %}{{ file.page.canonical_url|e }}{% else %}{{ file.page.abs_url|e }}{% endif %}</loc>
+         {% if file.page.update_date %}<lastmod>{{file.page.update_date}}</lastmod>{% endif %}
+    </url>
+    {%- endif -%}
+{% endfor %}
+</urlset>
