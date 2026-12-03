@@ -257,3 +257,47 @@ Changes:
 - `python3 .github/scripts/build-flashcards.py --check`
 - `python3 .github/scripts/check-internal-links.py`
 - `bash .github/scripts/validate-frontmatter.sh`
+
+## Q-008: DVA-C03 guide - add a task-by-task scenarios page
+
+- status: approved
+- added: 2026-12-03
+- source: docs/content-gaps-2026-11-25.md wave 2 item 3 (the scenarios.md half only)
+- allow: `exams/aws/associate/developer-dva-c03/scenarios.md`, `exams/aws/associate/developer-dva-c03/README.md`, `docs/certs.json`, `README.md`
+
+### Spec
+
+The DVA-C03 guide has notes, a fact sheet, a practice plan and flashcards but no `scenarios.md`. Add one. This retries a 2026-12-02 refusal, which was about the spec only (its Covered elsewhere line named a file that does not exist): every path below is a tracked file, and this item creates `scenarios.md` only, no exam-strategy page.
+
+Covered elsewhere: resources/practice-questions/aws-developer-associate-dva-c03.md (16 multiple-choice C03 scenario questions: SQS dead-letter queues, partial batch responses, partition keys, Lambda destinations, lazy loading, Cognito pools, presigned URLs, envelope encryption, PrivateLink to a model, CodeDeploy canary, ECR lifecycle, sam local invoke, Logs Insights, X-Ray, provisioned concurrency, readiness probes), exams/aws/associate/developer-dva-c03/notes/01-development-with-aws-services.md (tasks 1.1-1.3 teaching notes), exams/aws/associate/developer-dva-c03/notes/02-security.md (tasks 2.1-2.3), exams/aws/associate/developer-dva-c03/notes/03-testing-and-deployment.md (tasks 3.1-3.3, deployment strategy table), exams/aws/associate/developer-dva-c03/notes/04-troubleshooting-optimization.md (tasks 4.1-4.3), exams/aws/associate/developer-dva-c03/README.md (domains and changes from C02), exams/aws/associate/developer-dva-c03/fact-sheet.md (exam facts and services), exams/aws/associate/developer-dva-c03/practice-plan.md (6-week checklist), exams/aws/associate/developer-dva-c03/flashcards.csv (recall cards), resources/practice-questions/aws-developer-associate.md (DVA-C02 scenario questions), exams/aws/associate/developer-dva-c02/README.md (five short C02 exam scenarios), exams/aws/associate/developer-dva-c02/fact-sheet.md (C02 exam scenarios), exams/aws/associate/developer-dva-c02/notes/01-development-with-aws-services.md (C02 scenarios), exams/aws/associate/developer-dva-c02/notes/02-security.md (C02 security scenarios), exams/aws/associate/developer-dva-c02/notes/03-deployment.md (C02 scenarios), exams/aws/associate/developer-dva-c02/notes/04-troubleshooting-optimization.md (C02 scenarios), exams/aws/associate/developer-dva-c02/flashcards.csv (C02 cards), exams/aws/shared/services/compute/lambda.md (service scenarios and C02 exam focus), exams/aws/shared/services/compute/ec2.md (same shape), exams/aws/shared/services/compute/ecs.md (same), exams/aws/shared/services/compute/eks.md (same), exams/aws/shared/services/compute/fargate.md (same), exams/aws/shared/services/compute/batch.md (same), exams/aws/shared/services/compute/app-runner.md (same), exams/aws/shared/services/compute/elastic-beanstalk.md (same), exams/aws/shared/services/security-identity/cognito.md (same), exams/aws/shared/services/security-identity/iam.md (same), exams/aws/shared/services/security-identity/kms.md (same), exams/aws/shared/services/security-identity/secrets-manager.md (same), exams/aws/shared/services/security-identity/waf.md (same), exams/aws/shared/services/security-identity/guardduty.md (same), exams/aws/shared/services/security-identity/inspector.md (same), exams/aws/shared/services/security-identity/macie.md (same), exams/aws/shared/services/database/dynamodb.md (service scenarios), exams/aws/shared/services/database/elasticache.md (service scenarios), exams/aws/shared/services/database/rds.md (service scenarios), exams/aws/shared/services/database/aurora.md (service scenarios), exams/aws/shared/services/storage/s3.md (service scenarios), exams/aws/shared/services/networking/api-gateway.md (service use cases and exam scenarios), exams/aws/shared/services/networking/cloudfront.md (service scenarios), exams/aws/shared/services/networking/elb.md (service scenarios), exams/aws/professional/solutions-architect-pro-sap-c03/notes/02-security-compliance-governance.md (matched a presigned URL / AI security search), exams/aws/foundational/cloud-practitioner-clf-c02/notes/03-storage-services.md (matched the same search), exams/aws/associate/cloudops-engineer-soa-c03/notes/02-reliability-business-continuity.md (matched the same search), exams/aws/associate/cloudops-engineer-soa-c03/practice-plan.md (matched the same search), resources/hands-on-projects/serverless-application.md (a serverless build mapped to DVA-C03), docs/content-gaps-2026-11-25.md (the review that asked for this page).
+
+What the new page adds that those lack: one page inside the C03 guide organised by the C03 task statements, with open design and debugging situations worked as pattern plus distractors. The 16 practice questions are a quiz that does not label tasks, and the service pages and C02 guide are not organised by C03 tasks.
+
+Lines the item builds on (the files have them exactly so):
+> exams/aws/associate/developer-dva-c03/README.md:68: ### Study Resources
+> exams/aws/associate/developer-dva-c03/README.md:71: - [Practice Questions](../../../../resources/practice-questions/aws-developer-associate-dva-c03.md) - 16 original scenario questions
+
+Vendor source for the structure: https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html (weights: Development with AWS Services 30%, Security 26%, Testing and Deployment 22%, Troubleshooting and Optimization 22%) and its four task pages, https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03-domain1.md (and `-domain2.md`, `-domain3.md`, `-domain4.md` at the same path), read 2026-12-03. They list tasks 1.1-1.3, 2.1-2.3, 3.1-3.3 and 4.1-4.3.
+
+Changes:
+- Create `exams/aws/associate/developer-dva-c03/scenarios.md` with the frontmatter keys the guide's README uses (`last-updated` = build date, `exam-version: DVA-C03`, `difficulty: intermediate`) and the block shape of `exams/aws/associate/solutions-architect-saa-c03/scenarios.md` (**Scenario**, **Solution Pattern**, **Common Distractors** with the reason each is wrong).
+- One `## Task N.N: <short name>` heading for each of the 12 tasks, in order, grouped by domain order, with at least one scenario under each (at least 14 in total; a second one for tasks 1.2 and 3.3).
+- Do not restate the situations of the 16 practice questions listed above; pick different ones from the same task's skills. Task 2.3 must cover at least one of access to AI services, data privacy, or input and output filtering.
+- Every behaviour, default or limit a scenario relies on must be supported by an AWS documentation page on docs.aws.amazon.com, linked under that scenario in the house citation format. Leave out any figure that cannot be fetched. Original scenarios only; never reproduce exam questions.
+- Open with one line linking the practice questions page and the guide README.
+- In the guide README, under `### Study Resources`, add `- [Scenarios](scenarios.md) - Worked scenarios by exam task`. Change nothing else there.
+- Run `python3 .github/scripts/build-certs-index.py` (it records the new file in `docs/certs.json`), then `python3 .github/scripts/check-readme-counts.py --fix` if its `--check` fails.
+
+### Done when
+
+- `test -f exams/aws/associate/developer-dva-c03/scenarios.md`
+- `grep -qF '(scenarios.md)' exams/aws/associate/developer-dva-c03/README.md`
+- `grep -qF '## Task 1.1' exams/aws/associate/developer-dva-c03/scenarios.md`
+- `grep -qF '## Task 2.3' exams/aws/associate/developer-dva-c03/scenarios.md`
+- `grep -qF '## Task 4.3' exams/aws/associate/developer-dva-c03/scenarios.md`
+- `grep -qF 'docs.aws.amazon.com' exams/aws/associate/developer-dva-c03/scenarios.md`
+- `python3 .github/scripts/build-certs-index.py --check`
+- `python3 .github/scripts/build-provider-indexes.py --check`
+- `python3 .github/scripts/check-readme-counts.py --check`
+- `python3 .github/scripts/check-internal-links.py`
+- `bash .github/scripts/validate-frontmatter.sh`
