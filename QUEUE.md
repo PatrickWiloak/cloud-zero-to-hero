@@ -211,10 +211,11 @@ Changes:
 
 ## Q-007: AZ-400 guide - retirement notice and Microsoft's current five skill areas
 
-- status: approved
+- status: done
 - added: 2026-11-25
 - source: TODO.md "Rewrites that wait on new outlines" (AZ-400 updated 07-27, "next: restructure AZ-305/AZ-400 against current outlines"); also docs/content-gaps-2026-11-25.md wave 1 item 1
 - allow: `exams/azure/az-400/README.md`, `exams/azure/az-400/fact-sheet.md`, `docs/certs.json`
+- result: 2026-12-04 loop/queue-q-007 (not pushed) - done-when + gate passed, reviewer approved: Notice and five skill areas match Microsoft's AZ-400 and AZ-401 study guides word for word, stay within the spec and the
 
 ### Spec
 
