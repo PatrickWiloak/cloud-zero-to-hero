@@ -2,9 +2,11 @@
 
 ## Important Notice
 
-**The AZ-400 exam retires on February 1, 2027.** Until then it can still be taken; after that date you can no longer earn or renew the Microsoft Certified: DevOps Engineer Expert certification. Microsoft names its successor as **Microsoft Certified: Agentic DevOps Engineer Expert** (Exam AZ-401, *Designing and Implementing Microsoft Agentic DevOps Solutions*), in beta as of November 2026. This site has no AZ-401 guide yet.
+**The AZ-400 exam retires on February 1, 2027.** Until then it can still be taken. After that date you can no longer earn or renew the Microsoft Certified: DevOps Engineer Expert certification. Microsoft's announcement names a new certification, **Microsoft Certified: Agentic DevOps Engineer Expert**, with Exam AZ-401. This site has no AZ-401 guide yet.
 
-Source: [Exam AZ-400 on Microsoft Learn](https://learn.microsoft.com/en-us/credentials/certifications/exams/az-400/) and [New Microsoft Certified: Agentic DevOps Engineer Expert](https://techcommunity.microsoft.com/blog/skills-hub-blog/new-microsoft-certified-agentic-devops-engineer-expert/4528356)
+- **[📖 Exam AZ-400: Designing and Implementing Microsoft DevOps Solutions](https://learn.microsoft.com/en-us/credentials/certifications/exams/az-400/)** - Exam page with the retirement notice
+- **[📖 New Microsoft Certified: Agentic DevOps Engineer Expert](https://techcommunity.microsoft.com/blog/skills-hub-blog/new-microsoft-certified-agentic-devops-engineer-expert/4528356)** - Microsoft's announcement, linked from the retirement notice
+- **[📖 Study guide for Exam AZ-401: Designing and Implementing Microsoft Agentic DevOps Solutions](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-401)** - Skills measured for the new exam
 
 ---
 
@@ -23,157 +25,131 @@ The DevOps Engineer Expert certification validates skills to combine people, pro
 
 ## Exam Domains
 
-### 1. Configure Processes and Communications (10-15%)
-- **Configure Activity Traceability and Flow of Work**
-  - Plan and implement a structure for the flow of work and feedback cycles
-  - Identify appropriate metrics related to flow of work
-  - Integrate pipelines with work item tracking tools
-  - Implement traceability policies decided by development teams
+Skills measured as of July 27, 2026, from Microsoft's study guide. There are five skill areas.
 
-- **Configure Collaboration and Communication**
-  - Communicate actionable feedback
-  - Document and share plans
-  - Automate communication with team members
+- **[📖 Study guide for Exam AZ-400: Designing and Implementing Microsoft DevOps Solutions](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-400)** - Skills measured, retirement notice and change log
 
-### 2. Design and Implement Source Control (15-20%)
-- **Design and Implement a Source Control Strategy**
-  - Design and implement an authentication strategy
-  - Design a strategy for managing large files
-  - Design a strategy for scaling and optimizing a Git repository
-  - Implement workflow hooks
+### Design and implement processes and communications (10-15%)
+- **Design and implement traceability and flow of work**
+  - Design and implement a structure for the flow of work, including GitHub Flow
+  - Design and implement a strategy for feedback cycles, including notifications and GitHub Issues
+  - Design and implement integration for tracking work, including GitHub projects, Azure Boards, and repositories
+  - Design and implement source, bug, and quality traceability
 
-- **Plan and Implement Branching Strategies for the Source Code**
-  - Define Pull Requests (PR) guidelines to enforce work item correlation
-  - Implement branch merging restrictions
-  - Define branch strategy (GitFlow, GitHub flow, etc.)
-  - Configure branch policies
+- **Design and implement appropriate metrics and queries for DevOps**
+  - Design and implement a dashboard, including flow of work, such as cycle times, time to recovery, and lead time
+  - Design and implement appropriate metrics and queries for project planning
+  - Design and implement appropriate metrics and queries for development
+  - Design and implement appropriate metrics and queries for testing
+  - Design and implement appropriate metrics and queries for security
+  - Design and implement appropriate metrics and queries for delivery
+  - Design and implement appropriate metrics and queries for operations
 
-- **Configure Repositories**
+- **Configure collaboration and communication**
+  - Document a project by configuring wikis and process diagrams, including Markdown and Mermaid syntax
+  - Configure release documentation, including release notes and API documentation
+  - Automate creation of documentation from Git history
+  - Configure integration by using webhooks
+  - Configure integration between Azure Boards and GitHub repositories
+  - Configure integration between GitHub or Azure DevOps and Microsoft Teams
+
+### Design and implement a source control strategy (10-15%)
+- **Design and implement branching strategies for the source code**
+  - Design a branch strategy, including trunk-based, feature branch, and release branch
+  - Design and implement a pull request workflow by using branch policies and branch protection rules
+  - Implement branch merging restrictions by using branch policies and branch protection rules
+
+- **Configure and manage repositories**
+  - Design and implement a strategy for managing large files, including Git Large File Storage (LFS) and git-fat
+  - Design a strategy for scaling and optimizing a Git repository, including Scalar and cross-repository sharing
   - Configure permissions in the source control repository
-  - Organize the repository with git-flow branching model
-  - Configure git hooks
-  - Configure authentication for Git repositories
+  - Configure tags to organize the source control repository
+  - Recover specific data by using Git commands
+  - Remove specific data from source control
 
-### 3. Design and Implement Build and Release Pipelines (40-45%)
-- **Design a Build Strategy**
-  - Design and implement build triggers, tools, integrations, and workflow
-  - Design build orchestration (products that are composed of multiple builds)
-  - Design build infrastructure and communication with deployment groups
-  - Design and implement a dependency versioning strategy
-  - Design and implement a versioning strategy for build artifacts
+### Design and implement build and release pipelines (50-55%)
+- **Design and implement a package management strategy**
+  - Recommend package management tools including GitHub Packages and Azure Artifacts
+  - Design and implement package feeds and views for local and upstream packages
+  - Design and implement a dependency versioning strategy for code assets and packages, including semantic versioning (SemVer) and date-based (CalVer)
+  - Design and implement a versioning strategy for pipeline artifacts
 
-- **Design and Implement a Release Strategy**
-  - Design and implement a release strategy (blue/green, canary, ring)
-  - Design a release pipeline workflow
-  - Implement appropriate deployment patterns
-  - Implement blue/green deployments
-  - Implement canary deployments
-  - Implement progressive exposure deployments
+- **Design and implement a testing strategy for pipelines**
+  - Design and implement quality and release gates, including security and governance
+  - Design a comprehensive testing strategy, including local tests, unit tests, integration tests, and load tests
+  - Implement tests in a pipeline, including configuring test tasks, configuring test agents, and integration of test results
+  - Implement code coverage analysis
 
-- **Design and Implement a Deployment Strategy**
-  - Design a deployment strategy (blue/green, canary, ring, progressive exposure)
-  - Design and implement a deployment workflow
-  - Implement deployment gates and approval processes
-  - Implement database deployments
+- **Design and implement pipelines**
+  - Select a deployment automation solution, including GitHub Actions and Azure Pipelines
+  - Design and implement a GitHub runner or Azure DevOps agent infrastructure, including cost, tool selection, licenses, connectivity, and maintainability
+  - Design and implement integration between GitHub repositories and Azure Pipelines
+  - Develop and implement pipeline trigger rules
+  - Develop pipelines by using YAML
+  - Design and implement a strategy for job execution order, including parallelism and multi-stage pipelines
+  - Develop and implement complex pipeline scenarios, such as hybrid pipelines, VM templates, and self-hosted runners or agents
+  - Create reusable pipeline elements, including YAML templates, task groups, variables, and variable groups
+  - Design and implement checks and approvals by using YAML-based environments
 
-- **Design and Implement Infrastructure as Code (IaC)**
-  - Design and implement IaC solutions using ARM templates, Terraform, or other tools
-  - Design and implement environment strategy and configuration management technology
-  - Configure agents and agent pools, and manage agent health
+- **Design and implement deployments**
+  - Design a deployment strategy, including blue-green, canary, ring, progressive exposure, feature flags, and A/B testing
+  - Design a pipeline to ensure that dependency deployments are reliably ordered
+  - Plan for minimizing downtime during deployments by using load balancing, rolling deployments, and deployment slot usage and swap
+  - Design a hotfix path plan for responding to high-priority code fixes
+  - Design and implement a resiliency strategy for deployment
+  - Implement feature flags by using Azure App Configuration Feature Manager
+  - Implement application deployment by using containers, binaries, and scripts
+  - Implement a deployment that includes database tasks
 
-- **Manage Pipeline Configuration and Secrets**
-  - Configure pipeline triggers
-  - Configure and manage secrets in build and release pipelines
-  - Configure task and agent pools
-  - Configure parallel and multi-agent builds
+- **Design and implement infrastructure as code (IaC)**
+  - Recommend a configuration management technology for application infrastructure
+  - Implement a configuration management strategy for application infrastructure
+  - Define an IaC strategy, including source control and automation of testing and deployment
+  - Design and implement desired state configuration for environments, including Azure Automation State Configuration, Azure Resource Manager, Bicep, and Azure Machine Configuration
+  - Design and implement Azure Deployment Environments for on-demand self-deployment
 
-### 4. Design and Implement a Dependency Management Strategy (10-15%)
-- **Design a Dependency Management Strategy**
-  - Recommend package management tools (GitHub Packages, Azure Artifacts, etc.)
-  - Abstract common functionality into a package
-  - Inspect and validate code quality and security of packages
-  - Inspect package dependencies for security and license rating
+- **Maintain pipelines**
+  - Monitor pipeline health, including failure rate, duration, and flaky tests
+  - Optimize a pipeline for cost, time, performance, and reliability
+  - Optimize pipeline concurrency for performance and cost
+  - Design and implement a retention strategy for pipeline artifacts and dependencies
+  - Migrate a pipeline from classic to YAML in Azure Pipelines
 
-- **Manage Security and Compliance**
-  - Inspect open source software packages for security and license compliance
-  - Configure build policies and compliance
-  - Configure Package management security
+### Develop a security and compliance plan (10-15%)
+- **Design and implement authentication and authorization methods**
+  - Choose between Microsoft Entra service principals and managed identities for Azure resources (system-assigned and user-assigned)
+  - Implement and manage GitHub authentication, including GitHub Apps, GITHUB_TOKEN, and personal access tokens
+  - Implement and manage Azure DevOps service connections and personal access tokens
+  - Design and implement permissions and roles in GitHub
+  - Design and implement permissions and security groups in Azure DevOps
+  - Recommend appropriate access levels, including stakeholder access in Azure DevOps and outside collaborator access in GitHub
+  - Configure projects and teams in Azure DevOps
 
-### 5. Design and Implement Application Infrastructure (15-20%)
-- **Design and Implement Infrastructure as Code (IaC)**
-  - Design and implement infrastructure as code using ARM templates, Terraform, Ansible, Chef, or Puppet
-  - Manage infrastructure state and configuration across environments
-  - Provision and configure infrastructure
+- **Design and implement a strategy for managing sensitive information in automation**
+  - Implement and manage secrets, keys, and certificates by using Azure Key Vault
+  - Implement and manage secrets and secretless authentication (for example, workload identity federation/OpenID Connect) in GitHub Actions and Azure Pipelines
+  - Design and implement a strategy for managing sensitive files during deployment, including Azure Pipelines secure files
+  - Design pipelines to prevent leakage of sensitive information
 
-- **Design and Implement a Container Build Strategy**
-  - Design a container build strategy
-  - Implement multi-stage container builds
-  - Implement container build strategies that include different tooling, languages, and environments
+- **Automate security and compliance scanning**
+  - Design a strategy for security and compliance scanning, including dependency, code, secret, and licensing scanning
+  - Configure Microsoft Defender for Cloud DevOps Security
+  - Configure GitHub Advanced Security for GitHub and GitHub Advanced Security for Azure DevOps
+  - Integrate GitHub Advanced Security with Microsoft Defender for Cloud
+  - Automate container scanning, including scanning container images and configuring an action to run CodeQL analysis in a container
+  - Automate analysis of vulnerabilities of open-source components by using Dependabot alerts
 
-### 6. Implement Continuous Integration (10-15%)
-- **Design Build Automation**
-  - Integrate the build pipeline with external tools (Maven, Gradle, npm, Grunt, Gulp, etc.)
-  - Implement quality gates (code coverage, internationalization, peer review)
-  - Design a testing strategy (unit, integration, load, fuzz, API, UI)
-  - Set up an automated build workflow
+### Implement an instrumentation strategy (5-10%)
+- **Configure monitoring for a DevOps environment**
+  - Configure Azure Monitor and Azure Monitor Logs to integrate with DevOps tools
+  - Configure collection of telemetry by using Azure Monitor Application Insights, Azure VM Insights, Azure Container Insights, Azure Monitor for Storage, and Azure Monitor for Networks
+  - Configure monitoring in GitHub, including enabling insights and creating and configuring charts
+  - Configure alerts for events in GitHub Actions and Azure Pipelines
 
-- **Design a Test Strategy and Implement Test Automation**
-  - Design a comprehensive test strategy
-  - Implement unit testing, integration testing, and load testing
-  - Implement automated security testing
-  - Implement automated performance testing
-
-### 7. Implement Continuous Delivery (10-15%)
-- **Design a Release Strategy**
-  - Design a release strategy (blue/green, canary, ring)
-  - Implement a release strategy
-  - Select an appropriate deployment pattern
-
-- **Set Up a Release Management Workflow**
-  - Automate inspection of health signals for release candidates
-  - Configure automated integration and functional test execution
-  - Create a release pipeline (Azure DevOps, Jenkins, etc.)
-  - Configure and manage release gates and approval processes
-  - Configure automated deployment control using deployment gates
-
-### 8. Implement Dependency Management (5-10%)
-- **Design a Dependency Management Strategy**
-  - Identify and recommend standardized package types and versions across the solution
-  - Refactor existing build pipelines to implement version strategy that publishes packages
-
-- **Manage Security and Compliance**
-  - Inspect and validate code quality and security of packages and their dependencies
-  - Configure Package management security and license compliance
-
-### 9. Implement Application Infrastructure (10-15%)
-- **Design an Infrastructure Strategy**
-  - Design a compute infrastructure strategy
-  - Design a storage infrastructure strategy
-  - Design a networking infrastructure strategy
-  - Design an Infrastructure as Code (IaC) strategy
-
-- **Implement Infrastructure as Code (IaC)**
-  - Create, maintain, and run IaC
-  - Manage IaC configuration state and secrets
-
-- **Manage Azure Kubernetes Service Infrastructure**
-  - Provision Azure Kubernetes Service (AKS)
-  - Create deployment file for publishing to AKS
-  - Develop a scaling plan
-
-### 10. Implement Continuous Feedback (10-15%)
-- **Recommend and Design System Feedback Mechanisms**
-  - Design practices to measure end-user satisfaction and analyze user feedback
-  - Design processes to capture and analyze application feedback
-  - Design routing for client application crash report data
-  - Recommend monitoring tools and technologies
-  - Recommend system and feature usage tracking tools
-
-- **Implement Process for Routing System Feedback to Development Teams**
-  - Configure crash report integration for client applications
-  - Develop monitoring and status dashboards
-  - Implement routing for client application crash report data
-  - Implement tools to track system usage, feature usage, and flow
-  - Integrate and configure ticketing systems with development team's work management system
+- **Analyze metrics from instrumentation**
+  - Inspect infrastructure performance indicators, including CPU, memory, disk, and network
+  - Analyze metrics by using collected telemetry, including usage and application performance
+  - Inspect distributed tracing by using Azure Monitor Application Insights
+  - Interrogate logs using basic Kusto Query Language (KQL) queries
 
 Remember: AZ-400 requires either AZ-104 or AZ-204 as a prerequisite and focuses on end-to-end DevOps practices and Azure DevOps tools.

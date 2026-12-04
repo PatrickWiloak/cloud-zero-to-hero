@@ -6,7 +6,9 @@ exam-retires: 2027-02-01
 
 # Azure AZ-400 DevOps Engineer Expert - Comprehensive Fact Sheet
 
-> ⚠️ **RETIRING February 1, 2027.** You can no longer earn or renew the DevOps Engineer Expert certification after this date. Microsoft's successor is **Microsoft Certified: Agentic DevOps Engineer Expert** (Exam AZ-401), in beta as of November 2026. This site has no AZ-401 guide yet.
+> ⚠️ **RETIRING February 1, 2027.** The certification, the exam and the renewal assessments retire on this date, per the **[📖 AZ-400 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-400)**. You can no longer earn or renew the DevOps Engineer Expert certification after it. Microsoft's announcement names a new certification, **Microsoft Certified: Agentic DevOps Engineer Expert** (Exam AZ-401). This site has no AZ-401 guide yet.
+>
+> The "Domain N" sections below follow an older exam outline. For Microsoft's five current skill areas, see the [guide's Exam Domains](README.md#exam-domains).
 
 ## Exam Overview
 
