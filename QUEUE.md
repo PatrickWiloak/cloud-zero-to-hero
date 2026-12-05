@@ -262,10 +262,11 @@ Changes:
 
 ## Q-008: DVA-C03 guide - add a task-by-task scenarios page
 
-- status: approved
+- status: done
 - added: 2026-12-03
 - source: docs/content-gaps-2026-11-25.md wave 2 item 3 (the scenarios.md half only)
 - allow: `exams/aws/associate/developer-dva-c03/scenarios.md`, `exams/aws/associate/developer-dva-c03/README.md`, `docs/certs.json`, `README.md`
+- result: 2026-12-05 loop/queue-q-008 (not pushed) - done-when + gate passed, reviewer approved: Spec met: 12 tasks / 14 cited, original scenarios; spot-checked facts match AWS docs; allowlist, links and style hold
 
 ### Spec
 
