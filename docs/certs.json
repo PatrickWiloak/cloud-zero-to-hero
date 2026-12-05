@@ -219,7 +219,7 @@
         "README.md": true,
         "fact-sheet.md": true,
         "practice-plan.md": true,
-        "scenarios.md": false,
+        "scenarios.md": true,
         "strategy.md": false
       },
       "last_updated": "2026-11-07",

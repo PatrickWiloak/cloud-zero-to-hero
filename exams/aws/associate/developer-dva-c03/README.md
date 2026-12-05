@@ -1,5 +1,5 @@
 ---
-last-updated: 2026-11-07
+last-updated: 2026-12-05
 exam-version: DVA-C03
 difficulty: intermediate
 ---
@@ -69,6 +69,7 @@ From AWS's own comparison page (**[📖 Comparison of DVA-C02 and DVA-C03](https
 - [Fact Sheet](fact-sheet.md) - Verified facts and in-scope services
 - [Practice Plan](practice-plan.md) - 6-week schedule
 - [Practice Questions](../../../../resources/practice-questions/aws-developer-associate-dva-c03.md) - 16 original scenario questions
+- [Scenarios](scenarios.md) - Worked scenarios by exam task
 
 ## Official Resources
 
