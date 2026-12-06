@@ -307,10 +307,11 @@ Changes:
 
 ## Q-009: FinOps interview guide
 
-- status: approved
+- status: done
 - added: 2026-12-04
 - source: docs/content-gaps-2026-11-25.md wave 4 item 10 (FinOps interview guide)
 - allow: `resources/interview-prep/finops-interview.md`, `topics/finops.md`, `README.md`, `STUDY-HUB.md`
+- result: 2026-12-06 loop/queue-q-009 (not pushed) - done-when + gate passed, reviewer approved: FinOps interview guide meets the spec, stays inside the allowlist, cites vendor pages for its claims, marks all numbers 
 
 ### Spec
 
