@@ -1,5 +1,5 @@
 ---
-last-updated: 2026-05-03
+last-updated: 2026-12-06
 difficulty: any
 reading-time: 3 min
 ---
@@ -52,6 +52,12 @@ flowchart LR
 
 - [Build infra with Terraform](../resources/hands-on-projects/terraform-infrastructure.md) - tagged-from-day-one IaC is the FinOps default
 - [Set up a monitoring stack](../resources/hands-on-projects/setup-monitoring-stack.md) - cost dashboards alongside performance
+
+---
+
+## Prepare and practise
+
+- [FinOps interview guide](../resources/interview-prep/finops-interview.md) - interview questions with model answers on allocation, chargeback, commitments, forecasting and working with engineering and finance
 
 ---
 

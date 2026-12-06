@@ -142,7 +142,7 @@ A complete cloud learning resource. Whether you're starting fresh, building prod
 - ✅ **12 architecture patterns** with multi-cloud implementations
 - ✅ **9 hands-on projects** - 3-tier app, CI/CD, monitoring, Kubernetes, Terraform, serverless, DR drill, landing zone, GitOps with Argo CD
 - ✅ **7 certification roadmaps** by career path
-- ✅ **6 interview prep guides**
+- ✅ **7 interview prep guides**
 - ✅ **Migration, cost optimization, well-architected, networking and troubleshooting** deep-dives
 - ✅ **[Freshness ledger](./docs/freshness.md)** - per-cert last-verified dates
 - ✅ **Free tier guides** to minimize study costs
@@ -226,7 +226,7 @@ On the sibling sites: [Data Pipeline](https://data.noblerworks.com/resources/han
 - **Compliance** (SOC 2, HIPAA, PCI DSS, GDPR, FedRAMP) lives on the [Security site](https://security.noblerworks.com/resources/compliance-guides/).
 
 ### **Interview Prep**
-[Solutions Architect](./resources/interview-prep/solutions-architect-interview.md) | [DevOps](./resources/interview-prep/devops-interview.md) | [Cloud Engineer](./resources/interview-prep/cloud-engineer-interview.md) | [SRE](./resources/interview-prep/sre-interview.md) | [Platform Engineer](./resources/interview-prep/platform-engineer-interview.md) | [Kubernetes and Cloud-Native](./resources/interview-prep/kubernetes-cloud-native-interview.md)
+[Solutions Architect](./resources/interview-prep/solutions-architect-interview.md) | [DevOps](./resources/interview-prep/devops-interview.md) | [Cloud Engineer](./resources/interview-prep/cloud-engineer-interview.md) | [SRE](./resources/interview-prep/sre-interview.md) | [Platform Engineer](./resources/interview-prep/platform-engineer-interview.md) | [Kubernetes and Cloud-Native](./resources/interview-prep/kubernetes-cloud-native-interview.md) | [FinOps](./resources/interview-prep/finops-interview.md)
 
 ### **Decision Matrices** - score-driven product picks
 [IaC tool](./resources/decision-matrix-iac-tool.md)
@@ -312,7 +312,7 @@ On the sibling sites: [Data Pipeline](https://data.noblerworks.com/resources/han
 - **Hands-on projects:** 9
 - **Topic indexes:** 7 (cross-pillar)
 - **Career roadmaps:** 7
-- **Interview prep guides:** 6
+- **Interview prep guides:** 7
 - **Migration guides:** 4
 
 ---
