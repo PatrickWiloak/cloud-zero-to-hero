@@ -156,6 +156,8 @@ Weights and topics from the current exam guide (checked 2026-10-14). Earlier ver
 ### Case Study Analysis
 **Current case studies (exam guide):** Altostrat Media, Cymbal Retail, EHR Healthcare and KnightMotives Automotive. Study them with [notes/case-studies.md](notes/case-studies.md).
 
+**Practice-test traps:** the lessons from missed practice questions, with a pick-one guide for VPN, Interconnect, peering, PSC and the serverless connectors, are in [notes/practice-test-traps.md](notes/practice-test-traps.md).
+
 **Retired cases (older guides):** Helicopter Racing League, Mountkirk Games, TerramEarth and Dress4Win. Not in the current exam guide, so do not spend case-study time on them.
 
 **Study Approach:**

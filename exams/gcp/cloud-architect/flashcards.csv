@@ -299,4 +299,4 @@ Error propagation (integration streaming),Not properly handling and logging erro
 Complex workflows (integration streaming),Creating overly complicated orchestrations,"notes,integration-streaming"
 Error handling (integration streaming),Inadequate error recovery mechanisms,"notes,integration-streaming"
 State management (integration streaming),Not properly managing workflow state,"notes,integration-streaming"
-NOTE: deck truncated at 300 cards,395 further term-definition pairs exist in this cert's notes. Raise MAX_CARDS in .github/scripts/build-flashcards.py to include them.,meta
+NOTE: deck truncated at 300 cards,440 further term-definition pairs exist in this cert's notes. Raise MAX_CARDS in .github/scripts/build-flashcards.py to include them.,meta

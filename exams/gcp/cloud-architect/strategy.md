@@ -1,5 +1,5 @@
 ---
-last-updated: 2026-11-18
+last-updated: 2026-12-07
 ---
 
 # GCP Professional Cloud Architect (PCA) - Exam Strategy
@@ -12,6 +12,8 @@ last-updated: 2026-11-18
 - Includes case study questions referencing fictional companies. Current cases: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive (see notes/case-studies.md)
 
 ## Top traps
+
+Traps from missed practice questions (Select TWO as alternatives, storage-first reading, the connectivity decision guide, security lookalikes, transfer-time math) are in [notes/practice-test-traps.md](notes/practice-test-traps.md). Reread it the day before the exam.
 
 1. **Spanner vs Cloud SQL vs Firestore vs BigQuery**:
    - Spanner: globally consistent SQL, horizontal scale, ACID across regions

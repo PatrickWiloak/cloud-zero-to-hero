@@ -125,6 +125,7 @@ Read-only fleet audit (9 agents, nothing changed). Each line: effort S (<half da
 - [x] 2026-12-01 superseded by all IBM Cloud certs withdrawn 2025-12-31 (four guides marked RETIRED 2026-11-22). Was: 2026-11-22 IBM wording (Cloud Foundry, Watson Language Translator/Visual Recognition, Certificate Manager -> Secrets Manager, Watson -> watsonx) still unverified: cloud.ibm.com docs return 404/empty to tools on 2026-11-07. Pat: read the pages in a browser, then fix `exams/ibm/cloud-developer`, `cloud-advocate`, `cloud-solution-architect`. ✏️ 2026-11-22 (Claude) Translator + Activity Tracker now IBM-sourced, retired-service callouts added (see "Reword retired-product notes"); ibm-cloud-docs GitHub repos are readable where cloud.ibm.com is not.
 
 ## GCP exam refresh (2026-10-14)
+- [x] 2026-12-07 PCA `notes/practice-test-traps.md`: lessons from Patrick's missed Tutorials Dojo questions + connectivity pick-one guide; linked from strategy + README. New traps go in that note as he hits them (its cards sit past the deck's 300-card cap).
 
 - [x] 2026-10-14 Workspace Administrator re-levelled to Associate and rebuilt (7 notes, flashcards, 23 scenarios, 45 questions). Strict site build passes; pushed 2026-10-14.
 - [x] 2026-10-14 Cloud Architect refreshed to the current guide: weights, four case studies (own words), AI / Agent Platform note, Well-Architected and operations note, 26 new questions, 6 scenarios, shuffled answer key, dead guide link fixed.
