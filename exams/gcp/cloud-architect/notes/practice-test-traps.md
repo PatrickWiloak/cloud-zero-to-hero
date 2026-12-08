@@ -97,6 +97,7 @@ Ask *what* is being controlled, then pick.
 
 - **VPC Service Controls** - a perimeter around Google-managed services so data can't be copied out of it, even by someone holding valid keys. Clue words: exfiltration, stolen credentials, service perimeter. It never sees VM-to-VM traffic.
 - **VPC firewall rules** - stateful, allow and deny with priorities, attached to the VPC and aimed at VMs by tag or service account. Implied deny for ingress, allow for egress. They do the jobs of both AWS security groups and NACLs. A tag plays the part of "allow from security group X".
+- **Health check ranges** - load balancer health checks come from Google's probe ranges `35.191.0.0/16` and `130.211.0.0/22`, not from the load balancer or the internet. Without a firewall rule allowing them, healthy VMs fail their checks and a MIG keeps replacing them. The rule that fixes it names those **source ranges**; a target tag alone only says which VMs the rule covers. Best practice is both (target tag + source ranges). Public IPs and longer check intervals are traps. IAP TCP forwarding uses `35.235.240.0/20`. AWS: allow from the ALB's security group.
 - **Routes** - decide where packets go, never whether they are allowed. A route can't block web-to-database traffic.
 - **Identity-Aware Proxy (IAP)** - checks a user's identity and IAM role on every request before it reaches the app. It can front on-premises apps too, so the rule is not "cloud only"; the rule is "a person logging in", not "an app connecting". AWS: Verified Access, or ALB with Cognito.
 
