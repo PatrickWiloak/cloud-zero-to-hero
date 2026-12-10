@@ -355,3 +355,97 @@ Changes:
 - `python3 .github/scripts/check-readme-counts.py --check`
 - `python3 .github/scripts/check-internal-links.py`
 - `bash .github/scripts/validate-frontmatter.sh`
+
+## Q-010: GitHub Administration scenarios - add two GitHub Support scenarios for Domain 1
+
+- status: approved
+- added: 2026-12-10
+- source: Search Console, last 28 days: /exams/github/administration/scenarios: 61 impressions, position 6.5, 0 clicks
+- allow: `exams/github/administration/scenarios.md`
+
+### Spec
+
+The scenarios page has six scenarios (identity, Actions policy, repository governance, GHAS rollout, audit, Enterprise Managed Users). None of them is about working with GitHub Support, although the guide's Domain 1 is "Support GitHub Enterprise (15%)" and the page's own priority list names it. Add two scenarios about GitHub Enterprise Server (GHES) support cases.
+
+Covered elsewhere: resources/practice-questions/github-administration.md (one multiple-choice question on what to include in a ticket, lines 233-243, and one whose answer is a support bundle made with `ghe-support-bundle` or the Management Console, lines 285-299), exams/github/administration/notes/01-enterprise-management.md (support tier table and a four-line ticket list that names the priority levels without defining them), exams/github/administration/README.md (Domain 1 bullets on ticket management and escalation), exams/github/administration/fact-sheet.md (Domain 1 section), exams/github/administration/strategy.md (names support as a study topic), resources/practice-questions/github-actions.md (a support ticket appears only as an answer option about runner images).
+
+What this adds that those lack: worked situations on the study page that tell apart a diagnostics file, a support bundle and an extended support bundle, and that choose a ticket priority from GitHub's definitions.
+
+Lines the item builds on (the file has them exactly so):
+> exams/github/administration/scenarios.md:87: ## Scenario 6: Enterprise Managed Users
+> exams/github/administration/scenarios.md:103: ## Key Decision Factors
+> exams/github/administration/scenarios.md:108: 3. **Support Enterprise (15%)** - Plans, support, migration
+
+Vendor pages (read 2026-12-10):
+- https://docs.github.com/en/enterprise-server@latest/support/contacting-github-support/providing-data-to-github-support - a diagnostics file holds information about the instance's settings and environment (`ghe-diagnostics` over SSH, or the Management Console); a support bundle holds a diagnostics file and sanitized logs from the past two days by default (`ghe-support-bundle -o`, or the Management Console); an extended support bundle holds a diagnostics file and sanitized logs from the past eight days, is made with `ghe-support-bundle -o -x` over SSH, and cannot be downloaded from the Management Console.
+- https://docs.github.com/en/enterprise-server@latest/support/learning-about-github-support/about-ticket-priority - definitions of Urgent, High, Normal and Low. Urgent is a production failure that directly impacts the operation of your business; High is a production failure with limited business impact.
+
+Changes:
+- Insert, after Scenario 6 and before `## Key Decision Factors`, `## Scenario 7: Collecting Diagnostic Data for GitHub Support` (a GHES problem that began several days ago, so the default two-day bundle would miss its start; the answer is the extended bundle over SSH, with the commands) and `## Scenario 8: Choosing a Support Ticket Priority` (a production failure with limited business impact, so High and not Urgent, with one line on when each of the four levels applies).
+- Use the page's shape: **Scenario**, **Solution Pattern**, **Common Distractors** with the reason each is wrong, and `---` separators. Link the relevant vendor page under each scenario.
+- State no response times, plan names or prices, and do not reproduce the two practice questions. Change nothing else on the page.
+
+### Done when
+
+- `grep -qF '## Scenario 7: Collecting Diagnostic Data for GitHub Support' exams/github/administration/scenarios.md`
+- `grep -qF '## Scenario 8: Choosing a Support Ticket Priority' exams/github/administration/scenarios.md`
+- `grep -qF 'ghe-support-bundle -o -x' exams/github/administration/scenarios.md`
+- `grep -qF 'about-ticket-priority' exams/github/administration/scenarios.md`
+- `python3 .github/scripts/check-code-fences.py`
+- `python3 .github/scripts/check-internal-links.py`
+- `bash .github/scripts/validate-frontmatter.sh`
+
+## Q-011: AI-200 study guide (Azure AI Cloud Developer Associate)
+
+- status: approved
+- added: 2026-12-10
+- source: docs/content-gaps-2026-11-25.md wave 3 item 6 (AI-200); Microsoft's AI-200 exam page (learn.microsoft.com/en-us/credentials/certifications/exams/ai-200/, read 2026-12-10) offers "Schedule exam" through Pearson VUE
+- allow: `exams/azure/ai-200/**`, `exams/azure/README.md`, `docs/certs.json`, `README.md`, `STUDY-HUB.md`
+
+### Spec
+
+Create `exams/azure/ai-200/` in the house shape of `exams/azure/az-700/` (read it first): `README.md` (H1 `# Microsoft Certified: Azure AI Cloud Developer Associate (AI-200)`), `fact-sheet.md` (frontmatter `last-updated` = build date), `notes/` with exactly four files, one per skill area below (in-depth teaching prose with short Python or CLI examples, not bullet cheat sheets), `practice-plan.md`, `scenarios.md` (at least 8 original scenarios in the existing format) and `strategy.md`.
+
+A search for 'AI-200' and 'Azure AI Cloud Developer' found only the TODO line and the review named below, so there is no guide. The other files listed cover parts of the underlying services.
+
+Covered elsewhere: TODO.md (the AZ-204 successor line), docs/content-gaps-2026-11-25.md (the review that asked for this guide), exams/azure/az-204/README.md (retired exam's guide), exams/azure/az-204/fact-sheet.md, exams/azure/az-204/practice-plan.md, exams/azure/az-204/notes/compute-solutions.md (containers, Functions), exams/azure/az-204/notes/integration-and-messaging.md (Service Bus, Event Grid), exams/azure/az-204/notes/azure-security-implementation.md (Key Vault, app configuration), exams/azure/az-204/notes/azure-storage-solutions.md (Cosmos DB), exams/azure/az-204/notes/monitoring-and-optimization.md (monitoring, Redis) (all AZ-204, a retired exam's guide), resources/practice-questions/azure-developer-az-204.md, resources/practice-questions/azure-solutions-architect-az-305.md, resources/practice-questions/azure-devops-engineer-az-400.md, exams/azure/az-305/README.md, exams/azure/az-305/fact-sheet.md, exams/azure/az-305/flashcards.csv, exams/azure/az-305/notes/networking.md, exams/azure/az-305/notes/compute-containers.md, exams/azure/az-400/README.md, exams/azure/az-400/fact-sheet.md, exams/azure/az-400/strategy.md, exams/azure/az-900/notes/azure-core-services.md, exams/azure/az-104/notes/compute-virtual-machines.md, exams/azure/pl-200/notes/power-platform-functional-consultant.md, resources/service-comparison-compute.md, resources/service-comparison-containers-kubernetes.md, resources/service-comparison-devops-cicd.md, resources/service-comparison-serverless.md, resources/service-comparison-storage.md, resources/cli-cheat-sheet-azure.md, resources/cli-cheat-sheet-comparison.md, resources/troubleshooting/azure-troubleshooting.md, resources/hands-on-projects/build-ci-cd-pipeline.md, resources/interview-prep/solutions-architect-interview.md, resources/free-tier-guide.md, resources/architecture-patterns/cell-based-architecture.md, resources/architecture-patterns/cqrs-event-sourcing.md, resources/architecture-patterns/event-driven-architecture.md, resources/architecture-patterns/microservices-architecture.md, resources/architecture-patterns/multi-region-active-active.md, resources/architecture-patterns/strangler-fig-migration.md, learn/concepts/serverless-explained.md, learn/concepts/iaas-paas-saas.md, learn/concepts/managed-databases-explained.md, learn/concepts/message-queues-and-pub-sub-for-cloud.md, learn/concepts/README.md, learn/day-one/docker-first-container.md, learn/day-one/what-is-a-server.md, learn/day-one/package-managers.md, learn/glossary.md, topics/sre-and-reliability.md, exams/comptia/cloud-plus/flashcards.csv, exams/comptia/cloud-plus/notes/01-cloud-architecture.md, exams/comptia/cloud-plus/notes/05-devops-fundamentals.md, exams/ibm/cloud-solution-architect/fact-sheet.md, exams/ibm/cloud-developer/fact-sheet.md, exams/hashicorp/terraform-authoring-operations-pro/notes/03-collaborative-workflows.md, exams/kubernetes/capa/notes/04-argo-events.md, exams/finops/certified-professional/notes/07-finops-for-ai-ml-and-data.md, CHANGELOG.md.
+
+What this adds that those lack: a guide organised by the AI-200 skill areas, including the vector-search work the exam lists (embeddings in Cosmos DB for NoSQL, pgvector in Azure Database for PostgreSQL, vector indexing in Azure Managed Redis). Write it fresh; do not copy AZ-204 text.
+
+Lines the item builds on (generated files, rewritten by the generators; the files have them exactly so):
+> exams/azure/README.md:7: 10 certifications in this repo. Counts and statuses are generated from [docs/certs.json](../../docs/certs.json).
+> README.md:161: | ☁️ [Azure](./exams/azure/) | 10 | AZ-900/104/204/305/400/700, MS-900, PL-100/200/900 |
+> STUDY-HUB.md:159: | **Azure** | 10 | AZ-900/104/204/305/400/700, MS-900, PL-100/200/900 | [exams/azure/](./exams/azure/) |
+> docs/certs.json:4:     "cert_directories": 81,
+
+Vendor facts (read 2026-12-10):
+- Exam page https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-200/ : level Intermediate; 120 minutes; proctored, may include interactive components; Pearson VUE; price depends on the country or region; languages English, Arabic (Saudi Arabia), Chinese (Simplified), Chinese (Traditional), French, German, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish.
+- Study guide https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-200 : title "Developing AI Cloud Solutions on Azure"; passing score 700; associate certifications expire annually and renew with a free online assessment on Microsoft Learn; candidates should be proficient in, among other things, Python and vector databases. Four skill areas:
+  - Develop containerized solutions on Azure (20-25%): container application hosting (Container Registry, ACR Tasks, App Service); container-orchestrated solutions (Container Apps and revisions, KEDA scaling, AKS manifests, troubleshooting).
+  - Develop AI solutions by using Azure data management services (25-30%): Cosmos DB for NoSQL (SDK queries, RU and consistency tuning, vector search, change feed); Azure Database for PostgreSQL (schemas, indexing, pgvector, compute sizing, RAG with metadata filters, connection optimization); Azure Managed Redis (caching, expiry, invalidation, vector indexing).
+  - Connect to and consume Azure services (20-25%): Service Bus and Event Grid; Azure Functions.
+  - Secure, monitor, and troubleshoot Azure solutions (20-25%): Key Vault and App Configuration; OpenTelemetry tracing and KQL.
+
+Rules for the build:
+- Fetch both pages and use the study guide's bullets as each note's outline. Write each README skill-area heading as `### <name> (<weight>)` with a plain hyphen in the weight.
+- Neither page gives a question count: write "not stated by Microsoft". Do not say AI-200 replaces AZ-204 (neither page says so).
+- Technical claims in the notes and scenarios link the learn.microsoft.com page that shows them. Put both URLs above under "Official resources" in the README.
+- Then run `python3 .github/scripts/build-certs-index.py`, `python3 .github/scripts/build-provider-indexes.py`, `python3 .github/scripts/build-flashcards.py` and `python3 .github/scripts/check-readme-counts.py --fix`.
+
+### Done when
+
+- `test -f exams/azure/ai-200/README.md`
+- `test -f exams/azure/ai-200/fact-sheet.md`
+- `test -f exams/azure/ai-200/practice-plan.md`
+- `test -f exams/azure/ai-200/scenarios.md`
+- `test -f exams/azure/ai-200/strategy.md`
+- `grep -qF 'study-guides/ai-200' exams/azure/ai-200/README.md`
+- `grep -qF 'Develop AI solutions by using Azure data management services (25-30%)' exams/azure/ai-200/README.md`
+- `grep -qF 'ai-200/' exams/azure/README.md`
+- `bash .github/scripts/validate-cert-structure.sh`
+- `python3 .github/scripts/build-certs-index.py --check`
+- `python3 .github/scripts/build-provider-indexes.py --check`
+- `python3 .github/scripts/build-flashcards.py --check`
+- `python3 .github/scripts/check-readme-counts.py --check`
+- `python3 .github/scripts/check-internal-links.py`
+- `bash .github/scripts/validate-frontmatter.sh`
