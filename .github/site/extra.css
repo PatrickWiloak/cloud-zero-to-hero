@@ -670,6 +670,7 @@
 .z2h-family a:hover { color: #fff; border-bottom-color: var(--fam, #fff); }
 .z2h-family a[aria-current="page"] { color: var(--fam); border-bottom-color: var(--fam); }
 .z2h-family a.z2h-family__nw { font-weight: 400; color: #737373; }
+@media (max-width: 30em) { .z2h-family { flex-wrap: nowrap; gap: 0.9rem; } .z2h-family a.z2h-family__nw { display: none; } }
 
 /* Site CTA (the only per-site values the gitGood look block reads): the
    bright accent, its hover, and its RGB triplet. */
