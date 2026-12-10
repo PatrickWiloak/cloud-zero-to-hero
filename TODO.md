@@ -4,6 +4,10 @@ Working task list for **cloud-zero-to-hero** (Cloud Zero to Hero, https://cloud.
 
 ---
 
+## llms.txt (2026-12-09)
+
+- [ ] 2026-12-10 (Claude) after the deploy, check `curl -sI https://cloud.noblerworks.com/llms.txt` is 200 and the key-facts numbers match the home page; then tick engineering-standards TODO (llms.txt, rule 8).
+
 ## Search pruning (2026-12-02)
 
 - [ ] 2027-01-13 Judge: Search Console `sc-domain:noblerworks.com`, pages on cloud.noblerworks.com with impressions in the last 14 days vs 52 (2026-11-17..30). Still mostly "Crawled - currently not indexed" (URL Inspection)? Prune deeper: zero-impression `resources/` leaves next.
@@ -77,7 +81,7 @@ Read-only fleet audit (9 agents, nothing changed). Each line: effort S (<half da
 - [x] 2026-11-07 Terraform Associate moved to 004 (HashiCorp page + 004 content list read; two new notes, 7 new questions).
 - [x] 2026-11-21 Terraform Associate question count / passing score / 003 retirement ✅ 2026-11-22 none is on HashiCorp's cert page, infra-automation page or 004 content list (1 h, $70.50, 2 yr, Terraform 1.12 re-confirmed); fact-sheet's "not verified" stands. Only third parties give 003 retired 2026-01-07.
 - [ ] 2026-12-13 (Claude) Terraform Associate: re-verify the 003-era sections (objectives 1-3, 5-7) of `exams/hashicorp/terraform-associate` line by line against developer.hashicorp.com/terraform docs. [M]
-- [ ] 2026-12-08 Port the 12-01 learning-paths fix (AI-102 -> AI-103, DVA-C02 -> DVA-C03 links) to the data- and security-zero-to-hero copies (byte-identical rule).
+- [x] ✅ 2026-12-09 data + security copies now byte-identical to cloud/ai. Was: 2026-12-08 Port the 12-01 learning-paths fix (AI-102 -> AI-103, DVA-C02 -> DVA-C03 links) to the data- and security-zero-to-hero copies (byte-identical rule).
 - [x] ✅ 2026-12-01 DVA-C02 marked RETIRED (README, certs.json, indexes); `*-03-revisions` URLs still redirect to the guide index. Was: 2026-12-02 Re-read AWS exam-guide Revisions for SAP-C03/DVA-C03 ✏️ 2026-11-22 no `*-03-revisions` page yet (both URLs redirect to the guide index); fact-sheets already state delivery/validity/languages. SAP-C02 marked retired. Next: mark DVA-C02 retired after 11-30 (`exams/aws/associate/developer-dva-c02/README.md` notice).
 - [ ] **Version or code mismatches to confirm, then fix.** Oracle OCI codes -24/-25 are stale (-26 pages exist for Foundations, Architect Associate and Professional [H]; Developer is "Developer Professional" in the catalog [M]); FinOps analyst is "FinOps Certified FOCUS Analyst" and the code "FOCA" is unsourced [L].
 - [x] 2026-11-06 GitHub Administration validity corrected to 2 years.

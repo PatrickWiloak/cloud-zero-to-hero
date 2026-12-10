@@ -108,6 +108,8 @@ theme:
 # Per-page <title>, meta description and JSON-LD. See the module docstring.
 hooks:
   - .github/scripts/site_hooks.py
+  # /llms.txt from the nav + home page (byte-identical in all four repos).
+  - .github/scripts/llms_txt.py
 
 plugins:
   - search:

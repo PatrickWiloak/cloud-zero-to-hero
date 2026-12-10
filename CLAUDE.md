@@ -82,6 +82,7 @@ The script counts via `git ls-files`, never a filesystem walk: a local site buil
 
 - **Exam-alerts box**: `.github/site-overrides/partials/z2h-alerts.html` is byte-identical in all four Zero to Hero repos (edit all four together); it renders only when `mkdocs.yml` `extra.z2h_alerts_api` is set, on cert main pages (`z2h_cert`, set by the site hook) and the home page. Backend and emails: noblerworks `lambda/z2h-*.ts`. The consent line must keep disclosing the gitGood + Nobler Works mentions.
 - **Search pruning + gitGood box (2026-12-02)**: `.github/scripts/site_hooks.py` noindexes the per-exam template pages (`THIN_CERT_PAGES`) and repo housekeeping pages unless listed in `.github/site/search-earned.txt`; `.github/site-overrides/sitemap.xml` leaves noindexed pages out; exam landing pages get a gitGood practice link from `.github/site/gitgood-practice.json`. Same rule in all four repos - edit together.
+- **`/llms.txt` (2026-12-09)**: written at build time by the MkDocs hook `.github/scripts/llms_txt.py` (byte-identical in all four repos; ai: `scripts/`) from `mkdocs.yml`, the home page's intro/stat-strip and the nav with each page's description; never hand-keep one. Engineering-standards search-indexing rule 8.
 
 ## Docs stay current
 - Update README, `docs/`, this CLAUDE.md and TODO.md **in the same commit** as the change that makes them wrong, never in a later cleanup. A stale doc is a bug.
