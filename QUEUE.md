@@ -359,10 +359,11 @@ Changes:
 
 ## Q-010: GitHub Administration scenarios - add two GitHub Support scenarios for Domain 1
 
-- status: approved
+- status: done
 - added: 2026-12-10
 - source: Search Console, last 28 days: /exams/github/administration/scenarios: 61 impressions, position 6.5, 0 clicks
 - allow: `exams/github/administration/scenarios.md`
+- result: 2026-12-11 loop/queue-q-010 (not pushed) - done-when + gate passed, reviewer approved: Both scenarios match the spec and its recorded vendor facts, stay in scope and fill the gap; extra Scenario 8 details we
 
 ### Spec
 
