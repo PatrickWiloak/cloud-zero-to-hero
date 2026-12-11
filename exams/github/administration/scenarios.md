@@ -100,6 +100,56 @@
 - Developers need personal GitHub accounts
 - Less strict compliance requirements
 
+---
+
+## Scenario 7: Collecting Diagnostic Data for GitHub Support
+
+**Scenario**: Users of a GitHub Enterprise Server (GHES) instance have seen intermittent 500 errors for five days. The administrator opens a ticket, and GitHub Support wants logs that go back to when the errors began. The administrator has SSH access to the instance. What should they collect?
+
+**Solution Pattern**:
+- Match the file to the question Support is asking:
+  - **Diagnostics file**: the instance's settings and environment
+  - **Support bundle**: a diagnostics file plus sanitized logs from the past two days by default
+  - **Extended support bundle**: a diagnostics file plus sanitized logs from the past eight days
+- The errors began five days ago, so choose the **extended support bundle**
+- Create it over SSH. The `-x` flag makes the bundle extended:
+
+```bash
+ssh -p 122 admin@HOSTNAME -- 'ghe-support-bundle -o -x' > support-bundle.tgz
+```
+
+- Upload the file to the open ticket
+
+**Common Distractors**:
+- Running `ghe-support-bundle -o` without `-x` (the default two days of logs miss the start of the problem)
+- Sending only the output of `ghe-diagnostics` (it describes settings and environment, and does not include the log files)
+- Looking for the extended bundle in the Management Console (it offers the diagnostics file and the standard bundle, but the extended bundle needs SSH)
+
+**[📖 Providing data to GitHub Support](https://docs.github.com/en/enterprise-server@latest/support/contacting-github-support/providing-data-to-github-support)** - What each file contains and how to create and upload it
+
+---
+
+## Scenario 8: Choosing a Support Ticket Priority
+
+**Scenario**: The replica node in a production GHES high availability setup has failed. The primary still serves all users at normal speed, but the instance has lost its redundancy. The administrator is writing the support ticket. Which priority fits?
+
+**Solution Pattern**:
+- Ask two questions: is production failing, and how much does it affect the business?
+- Production is affected but the business impact is limited, so this is **High**
+- Describe the business impact and suggest an urgency in the ticket. GitHub sets the priority and can change it later
+- Know when each level applies:
+  - **Urgent**: production is failing and the failure directly impacts the operation of your business
+  - **High**: production is failing, but the impact on your business is limited
+  - **Normal**: limited or moderate issues, or general questions about running the instance
+  - **Low**: a question or suggestion that is not time-sensitive and does not block your team
+
+**Common Distractors**:
+- Asking for Urgent because the failure is in production (Urgent also needs a direct impact on business operations, such as an outage of core Git functionality for all users)
+- Asking for Normal because users have not noticed (reduced redundancy from a failed high availability node is one of GitHub's examples of High)
+- Asking for Low because there is a working primary (Low is for questions and suggestions, not a production failure)
+
+**[📖 About ticket priority](https://docs.github.com/en/enterprise-server@latest/support/learning-about-github-support/about-ticket-priority)** - GitHub's definitions and examples for each priority level
+
 ## Key Decision Factors
 
 ### Domain Priority for Study
