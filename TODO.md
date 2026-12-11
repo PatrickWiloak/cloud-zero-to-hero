@@ -222,19 +222,8 @@ all 783 now repaired**, each replacement fetched and title-checked. The old-to-n
       `/STUDY-HUB/` is "URL is unknown to Google". The sitemap serves fine (200, `application/xml`). Read via the GSC
       API as `nobler-reporting`. Next (Pat, 2026-10-28, browser): resubmit the sitemap and Request indexing on
       `/STUDY-HUB/`; re-check 2026-11-01.
-- [ ] **Patrick: unblock site analytics (2 steps, ~3 min), then hand back to Claude.** The site has no analytics
-      ✏️ 2026-11-19: now covers all 7 noblerworks.com subdomains (cloud, data, ai, security, forbidden, wargames, ironsight); SA re-tested, still 403 creating a property. Their Search Console rows are on the Growth Board meanwhile.
-      at all; the only visitor numbers are GitHub's 14-day repo traffic. Plan agreed 2026-09-28: GA4 behind
-      Material's cookie consent banner (feeds the Nobler OS dashboard) **plus** Cloudflare Web Analytics
-      (cookieless, no banner, the honest full count - GA undercounts EU visitors who decline).
-  - **GA4:** the `nobler-reporting` SA is only *Viewer* on the NoblerWorks GA account (403 creating a property).
-    Either (a) GA Admin → Account access management → add `nobler-reporting@nobler-os.iam.gserviceaccount.com`
-    as **Editor** (then Claude creates this and future properties), or (b) create property "Zero to Hero" with a
-    Web stream for the site URL yourself and give Claude the `G-…` ID and the numeric property ID.
-  - **Cloudflare:** sign up free at dash.cloudflare.com → Analytics & Logs → Web Analytics → Add a site →
-    `patrickwiloak.github.io`, **JavaScript snippet** option (not automatic setup) → give Claude the `token`.
-  - **Then Claude:** GA via `extra.analytics` + `extra.consent` in `mkdocs.yml`; Cloudflare beacon in
-    `.github/site-overrides/main.html`; add the property to Nobler OS (see nobler-os TODO.md); confirm hits in both.
+- [x] ✅ 2026-12-10 Site analytics: one opt-in GA4 property (569180917, `G-K9G8T8XMYR`) for all seven content subdomains, split by hostname. Cloudflare analytics skipped unless exact counts are needed.
+- [ ] 2026-12-17 (Claude) GA4 property 569180917 shows hits by hostname from real visitors who accepted; then add it to the Nobler OS Traffic tab (`ga-properties.ts` + `analytics-api.ts`).
   - **Then Patrick, one click:** GA Admin → Search Console links → link the property to the Search Console
     property created 2026-09-28 (no API for this).
 - [ ] **Patrick: Bing Webmaster Tools** → Import from Google Search Console once the property above exists

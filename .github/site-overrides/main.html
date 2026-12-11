@@ -105,6 +105,8 @@
     while the hero is off screen. -#}
 {% block scripts %}
   {{ super() }}
+  {# Opt-in Google Analytics + cookie banner. Canonical copy: engineering-standards/scripts/templates/. #}
+  <script defer src="{{ 'assets/javascripts/site-analytics.js' | url }}"></script>
   <script>
   (function () {
     var hero = document.querySelector(".home-hero");
