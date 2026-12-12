@@ -449,3 +449,38 @@ Rules for the build:
 - `python3 .github/scripts/check-readme-counts.py --check`
 - `python3 .github/scripts/check-internal-links.py`
 - `bash .github/scripts/validate-frontmatter.sh`
+
+## Q-012: GCP provider page - which Google Cloud exam first
+
+- status: approved
+- added: 2026-12-12
+- source: Search Console, last 28 days: /exams/gcp: 41 impressions, position 7.1, 0 clicks
+- allow: `exams/gcp/README.md`
+
+### Spec
+
+`exams/gcp/README.md` is a two-line intro plus the generated 7-row cert table, so a reader who finds it in search has no reason to pick a guide. Add a hand-written section ABOVE the `<!-- BEGIN GENERATED: provider-certs` marker, headed `## Which Google Cloud exam should I take first?`; do not edit inside the generated block (build-provider-indexes.py writes it). Same shape as the done items Q-001 and Q-002 for the HashiCorp and GitHub provider pages.
+
+Covered elsewhere: resources/certification-roadmap-cloud-engineer.md (a GCP ladder inside a multi-cloud career track: Cloud Digital Leader, then Associate Cloud Engineer, with its prerequisites line), resources/certification-roadmap-multi-cloud.md (picks Digital Leader or Associate Cloud Engineer as the GCP step), resources/certification-roadmap-devops-sre.md (recommends Associate Cloud Engineer before DevOps work), resources/certification-roadmap-solutions-architect.md (GCP step on the architect track), resources/certification-roadmap-finops.md (Digital Leader or Associate Cloud Engineer as the GCP option), learn/cloud-from-scratch.md (GCP in a beginner path). A grep of exams/gcp for 'exam first', 'start here' and 'study order' matched no provider-level ordering. What this adds: an order and decision list on the GCP provider page itself, from the seven guides in this repo.
+
+Lines the item builds on (the file has them exactly so):
+> exams/gcp/README.md:1: # GCP certifications
+> exams/gcp/README.md:3: Study guides for GCP in this repo. For the full picture across every provider, see [STUDY-HUB.md](../../STUDY-HUB.md).
+> exams/gcp/README.md:5: <!-- BEGIN GENERATED: provider-certs - edit .github/scripts/build-provider-indexes.py, not this block -->
+
+Use only facts stated in the seven guide READMEs under `exams/gcp/` (read each one; do not add figures they do not state, and write "not stated in the guide" where a README has no value). Known values in them: Digital Leader 90 minutes, $99 USD, valid 3 years; Associate Cloud Engineer 2 hours, $125 USD, 3 years, recommended 6+ months hands-on; Cloud Architect, Cloud Developer and Cloud DevOps Engineer 2 hours, $200 USD, 2 years, recommended 3+ years industry experience including 1+ year on GCP; Network Engineer and Workspace Administrator lines as in their READMEs. Cite no vendor figures beyond those.
+
+Changes:
+- A decision list by reader: new to cloud or non-technical (Digital Leader), hands-on admin/operator (Associate Cloud Engineer), Workspace admin (Workspace Administrator, separate track from the Cloud ladder), and the four Professional guides (Cloud Architect, Cloud Developer, Cloud DevOps Engineer, Cloud Network Engineer) each in one line saying who it suits, taken from that README.
+- A suggested order for someone who wants several (Digital Leader, then Associate Cloud Engineer, then one Professional), one sentence of reasoning each, drawn from the READMEs' prerequisite lines.
+- A compact table (guide, duration, cost, validity, recommended experience) copied from the READMEs.
+- Relative links to each guide folder. Add no exam version, availability or retirement claims.
+
+### Done when
+
+- `grep -qF 'Which Google Cloud exam should I take first?' exams/gcp/README.md`
+- `grep -qF '(cloud-network-engineer/)' exams/gcp/README.md`
+- `grep -qF 'recommended' exams/gcp/README.md`
+- `python3 .github/scripts/build-provider-indexes.py --check`
+- `python3 .github/scripts/check-internal-links.py`
+- `bash .github/scripts/validate-frontmatter.sh`
