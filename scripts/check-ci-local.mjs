@@ -178,6 +178,25 @@ if (process.env.SKIP_LOCAL_CI === '1') {
   process.exit(0);
 }
 
+// SHARED MEMORY CEILING (2026-11-21). The whole gate - every step, every jest/vitest/turbo
+// worker - runs inside nw-gates.slice (engineering-standards/scripts/install-gate-slice.sh;
+// 60% of RAM, swap capped), which every other gate and `gate-slot` command shares. On
+// 11-21 an uncapped jest run plus two gates took WSL from 12 GB to 37 of 40 GB in four
+// minutes and WSL went down; now the kernel kills inside the slice and the gate goes red
+// instead. No systemd user manager or no slice installed = uncapped, as before (CI too).
+// LOCAL_CI_NO_MEMCAP=1 skips it; LOCAL_CI_MEM_CAPPED=1 marks a process already inside.
+// The gate MOVES ITSELF into a transient scope there (StartTransientUnit with its own pid) rather
+// than re-running under a wrapper: same pid, so a killed gate still frees its slot, and every
+// child it starts inherits the ceiling. A process killed at the ceiling shows as exit 137.
+if (process.env.LOCAL_CI_MEM_CAPPED !== '1' && process.env.LOCAL_CI_NO_MEMCAP !== '1' && !process.env.CI
+    && spawnSync('systemctl', ['--user', 'cat', 'nw-gates.slice'], { stdio: 'ignore' }).status === 0) {
+  const r = spawnSync('busctl', ['--user', 'call', 'org.freedesktop.systemd1', '/org/freedesktop/systemd1',
+    'org.freedesktop.systemd1.Manager', 'StartTransientUnit', 'ssa(sv)a(sa(sv))', `local-ci-${process.pid}.scope`, 'fail',
+    '2', 'PIDs', 'au', '1', String(process.pid), 'Slice', 's', 'nw-gates.slice', '0'], { encoding: 'utf8' });
+  if (r.status === 0) process.env.LOCAL_CI_MEM_CAPPED = '1';
+  else console.log(`${C.y}[local-ci] could not enter nw-gates.slice (${(r.stderr || r.error?.code || '').trim()}) - running uncapped${C.n}`);
+}
+
 // argv: [range] [pushed sha] [remote ref]. The pre-push hook passes all three;
 // older hooks pass only the first one or two, and the branch then comes from HEAD.
 const range = process.argv[2] || '';
