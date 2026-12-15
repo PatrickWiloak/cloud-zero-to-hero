@@ -122,13 +122,13 @@ This three-step workflow is the foundation of all Terraform operations.
 
 ## Terraform Editions
 
-### Terraform Open Source (Community)
-- Free and open source
+### Terraform Community Edition (CLI)
+- Free to use; source-available under the Business Source License 1.1 since v1.6.0, so no longer an open-source license ([LICENSE](https://github.com/hashicorp/terraform/blob/main/LICENSE))
 - CLI-driven workflow
 - Local or remote state management
 - Full provider and module ecosystem
 
-### Terraform Cloud
+### HCP Terraform (formerly Terraform Cloud)
 - SaaS offering with free tier
 - Remote state management with encryption
 - Remote plan and apply execution
@@ -137,10 +137,10 @@ This three-step workflow is the foundation of all Terraform operations.
 - VCS integration (GitHub, GitLab, Bitbucket)
 - Policy as Code with Sentinel or OPA
 
-**[📖 Terraform Cloud](https://developer.hashicorp.com/terraform/cloud-docs)** - Cloud platform documentation
+**[📖 HCP Terraform](https://developer.hashicorp.com/terraform/cloud-docs)** - Cloud platform documentation
 
 ### Terraform Enterprise
-- Self-hosted version of Terraform Cloud
+- Self-hosted version of HCP Terraform
 - Air-gapped environment support
 - Audit logging and SAML SSO
 - Custom concurrency and SLA support
@@ -160,7 +160,7 @@ This three-step workflow is the foundation of all Terraform operations.
 - State file purpose and importance
 - Write-Plan-Apply workflow
 - Terraform vs other IaC tools
-- Terraform editions (OSS, Cloud, Enterprise)
+- Terraform editions (Community, HCP Terraform, Enterprise)
 
 ## Practice Questions to Consider
 - What are three benefits of Infrastructure as Code?

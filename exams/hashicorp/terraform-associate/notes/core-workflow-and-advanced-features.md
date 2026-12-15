@@ -188,7 +188,7 @@ resource "aws_instance" "web" {
 - Default workspace: `terraform.tfstate`
 - Named workspaces: the local backend keeps them in a separate directory (in a directory called `terraform.tfstate.d`, per the [workspaces page](https://developer.hashicorp.com/terraform/cli/workspaces))
 
-### CLI Workspaces vs Terraform Cloud Workspaces
+### CLI Workspaces vs HCP Terraform Workspaces
 | Feature | CLI Workspaces | Cloud Workspaces |
 |---------|---------------|-----------------|
 | State isolation | Yes | Yes |
@@ -203,7 +203,7 @@ resource "aws_instance" "web" {
 - Not ideal for entirely different infrastructure sets
 - Better suited for same config with different parameters
 - No built-in variable management per workspace (use conditionals)
-- For complex multi-environment setups, consider separate directories or Terraform Cloud
+- For complex multi-environment setups, consider separate directories or HCP Terraform
 
 ## Provisioners
 
@@ -349,7 +349,7 @@ terraform untaint aws_instance.web
 ### Advanced Features
 - Workspaces share configuration but have separate state
 - Default workspace cannot be deleted
-- CLI workspaces differ from Terraform Cloud workspaces
+- CLI workspaces differ from HCP Terraform workspaces
 - Provisioners are a last resort - always prefer native alternatives
 - `TF_LOG=TRACE` is the most verbose logging level
 - `terraform apply -replace` replaces `terraform taint`

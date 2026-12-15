@@ -308,7 +308,7 @@ resource "aws_instance" "web" {
 ```
 
 - Read-only queries to existing infrastructure
-- Populated during the plan phase
+- Read during the plan phase when possible; deferred to apply when an argument depends on a value not known until then
 - Referenced with `data.<type>.<name>.<attribute>`
 
 **[📖 Data Sources](https://developer.hashicorp.com/terraform/language/data-sources)** - Data source configuration

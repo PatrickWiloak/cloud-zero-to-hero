@@ -128,7 +128,7 @@ terraform {
 **[📖 Backend Configuration](https://developer.hashicorp.com/terraform/language/backend)** - Backend types and configuration
 **[📖 Remote State](https://developer.hashicorp.com/terraform/language/state/remote)** - Remote state overview
 
-### Terraform Cloud Backend
+### HCP Terraform Backend
 ```hcl
 terraform {
   cloud {
@@ -145,7 +145,7 @@ terraform {
 - Team access controls
 - The `cloud` block replaces the older `remote` backend
 
-**[📖 Terraform Cloud Configuration](https://developer.hashicorp.com/terraform/cli/cloud/settings)** - Cloud integration setup
+**[📖 HCP Terraform Configuration](https://developer.hashicorp.com/terraform/cli/cloud/settings)** - Cloud integration setup
 
 ### Backend Comparison
 
@@ -156,7 +156,7 @@ terraform {
 | GCS | Built-in | Built-in | Most common GCP backend |
 | Azure Blob | Built-in | Built-in | Most common Azure backend |
 | Consul | Built-in | Not stated; TLS to the agent is supported ([docs](https://developer.hashicorp.com/terraform/language/backend/consul)) | HashiCorp service |
-| Terraform Cloud | Built-in | Built-in | Recommended for teams |
+| HCP Terraform | Built-in | Built-in | Recommended for teams |
 
 ## State Locking
 
@@ -251,11 +251,11 @@ terraform init -migrate-state
 - Terraform detects backend change during init
 - Prompts to migrate existing state to new backend
 - `-migrate-state` explicitly requests migration
-- `-reconfigure` discards existing state (use with caution)
+- `-reconfigure` disregards the existing backend configuration and does not migrate state (the old state is left where it was)
 
 ### Migration Scenarios
 - **Local to S3:** Add S3 backend config, run `terraform init -migrate-state`
-- **S3 to Terraform Cloud:** Change to cloud block, run `terraform init -migrate-state`
+- **S3 to HCP Terraform:** Change to cloud block, run `terraform init -migrate-state`
 - **Backend to backend:** Update backend config, run `terraform init -migrate-state`
 
 ## Terraform Import
@@ -281,7 +281,7 @@ import {
 ```
 
 - Declarative approach to importing
-- Can generate configuration with `terraform plan -generate-config-out=generated.tf`
+- Can generate configuration with `terraform plan -generate-config-out=generated.tf` (marked experimental on the plan command page)
 - Supports multiple imports in a single operation
 - Preview with `terraform plan`
 
@@ -342,7 +342,7 @@ resource "aws_instance" "web" {
 - `terraform state rm` removes from state but does not destroy resources
 - `-migrate-state` vs `-reconfigure` during backend changes
 - Remote state data source for cross-project references
-- The `cloud` block replaces the `remote` backend for Terraform Cloud
+- The `cloud` block replaces the `remote` backend for HCP Terraform
 
 ## Key terms
 

@@ -29,9 +29,9 @@ HCP Terraform also keeps **state versions** (backups of previous state) and **ru
 
 ## 8b: Collaboration and governance
 
-The 004 content list maps this objective to these capabilities: the private registry, change requests, policy enforcement, projects, health assessments, teams, dynamic provider credentials, drift detection and variable sets.
+The 004 content list maps this objective to these capabilities: Explorer, the private registry, change requests, policy enforcement, projects, health assessments, teams, dynamic provider credentials, drift detection and variable sets.
 
-- **Policy enforcement** checks plans against rules (Sentinel or OPA) before apply, so a non-compliant plan cannot proceed.
+- **Policy enforcement** checks plans against rules (Sentinel or OPA) before apply; depending on its enforcement level, a failed policy can stop the run (and can be overridden with the right permissions).
 - **Teams and permissions** grant users and groups specific access to workspaces and projects.
 - **Private registry** shares approved modules and providers within an organization.
 - **Health assessments** include **drift detection** (does real infrastructure still match configuration) and **continuous validation** (do the custom conditions in your configuration still pass after provisioning). The documentation notes health assessments require the Standard or Premium edition.

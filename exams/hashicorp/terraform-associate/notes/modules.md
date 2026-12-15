@@ -237,23 +237,23 @@ module "ec2" {
 ### Public Registry
 - URL: `registry.terraform.io`
 - Thousands of community and verified modules
-- Verified modules are maintained by HashiCorp partners
+- Partner modules (the API still calls them `verified`) are published by HashiCorp partners and reviewed by HashiCorp ([partner modules](https://developer.hashicorp.com/terraform/registry/modules/partner))
 - Each module has documentation, inputs, outputs, and examples
 
 ### Private Registry
-- Available in Terraform Cloud and Enterprise
+- Available in HCP Terraform and Enterprise
 - Host organization-specific modules
 - Version control and access management
 - Same source format as public registry
 
-**[📖 Private Registry](https://developer.hashicorp.com/terraform/cloud-docs/registry)** - Terraform Cloud private registry
+**[📖 Private Registry](https://developer.hashicorp.com/terraform/cloud-docs/registry)** - HCP Terraform private registry
 
 ### Publishing to Public Registry
 - Module must be in a public GitHub repository
 - Repository name format: `terraform-<PROVIDER>-<NAME>`
 - Must have standard module structure (main.tf, variables.tf, outputs.tf)
 - Must use semantic versioning via Git tags
-- Must have a README.md
+- A README.md is recommended by the standard module structure but is not on the publishing requirements list
 
 **[📖 Publishing Modules](https://developer.hashicorp.com/terraform/registry/modules/publish)** - Publishing to the registry
 
