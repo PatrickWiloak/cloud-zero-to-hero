@@ -1,13 +1,13 @@
 ---
-last-updated: 2026-05-03
+last-updated: 2026-12-14
 ---
 
 # OCI Foundations (1Z0-1085-24) - Fact Sheet
 
 ## Quick Reference
 
-**Exam Code:** 1Z0-1085-24
-**Duration:** 90 minutes
+**Exam Code:** 1Z0-1085-24 (current: 1Z0-1085-26, per [Oracle MyLearn](https://mylearn.oracle.com/ou/exam-unproctored/oracle-cloud-infrastructure-foundations-associate-1z0-1085-26/163541/271368), read 2026-12-14; unproctored, no registration required)
+**Duration:** 60 minutes (1Z0-1085-26, MyLearn); -24 was 90
 **Questions:** 60 questions
 **Passing Score:** 68%
 **Cost:** $95 USD

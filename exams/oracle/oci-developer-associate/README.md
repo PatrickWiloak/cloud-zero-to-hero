@@ -15,10 +15,10 @@ The OCI Developer Associate certification validates skills in developing and dep
 - [Devops Monitoring](notes/03-devops-monitoring.md)
 ## 🎯 Exam Details
 
-- **Exam Code**: 1Z0-1084-24
-- **Duration**: 105 minutes
-- **Number of Questions**: 55 questions
-- **Passing Score**: 68%
+- **Exam Code**: 1Z0-1084-24 (this guide's version). The current exam is **1Z0-1084-26, now named Oracle Cloud Infrastructure Developer Professional** ([Oracle MyLearn exam page](https://mylearn.oracle.com/ou/exam/oracle-cloud-infrastructure-developer-professional-1z0-1084-26/163295/161763/271313), read 2026-12-14)
+- **Duration**: 90 minutes for 1Z0-1084-26 (MyLearn); the 105 minutes listed here before was for -24 and is unsourced
+- **Number of Questions**: 50 for 1Z0-1084-26 (MyLearn)
+- **Passing Score**: 68% (MyLearn, -26)
 - **Question Types**: Multiple choice, multiple select
 - **Cost**: $150 USD
 - **Validity**: Recertification required every 2 years
@@ -455,7 +455,7 @@ The OCI Developer Associate certification validates skills in developing and dep
 - **Automate deployments**: CI/CD for consistency
 
 ### Time Management
-- 105 minutes for 55 questions = ~1.9 minutes per question
+- 90 minutes for 50 questions = 1.8 minutes per question (1Z0-1084-26)
 - Code snippets may require more time to analyze
 - Flag uncertain questions for review
 - Leave 15 minutes for final review

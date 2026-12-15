@@ -1,15 +1,15 @@
 ---
-last-updated: 2026-05-03
+last-updated: 2026-12-14
 ---
 
 # OCI Architect Professional (1Z0-997-24) - Fact Sheet
 
 ## Quick Reference
 
-**Exam Code:** 1Z0-997-24
-**Duration:** 120 minutes
-**Questions:** 60 questions
-**Passing Score:** 68%
+**Exam Code:** 1Z0-997-24 (current: 1Z0-997-26, per [Oracle MyLearn](https://mylearn.oracle.com/ou/exam/oracle-cloud-infrastructure-architect-professional-1z0-997-26-new/164181/161770/271322), read 2026-12-14)
+**Duration:** 90 minutes (1Z0-997-26, MyLearn)
+**Questions:** 50 questions (1Z0-997-26, MyLearn)
+**Passing Score:** 68% (1Z0-997-26, MyLearn)
 **Cost:** $245 USD
 **Validity:** 18 months (non-renewing)
 **Delivery:** Pearson VUE (Testing center or online proctored)

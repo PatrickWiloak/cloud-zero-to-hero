@@ -17,8 +17,8 @@ The OCI Foundations certification validates foundational knowledge of core cloud
 - [Security IAM Observability](notes/03-security-iam-observability.md)
 ## 🎯 Exam Details
 
-- **Exam Code**: 1Z0-1085-24
-- **Duration**: 90 minutes
+- **Exam Code**: 1Z0-1085-24 (this guide's version). The current exam is **1Z0-1085-26** ([Oracle MyLearn exam page](https://mylearn.oracle.com/ou/exam-unproctored/oracle-cloud-infrastructure-foundations-associate-1z0-1085-26/163541/271368), read 2026-12-14): unproctored, no registration required, and the learning path that unlocks it is marked Free
+- **Duration**: 60 minutes for 1Z0-1085-26 (MyLearn); the 90 minutes listed here before was for -24
 - **Number of Questions**: 60 questions
 - **Passing Score**: 68%
 - **Question Types**: Multiple choice, multiple select
@@ -367,7 +367,7 @@ This is an entry-level certification with no formal prerequisites. However, bene
 - **Service Gateway**: Private access to Oracle services without internet
 
 ### Time Management
-- 90 minutes for 60 questions = 1.5 minutes per question
+- 60 minutes for 1Z0-1085-26 (question count not on the public MyLearn page; -24 had 60, so about 1 minute per question)
 - Flag uncertain questions for review
 - Don't spend more than 2 minutes on any single question
 - Leave 10-15 minutes at the end for review

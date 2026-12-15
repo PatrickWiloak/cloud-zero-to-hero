@@ -1,15 +1,15 @@
 ---
-last-updated: 2026-05-03
+last-updated: 2026-12-14
 ---
 
 # Oracle Cloud Infrastructure Developer Associate Fact Sheet
 
 ## 📋 Exam Overview
 
-**Exam Code:** 1Z0-1084-24 (Latest version)
-**Exam Name:** Oracle Cloud Infrastructure 2024 Developer Associate
-**Duration:** 90 minutes
-**Questions:** 55 questions
+**Exam Code:** 1Z0-1084-24 (this guide's version; current: 1Z0-1084-26, per [Oracle MyLearn](https://mylearn.oracle.com/ou/exam/oracle-cloud-infrastructure-developer-professional-1z0-1084-26/163295/161763/271313), read 2026-12-14)
+**Exam Name:** Oracle Cloud Infrastructure 2024 Developer Associate (-26 is named Oracle Cloud Infrastructure Developer Professional)
+**Duration:** 90 minutes (1Z0-1084-26, MyLearn)
+**Questions:** 50 questions (1Z0-1084-26, MyLearn; -24 had 55)
 **Question Format:** Multiple choice and multiple select
 **Passing Score:** 68%
 **Cost:** $150 USD (may vary by region)

@@ -15,10 +15,10 @@ The OCI Architect Professional certification validates advanced skills in design
 - [Advanced Services Optimization](notes/03-advanced-services-optimization.md)
 ## 🎯 Exam Details
 
-- **Exam Code**: 1Z0-997-24
-- **Duration**: 150 minutes (2.5 hours)
-- **Number of Questions**: 60 questions
-- **Passing Score**: 68%
+- **Exam Code**: 1Z0-997-24 (this guide's version). The current exam is **1Z0-997-26** ([Oracle MyLearn exam page](https://mylearn.oracle.com/ou/exam/oracle-cloud-infrastructure-architect-professional-1z0-997-26-new/164181/161770/271322), read 2026-12-14)
+- **Duration**: 90 minutes for 1Z0-997-26 (MyLearn); the 150 minutes listed here before was for -24 and is unsourced
+- **Number of Questions**: 50 for 1Z0-997-26 (MyLearn)
+- **Passing Score**: 68% (MyLearn, -26)
 - **Question Types**: Multiple choice, multiple select, scenario-based
 - **Cost**: $245 USD
 - **Validity**: Recertification required every 2 years
@@ -455,7 +455,7 @@ The OCI Architect Professional certification validates advanced skills in design
 - **Operational excellence**: Automate and monitor everything
 
 ### Time Management
-- 150 minutes for 60 questions = 2.5 minutes per question
+- 90 minutes for 50 questions = 1.8 minutes per question (1Z0-997-26)
 - Scenario questions may require 3-5 minutes
 - Read all answer options carefully
 - Flag complex questions for review
