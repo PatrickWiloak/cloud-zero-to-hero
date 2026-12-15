@@ -26,7 +26,7 @@ Working task list for **cloud-zero-to-hero** (Cloud Zero to Hero, https://cloud.
 - [x] 2026-11-30 STUDY-HUB paths + 3 lab tags moved from DVA-C02/SAP-C02 to DVA-C03/SAP-C03; lab map regenerated.
 - [x] 2026-11-30 Datadog Fundamentals (32 Q) and Splunk Core User (33 Q) banks added and indexed; Datadog hostname order, Metrics Catalog and two Splunk note errors fixed.
 - [x] 2026-11-30 This site no longer stages `docs/content-gaps-*` / `docs/verification-*` (`EXCLUDED_DOC_GLOBS` in build-site.py; `exclude_docs` alone leaves them in the generated nav and docs index).
-- [ ] 2026-12-07 Same exclusion for data-, security- and ai-zero-to-hero (data has an uncommitted `exclude_docs` from another session; check its strict build). ✏️ 2026-12-01 ai already excludes them (`exclude_docs` + `REPO_DOCS`, 0 in its sitemap); data + security left.
+- [x] 2026-12-07 Same exclusion for data-, security- and ai-zero-to-hero (data has an uncommitted `exclude_docs` from another session; check its strict build). ✏️ 2026-12-01 ai already excludes them (`exclude_docs` + `REPO_DOCS`, 0 in its sitemap); data + security left. ✅ 2026-12-14 data + security live: content-gaps/verification pages 404, 0 in sitemaps, not linked from /docs/ (their exclude_docs suffice)
 
 ## README refresh (2026-11-24)
 - [ ] 2026-11-24 Same stale gitGood promo (13 banks/608 Q, 1,950+, $64/yr; live is 49 exams, 3,500+, $48/yr) is in the data-, security- and ai-zero-to-hero READMEs + home.md; port this repo's 11-24 wording. ✏️ 2026-12-01 ai README ported; data + security left.
