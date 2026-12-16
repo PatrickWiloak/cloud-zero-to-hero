@@ -486,3 +486,47 @@ Changes:
 - `python3 .github/scripts/build-provider-indexes.py --check`
 - `python3 .github/scripts/check-internal-links.py`
 - `bash .github/scripts/validate-frontmatter.sh`
+
+## Q-013: EX294 study guide (Red Hat Certified Advanced System Administrator in Ansible)
+
+- status: approved
+- added: 2026-12-16
+- source: docs/content-gaps-2026-11-25.md wave 3 item 8 (EX294); Red Hat's exam page (https://www.redhat.com/en/services/training/ex294-red-hat-certified-engineer-rhce-exam-red-hat-enterprise-linux-9, fetched 2026-12-16) is live, titled "Red Hat Certified Advanced System Administrator in Ansible Exam"
+- allow: `exams/redhat/ex294/**`, `exams/redhat/README.md`, `exams/redhat/rhcsa-ex200/README.md`, `docs/certs.json`, `README.md`, `STUDY-HUB.md`
+
+### Spec
+
+Create `exams/redhat/ex294/` in the house shape of `exams/redhat/rhcsa-ex200/` (read it first): `README.md` (H1 `# Red Hat Certified Advanced System Administrator in Ansible (EX294)`), `fact-sheet.md` (frontmatter `last-updated` = build date), `notes/` with one file per objective group below (in-depth teaching prose with short playbook examples, not bullet cheat sheets), `practice-plan.md` and `scenarios.md` (at least 8 original scenarios in the existing format). The RHCSA and EX280 guides have no `strategy.md`, so none is needed. Write it fresh; the RHCSA notes are not Ansible notes.
+
+Covered elsewhere: exams/redhat/rhcsa-ex200/README.md (one "After RHCSA" bullet naming the exam), exams/redhat/rhcsa-ex200/fact-sheet.md (a ladder table row "RHCE (EX294) - Ansible automation"), exams/redhat/openshift-administrator-ex280/README.md (no Ansible content), exams/linux-foundation/lfcs/README.md (names RHCSA/RHCE as options), resources/certification-roadmap-devops-sre.md (a Red Hat Certified Engineer (RHCE) section and Ansible bullets), exams/comptia/linux-plus/notes/04-automation-orchestration-scripting.md (Ansible among automation tools), exams/linux-foundation/lfca/notes/04-devops-fundamentals.md (Ansible mentioned for DevOps basics), exams/gcp/cloud-devops-engineer/notes/infrastructure-automation.md (Ansible in GCP automation), exams/hashicorp/packer/notes/03-provisioners-and-post-processors.md (the Ansible provisioner), resources/decision-matrix-iac-tool.md (Ansible in a tool comparison), learn/concepts/infrastructure-as-code-explained.md (Ansible mention), docs/content-gaps-2026-11-25.md and docs/improvement-roadmap.md (the plans that asked for it). A repo search for 'EX294' and 'RHCE' found no guide folder, and no file teaches playbooks, roles, Content Collections, ansible-navigator or Ansible Vault for an exam. What this adds: that guide, organised by the exam objectives.
+
+Lines the item builds on (the files have them exactly so):
+> exams/redhat/rhcsa-ex200/README.md:126: - **Red Hat Certified Engineer (RHCE) - EX294** - automation with Ansible. RHCSA is a prerequisite.
+> README.md:166: | 🎩 [Red Hat](./exams/redhat/) | 2 | RHCSA (EX200), OpenShift Administrator (EX280) |
+> STUDY-HUB.md:164: | **Red Hat** | 2 | RHCSA (EX200), OpenShift Administrator (EX280) | [exams/redhat/](./exams/redhat/) |
+
+Vendor facts (Red Hat exam page above, fetched 2026-12-16): title "Red Hat Certified Advanced System Administrator in Ansible Exam", code EX294; objectives are based on "the most recent Red Hat product version available"; duration and price are not shown on the page; configurations must persist after reboot without intervention. Objective groups it lists, which are the note outline: core RHCSA skills (essential tools, running systems, local storage, file systems, deployment and maintenance, users and groups, security, simple shell scripts); Ansible fundamentals (inventories, modules, variables, facts, loops, conditionals, plays, error handling, playbooks, configuration files, roles, provided documentation); configuration (`ansible.cfg`, `ansible-navigator.yml`, static inventories, managed node setup, SSH key distribution, privilege escalation, file deployment); running playbooks (ansible-navigator and ansible-playbook, finding and using modules from Content Collections); Git basics; VS Code with an Ansible development container; plays and playbooks (common modules, registering output, conditionals, error handling, bringing systems to a state); roles and Content Collections; RHCSA tasks automated with Ansible (packages, services, firewall, file systems, storage, file content, archiving, scheduled tasks, security, users and groups); content management (Jinja2 templates, Ansible Vault).
+
+Rules for the build:
+- Fetch the exam page again and take every exam fact from it; write "not stated by Red Hat" for duration, question format, cost, passing score and validity, and never estimate domain weights. Put the page URL under "Official resources" in the README. Say the exam is hands-on and that RHCSA is a prerequisite only if the page or the existing RHCSA README line above says so; otherwise write "see the exam page".
+- Technical claims in the notes link docs.ansible.com or docs.redhat.com pages that show them. Leave out any figure you cannot fetch. Original scenarios only.
+- `exams/redhat/rhcsa-ex200/README.md`: change line 126 to link `../ex294/`; change nothing else there.
+- Then run `python3 .github/scripts/build-certs-index.py`, `python3 .github/scripts/build-provider-indexes.py`, `python3 .github/scripts/build-flashcards.py` and `python3 .github/scripts/check-readme-counts.py --fix`, and make sure README.md line 166 and STUDY-HUB.md line 164 show Red Hat as 3 with EX294 added (edit by hand if the generator does not).
+
+### Done when
+
+- `test -f exams/redhat/ex294/README.md`
+- `test -f exams/redhat/ex294/fact-sheet.md`
+- `test -f exams/redhat/ex294/practice-plan.md`
+- `test -f exams/redhat/ex294/scenarios.md`
+- `grep -qF 'redhat.com/en/services/training/ex294' exams/redhat/ex294/README.md`
+- `grep -qF 'ex294/' exams/redhat/README.md`
+- `grep -qF '../ex294/' exams/redhat/rhcsa-ex200/README.md`
+- `grep -qF 'EX294' STUDY-HUB.md`
+- `bash .github/scripts/validate-cert-structure.sh`
+- `python3 .github/scripts/build-certs-index.py --check`
+- `python3 .github/scripts/build-provider-indexes.py --check`
+- `python3 .github/scripts/build-flashcards.py --check`
+- `python3 .github/scripts/check-readme-counts.py --check`
+- `python3 .github/scripts/check-internal-links.py`
+- `bash .github/scripts/validate-frontmatter.sh`
