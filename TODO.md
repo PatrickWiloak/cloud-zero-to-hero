@@ -104,7 +104,7 @@ Read-only fleet audit (9 agents, nothing changed). Each line: effort S (<half da
 - [x] 2026-11-29 Verify from-memory details flagged in the 2026-10-22 rewrites: PCNE gcloud flags and Terraform Advanced OPA Rego sample. ✅ 2026-11-25 bgp-bps, PBR ilb-ip, SWP import OK; fixed firewall-rules migrate (beta, one mode per call, bind step) and PBR `default-routing`; Rego matches HashiCorp docs, v1 note added.
 - [x] (Claude) Reconcile README vs fact-sheet against vendor pages, not each other. ✅ 2026-12-14 public MyLearn exam pages read: 997-26 (90 min/50 q/68%), 1084-26 (now Developer Professional, 90/50/68%), 1085-26 (60 min, unproctored) in guides + certs.json; IBM/PL-900/1072-26 done 11-22.
 - [ ] 2026-12-21 Pat: signed in at mylearn.oracle.com, paste 1Z0-1072-26 questions/score and 1Z0-1067-26 details (3rd parties say renamed Cloud Operations Professional; no public Oracle page found).
-- [ ] 2026-12-19 (Claude) PL-900: rewrite notes + practice plan to the July 2026 outline (new Copilot Studio agents note, drop Power BI, Power Pages build), then re-read the study guide for the 2026-12-18 English update.
+- [x] 2026-12-19 (Claude) PL-900: rewrite notes + practice plan to the July 2026 outline (new Copilot Studio agents note, drop Power BI, Power Pages build), then re-read the study guide for the 2026-12-18 English update. ✅ 2026-12-19 9a17a74: one note per domain (new Copilot Studio agents; Power BI note → Dataverse/admin), plan on 5 domains, no Power BI/Pages build labs; guide re-read: Dec 18 outline, same weights, changes Minor
 - [x] 2026-11-06 Salesforce Administrator renamed Platform Administrator (Plat-Admn-201) from the credential page.
 - [x] 2026-11-22 VCP-DCV + IBM links ✅ 2026-11-22 Broadcom page (headless browser) still lists 2V0-21.23 (vSphere 8.x Professional); IBM links re-pointed from the ibm-cloud-docs source: iam-iamoverview, account-billing-pricing-charges, -viewingusage, -billusagefaqs, -understand-reports.
 - [x] 2026-10-22 All 39 remaining 15-question banks expanded to 30 (new questions carry Key Concept links; Q1-15 in those banks do not).
@@ -225,7 +225,7 @@ all 783 now repaired**, each replacement fetched and title-checked. The old-to-n
       API as `nobler-reporting`. Next (Pat, 2026-10-28, browser): resubmit the sitemap and Request indexing on
       `/STUDY-HUB/`; re-check 2026-11-01.
 - [x] ✅ 2026-12-10 Site analytics: one opt-in GA4 property (569180917, `G-K9G8T8XMYR`) for all seven content subdomains, split by hostname. Cloudflare analytics skipped unless exact counts are needed.
-- [ ] 2026-12-17 (Claude) GA4 property 569180917 shows hits by hostname from real visitors who accepted; then add it to the Nobler OS Traffic tab (`ga-properties.ts` + `analytics-api.ts`).
+- [x] 2026-12-17 (Claude) GA4 property 569180917 shows hits by hostname from real visitors who accepted; then add it to the Nobler OS Traffic tab (`ga-properties.ts` + `analytics-api.ts`). ✅ 2026-12-19 12-05..12-18 users: ironsight 190, ai 41, wargames 27, cloud 12, security 9, data 7, forbidden 3; Traffic tab card nobler-os 4f2cacde6 (pushed, deploys at idle)
   - **Then Patrick, one click:** GA Admin → Search Console links → link the property to the Search Console
     property created 2026-09-28 (no API for this).
 - [ ] **Patrick: Bing Webmaster Tools** → Import from Google Search Console once the property above exists
