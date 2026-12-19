@@ -1,5 +1,5 @@
 ---
-last-updated: 2026-12-06
+last-updated: 2026-12-19
 difficulty: intermediate
 reading-time: 9 min
 ---
@@ -24,9 +24,11 @@ Each provider uses the word differently. This trips people up when they write on
 |---|---|---|
 | AWS | **Tags**. User-defined tags must be **activated as cost allocation tags** before they appear in cost reports | Cost Explorer, Cost and Usage Report, Budgets |
 | Azure | **Tags** on resources, resource groups and subscriptions | Cost analysis, exports, budgets |
-| Google Cloud | **Labels** for billing. Google Cloud also has a separate feature called **tags**, used for policy and access, not for billing | Cloud Billing export to BigQuery |
+| Google Cloud | **Labels** are the usual cost label. Google Cloud also has a separate Resource Manager feature called **tags**, built for policy and access; they are inherited down the hierarchy and also appear in the billing export, in their own column | Cloud Billing export to BigQuery |
 
-On Google Cloud, if you want costs to split by team, use labels. Resource Manager tags are a different system.
+On Google Cloud, if you want costs to split by team, start with labels. Resource Manager tags are a different system: they live in a separate `tags` field of the billing export, so a report built on `labels` will not see them.
+
+**[📖 Google Cloud: Standard usage cost data schema](https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/standard-usage)** - the `labels` and `tags` fields of the billing export
 
 **[📖 AWS cost allocation tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html)** - which tags appear in billing reports and how to activate them
 
@@ -86,7 +88,7 @@ This flow shows enforcement at the front door: a policy decides whether a reques
 The enforcement tools differ by provider:
 
 - **AWS.** Tag policies in AWS Organizations define allowed keys and values and report non-compliance. Service control policies and IAM conditions can deny creation without a tag. Infrastructure as code (see below) covers the rest.
-- **Azure.** Azure Policy has built-in definitions to require a tag, and ones using the Modify effect to add or inherit a tag from the resource group. Resources do not inherit resource group tags by default, which surprises many teams.
+- **Azure.** Azure Policy has built-in definitions to require a tag, and ones using the Modify effect to add or inherit a tag from the resource group. Resources do not inherit resource group tags by default, which surprises many teams. Cost Management also has a separate tag inheritance setting that copies subscription and resource group tags onto cost records only, without changing the resources.
 - **Google Cloud.** Labels can be set in infrastructure as code and on projects. Because project-level structure is a strong allocation unit on Google Cloud, many teams allocate by project and use labels for finer detail.
 
 **[📖 AWS Organizations tag policies](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html)** - standardize tags across accounts
@@ -141,7 +143,7 @@ Start with showback. Move to chargeback only when the allocation data has held u
 - **Tagging a person** as owner instead of a team.
 - **Forgetting to activate** cost allocation tags on AWS and then wondering why reports are empty.
 - **Assuming resource groups pass tags down** on Azure.
-- **Using Google Cloud tags** when you meant labels.
+- **Mixing Google Cloud tags and labels** for the same key, so a cost report built on one misses the other.
 - **No plan for shared costs**, so they are the biggest "untagged" bucket forever.
 - **Auditing once.** Tag compliance is a recurring check, not a project.
 
@@ -165,7 +167,7 @@ Start with showback. Move to chargeback only when the allocation data has held u
 
     <details>
     <summary>Answer</summary>
-    Labels. Google Cloud tags are a separate Resource Manager feature for policy and access. See: <a href="#tags-are-not-the-same-word-on-every-cloud">Tags are not the same word on every cloud</a>
+    Labels, as the usual choice. Google Cloud tags are a separate Resource Manager feature built for policy and access; they do reach the billing export, but in their own field. See: <a href="#tags-are-not-the-same-word-on-every-cloud">Tags are not the same word on every cloud</a>
     </details>
 
 3. You tagged resources correctly on AWS but your cost report shows no breakdown. What did you probably miss?

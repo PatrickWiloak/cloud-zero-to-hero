@@ -103,6 +103,7 @@ If you want exam coverage, head back to the [Study Hub](../../STUDY-HUB.md).
 | Topic | Read when... |
 |-------|--------------|
 | [DNS explained](./dns-explained.md) | You want to understand how the internet finds things |
+| [VPC peering vs transit gateway vs PrivateLink](./vpc-peering-vs-transit-gateway-vs-privatelink.md) | You need two or more networks (or one service) connected and don't know which tool fits |
 | [TLS and HTTPS](https://security.noblerworks.com/learn/concepts/tls-and-https/) | You want to know what the lock icon actually means |
 | [Secrets management](https://security.noblerworks.com/learn/concepts/secrets-management/) | You need credentials in an app without leaving copies everywhere |
 

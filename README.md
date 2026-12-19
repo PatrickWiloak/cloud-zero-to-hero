@@ -133,7 +133,7 @@ See the **[CHANGELOG](./CHANGELOG.md)** for the rolling history. Recent batches:
 A complete cloud learning resource. Whether you're starting fresh, building production systems, or chasing certifications:
 
 - ✅ **[Day One on-ramp](./learn/day-one/)** - terminal, git, HTTP, servers
-- ✅ **[38 concept pages](./learn/concepts/)** - cloud computing, regions, VPCs, DNS, CDNs, load balancing, containers, Kubernetes, serverless, Terraform, CI/CD, observability, cost, storage types, high availability, disaster recovery, API gateways, landing zones, IaC, GitOps, service mesh, platform engineering, edge
+- ✅ **[39 concept pages](./learn/concepts/)** - cloud computing, regions, VPCs, DNS, CDNs, load balancing, containers, Kubernetes, serverless, Terraform, CI/CD, observability, cost, storage types, high availability, disaster recovery, API gateways, landing zones, IaC, GitOps, service mesh, platform engineering, edge
 - ✅ **[Cloud from Scratch](./learn/cloud-from-scratch.md)** - a structured 8-phase path
 - ✅ **79 certification study guides** across 18 providers, 7,000+ embedded vendor doc links
 - ✅ **[7 cross-pillar topic indexes](./topics/)** - Kubernetes, networking, serverless, observability, SRE, platform engineering, FinOps (find everything by topic, not provider)
@@ -220,7 +220,7 @@ On the sibling sites: [Data Pipeline](https://data.noblerworks.com/resources/han
 ### **Deep Dive Guides**
 - **Migration:** [On-Prem to AWS](./resources/migration-guides/on-prem-to-aws.md) | [to Azure](./resources/migration-guides/on-prem-to-azure.md) | [to GCP](./resources/migration-guides/on-prem-to-gcp.md) | [Cloud-to-Cloud](./resources/migration-guides/cloud-to-cloud.md) | [Database (Data site)](https://data.noblerworks.com/resources/migration-guides/database-migration/)
 - **Well-Architected:** [AWS](./resources/well-architected/aws-well-architected.md) | [Azure](./resources/well-architected/azure-well-architected.md) | [GCP](./resources/well-architected/gcp-well-architected.md)
-- **Cost Optimization:** [AWS](./resources/cost-optimization/aws-cost-optimization.md) | [Azure](./resources/cost-optimization/azure-cost-optimization.md) | [GCP](./resources/cost-optimization/gcp-cost-optimization.md) | [Kubernetes](./resources/cost-optimization/kubernetes-cost-optimization.md) | [FinOps Principles](./resources/cost-optimization/finops-principles.md)
+- **Cost Optimization:** [AWS](./resources/cost-optimization/aws-cost-optimization.md) | [Azure](./resources/cost-optimization/azure-cost-optimization.md) | [GCP](./resources/cost-optimization/gcp-cost-optimization.md) | [Kubernetes](./resources/cost-optimization/kubernetes-cost-optimization.md) | [FinOps Principles](./resources/cost-optimization/finops-principles.md) | [Tagging Strategy](./resources/cost-optimization/resource-tagging-strategy.md)
 - **Troubleshooting:** [AWS](./resources/troubleshooting/aws-troubleshooting.md) | [Azure](./resources/troubleshooting/azure-troubleshooting.md) | [GCP](./resources/troubleshooting/gcp-troubleshooting.md) | [Kubernetes](./resources/troubleshooting/kubernetes-troubleshooting.md) | [CI/CD](./resources/troubleshooting/cicd-pipeline-troubleshooting.md) | [Terraform state and drift](./resources/troubleshooting/terraform-state-and-drift-troubleshooting.md)
 - **Networking:** [Hybrid Connectivity](./resources/networking-deep-dives/hybrid-connectivity.md) | [Multi-Cloud](./resources/networking-deep-dives/multi-cloud-networking.md) | [DNS Deep Dive](./resources/networking-deep-dives/dns-deep-dive.md) | [Load Balancing](./resources/networking-deep-dives/load-balancing-deep-dive.md)
 - **Compliance** (SOC 2, HIPAA, PCI DSS, GDPR, FedRAMP) lives on the [Security site](https://security.noblerworks.com/resources/compliance-guides/).
@@ -305,7 +305,7 @@ On the sibling sites: [Data Pipeline](https://data.noblerworks.com/resources/han
 - **Certifications:** 79
 - **Documentation links:** 7,000+
 - **Providers:** 18
-- **Concept pages:** 38
+- **Concept pages:** 39
 - **Service comparisons:** 7
 - **CLI cheat sheets:** 9
 - **Architecture patterns:** 12
@@ -325,7 +325,7 @@ cloud-zero-to-hero/
 ├── STUDY-HUB.md (full per-provider navigation)
 ├── CHANGELOG.md
 ├── learn/                # plain-English learning content
-│   ├── concepts/         # 38 bite-size concept pages
+│   ├── concepts/         # 39 bite-size concept pages
 │   ├── day-one/          # absolute-beginner on-ramp
 │   ├── cloud-from-scratch.md
 │   └── glossary.md

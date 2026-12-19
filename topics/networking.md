@@ -25,6 +25,7 @@ flowchart LR
 ## Learn
 
 - [VPC explained](../learn/concepts/vpc-explained.md) - private network basics, CIDR, subnets, route tables
+- [VPC peering vs transit gateway vs PrivateLink](../learn/concepts/vpc-peering-vs-transit-gateway-vs-privatelink.md) - joining two networks, many networks, or exposing one service
 - [DNS explained](../learn/concepts/dns-explained.md) - resolution, records, recursion, caching
 - [TLS and HTTPS](https://security.noblerworks.com/learn/concepts/tls-and-https/) - what TLS actually does
 - [CDN explained](../learn/concepts/cdn-explained.md) - edge caching, origin shielding

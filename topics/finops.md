@@ -43,6 +43,7 @@ flowchart LR
 - [Cost optimization: Azure](../resources/cost-optimization/azure-cost-optimization.md) - Reserved Instances, Hybrid Benefit, Cost Management
 - [Cost optimization: GCP](../resources/cost-optimization/gcp-cost-optimization.md) - committed use, sustained use, Recommender
 - [FinOps principles](../resources/cost-optimization/finops-principles.md) - the discipline itself
+- [Resource tagging strategy for cost allocation](../resources/cost-optimization/resource-tagging-strategy.md) - a small enforced schema, per-cloud enforcement, shared costs
 - [Well-architected: AWS cost pillar](../resources/well-architected/aws-well-architected.md), [Azure](../resources/well-architected/azure-well-architected.md), [GCP](../resources/well-architected/gcp-well-architected.md)
 - [Free tier guide](../resources/free-tier-guide.md) - free credits and continuous-free services for study
 
