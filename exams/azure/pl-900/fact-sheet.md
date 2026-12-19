@@ -1,5 +1,5 @@
 ---
-last-updated: 2026-11-22
+last-updated: 2026-12-19
 ---
 
 # PL-900: Microsoft Power Platform Fundamentals - Comprehensive Fact Sheet
@@ -8,18 +8,18 @@ last-updated: 2026-11-22
 
 **PL-900** validates foundational knowledge of Microsoft Power Platform capabilities and business value. This exam is designed for candidates who aspire to improve productivity by understanding Power Platform capabilities, creating simple solutions, and connecting services.
 
-**Exam Details:** (checked 2026-11-22)
+**Exam Details:** (checked 2026-12-19)
 - **Duration:** 45 minutes ([certification page](https://learn.microsoft.com/en-us/credentials/certifications/power-platform-fundamentals/))
 - **Questions:** Not stated by Microsoft
 - **Passing Score:** 700 or greater ([study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900))
 - **Cost:** Priced by the country or region where it is proctored (certification page)
 - **Format:** Proctored; Microsoft's exam sandbox shows the question types
 - **Languages:** English, Spanish, German, Chinese (Simplified), French, Korean, Japanese, Portuguese (Brazil), Russian, Arabic (Saudi Arabia), Chinese (Traditional), Italian
-- **Next update:** English exam changes on December 18, 2026 (certification page)
+- **Outline:** English exam updated December 18, 2026 (study guide change log: weights unchanged, every change Minor); localized versions follow about eight weeks later
 
 ---
 
-## Core Exam Domains (skills measured as of July 24, 2026)
+## Core Exam Domains (skills measured as of December 18, 2026)
 
 1. **Describe the business value of Microsoft Power Platform (5-10%)**
 2. **Manage the Microsoft Power Platform environment (20-25%)**
@@ -27,7 +27,7 @@ last-updated: 2026-11-22
 4. **Demonstrate the capabilities of Power Automate (20-25%)**
 5. **Describe features and capabilities of agents in Microsoft Copilot Studio (20-25%)**
 
-> **The sections below predate this outline.** Power BI (section 5) and building Power Pages sites are no longer in the skills measured; Power Virtual Agents (section 6) is now Microsoft Copilot Studio, and the exam now asks about agents, knowledge sources, tools (including MCP servers), channels and Agent 365. See the [README](./README.md#exam-domains) for the full objective list.
+> **Power BI is out; Copilot Studio agents are in.** Power BI is no longer in the skills measured, and Power Pages is tested for its business value only, not for building sites. Section 5 covers Copilot Studio agents (formerly Power Virtual Agents). The [README](./README.md#exam-domains) lists every objective and the 2026-12-18 changes; the [practice plan](./practice-plan.md) links one notes page per domain.
 
 ---
 
@@ -43,11 +43,10 @@ last-updated: 2026-11-22
 
 ### Key Components
 
-- **Power BI** - Business analytics and visualization
 - **Power Apps** - Low-code application development
 - **Power Automate** - Workflow automation and process automation
 - **Copilot Studio** (formerly Power Virtual Agents) - building agents
-- **Power Pages** - Low-code websites and portals
+- **Power Pages** - Low-code external websites (business value only on this exam)
 - **Dataverse** - Unified data storage and management
 
 **[📖 Power Platform Components](https://learn.microsoft.com/en-us/power-platform/admin/admin-documentation)** - Getting started with all Power Platform components.
@@ -180,95 +179,33 @@ last-updated: 2026-11-22
 
 ---
 
-## 5. Power BI (not in the July 2026 outline)
+## 5. Copilot Studio Agents (formerly Power Virtual Agents)
 
-### Core Concepts
+### Building Agents
 
-**[📖 Power BI Overview](https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview)** - Introduction to business intelligence and analytics platform.
+**[📖 What is Copilot Studio?](https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio)** - Agents, the maker experience and where agents run.
 
-**[📖 Power BI Service](https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-service-overview)** - Cloud-based analytics service for sharing and collaboration.
+**[📖 Knowledge Sources](https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio)** - Public websites, uploaded documents, SharePoint, Dataverse and enterprise data through connectors.
 
-**[📖 Power BI Desktop](https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-what-is-desktop)** - Desktop application for creating reports and visualizations.
+**[📖 Tools](https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent)** - Connectors, custom connectors, agent flows, prompts, REST APIs, MCP servers and computer use.
 
-**[📖 Power BI Mobile](https://learn.microsoft.com/en-us/power-bi/consumer/mobile/mobile-apps-for-mobile-devices)** - Accessing reports and dashboards on mobile devices.
+**[📖 MCP Servers](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp)** - Connecting an agent to a Model Context Protocol server's tools and resources.
 
-### Data Connectivity
+**[📖 Topics](https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-fundamentals)** - Authored conversation paths (background; not named in the December outline).
 
-**[📖 Data Sources](https://learn.microsoft.com/en-us/power-bi/connect-data/power-bi-data-sources)** - Connecting to various data sources and services.
+### Publishing
 
-**[📖 Dataflows](https://learn.microsoft.com/en-us/power-bi/transform-model/dataflows/dataflows-introduction-self-service)** - Self-service data preparation and reusable data logic.
+**[📖 Publish and Channels](https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-fundamentals-publish-channels)** - Publish before users can reach the agent, and again after every change; Teams and Microsoft 365 Copilot, websites, SharePoint, WhatsApp, mobile apps and Azure Bot Service channels.
 
-**[📖 Import vs DirectQuery](https://learn.microsoft.com/en-us/power-bi/connect-data/service-dataset-modes-understand)** - Understanding data connectivity modes.
+### Managing Agents
 
-**[📖 Gateways](https://learn.microsoft.com/en-us/power-bi/connect-data/service-gateway-onprem)** - Connecting cloud services to on-premises data sources.
+**[📖 Monitor Agent Performance](https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-overview)** - Active users, session outcomes, satisfaction, knowledge and tool use, cost and savings.
 
-### Reports & Visualizations
-
-**[📖 Creating Reports](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-report-view)** - Building interactive reports in Power BI Desktop.
-
-**[📖 Visualizations](https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-types-for-reports-and-q-and-a)** - Complete guide to all visualization types.
-
-**[📖 Custom Visuals](https://learn.microsoft.com/en-us/power-bi/developer/visuals/power-bi-custom-visuals)** - Using and creating custom visualization components.
-
-**[📖 Slicers and Filters](https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-slicers)** - Adding interactivity with filters and slicers.
-
-**[📖 Bookmarks](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-bookmarks)** - Creating navigation and storytelling experiences.
-
-### Dashboards
-
-**[📖 Creating Dashboards](https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboards)** - Building executive-level dashboard views.
-
-**[📖 Dashboard Tiles](https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboard-tiles)** - Pinning visualizations to dashboards.
-
-**[📖 Real-time Dashboards](https://learn.microsoft.com/en-us/power-bi/connect-data/service-real-time-streaming)** - Creating dashboards with streaming data.
-
-### Sharing & Collaboration
-
-**[📖 Workspaces](https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-new-workspaces)** - Organizing and collaborating on Power BI content.
-
-**[📖 Sharing Reports](https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-share-dashboards)** - Distributing reports and dashboards to users.
-
-**[📖 Power BI Apps](https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-create-distribute-apps)** - Publishing collections of reports and dashboards.
-
-**[📖 Publish to Web](https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-publish-to-web)** - Embedding Power BI content in public websites.
+**[📖 Agent Evaluation](https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-intro)** - Test sets of test cases scored automatically, plus four safety evaluators.
 
 ---
 
-## 6. Power Virtual Agents (now Copilot Studio)
-
-### Chatbot Basics
-
-**[📖 Power Virtual Agents Overview](https://learn.microsoft.com/en-us/power-virtual-agents/fundamentals-what-is-power-virtual-agents)** - Introduction to no-code chatbot creation platform.
-
-**[📖 Creating Bots](https://learn.microsoft.com/en-us/power-virtual-agents/authoring-first-bot)** - Building your first chatbot step-by-step.
-
-**[📖 Topics](https://learn.microsoft.com/en-us/power-virtual-agents/authoring-create-edit-topics)** - Creating conversation topics and dialogue flows.
-
-**[📖 Entities](https://learn.microsoft.com/en-us/power-virtual-agents/advanced-entities-slot-filling)** - Extracting and using information from user messages.
-
-### Bot Capabilities
-
-**[📖 AI Capabilities](https://learn.microsoft.com/en-us/power-virtual-agents/advanced-ai-features)** - Leveraging AI for natural language understanding.
-
-**[📖 Question Nodes](https://learn.microsoft.com/en-us/power-virtual-agents/authoring-ask-a-question)** - Gathering information from users in conversations.
-
-**[📖 Conditions and Branching](https://learn.microsoft.com/en-us/power-virtual-agents/authoring-using-conditions)** - Creating dynamic conversation paths.
-
-**[📖 Variables](https://learn.microsoft.com/en-us/power-virtual-agents/authoring-variables)** - Storing and using data throughout conversations.
-
-### Integration & Deployment
-
-**[📖 Power Automate Integration](https://learn.microsoft.com/en-us/power-virtual-agents/advanced-flow)** - Calling flows from chatbots for complex actions.
-
-**[📖 Bot Analytics](https://learn.microsoft.com/en-us/power-virtual-agents/analytics-overview)** - Monitoring bot performance and user satisfaction.
-
-**[📖 Publishing Bots](https://learn.microsoft.com/en-us/power-virtual-agents/publication-fundamentals-publish-channels)** - Deploying bots to websites, Teams, and other channels.
-
-**[📖 Bot Authentication](https://learn.microsoft.com/en-us/power-virtual-agents/configuration-end-user-authentication)** - Implementing user authentication in chatbots.
-
----
-
-## 7. AI Builder
+## 6. AI Builder
 
 ### AI Capabilities
 
@@ -290,7 +227,7 @@ last-updated: 2026-11-22
 
 ---
 
-## 8. Connectors & Integration
+## 7. Connectors & Integration
 
 ### Standard Connectors
 
@@ -324,7 +261,7 @@ last-updated: 2026-11-22
 
 ---
 
-## 9. Administration & Governance
+## 8. Administration & Governance
 
 ### Environment Management
 
@@ -352,7 +289,7 @@ last-updated: 2026-11-22
 
 ---
 
-## 10. Power Fx & Formulas
+## 9. Power Fx & Formulas
 
 ### Formula Language
 
@@ -366,7 +303,7 @@ last-updated: 2026-11-22
 
 ---
 
-## 11. Exam Preparation Resources
+## 10. Exam Preparation Resources
 
 ### Official Microsoft Resources
 
@@ -388,7 +325,7 @@ last-updated: 2026-11-22
 
 ---
 
-## 12. Key Concepts Summary
+## 11. Key Concepts Summary
 
 ### When to Use Each Tool
 
@@ -405,19 +342,15 @@ last-updated: 2026-11-22
 - Notifications and alerts
 - Desktop automation (RPA)
 
-**Power BI:**
-- Data visualization and reporting
-- Business intelligence dashboards
-- Self-service analytics
-- Real-time monitoring
-- Data-driven decision making
+**Copilot Studio agents:**
+- Answering questions from knowledge sources
+- Taking actions through tools (connectors, flows, MCP servers)
+- Internal help desk and HR assistants
+- Customer service in Teams, websites and other channels
+- Autonomous agents started by events
 
-**Power Virtual Agents:**
-- Customer service automation
-- FAQ bots
-- Internal help desk
-- Lead qualification
-- Employee onboarding assistance
+**Power Pages:**
+- Websites for external users on Dataverse data
 
 **Dataverse:**
 - Unified data platform
@@ -448,7 +381,7 @@ last-updated: 2026-11-22
 
 ---
 
-## 13. Common Scenarios & Use Cases
+## 12. Common Scenarios & Use Cases
 
 ### Business Process Automation
 - Expense approval workflows
@@ -464,28 +397,21 @@ last-updated: 2026-11-22
 - Customer feedback forms
 - Site visit reporting
 
-### Reporting & Analytics
-- Sales performance dashboards
-- Financial reporting
-- Operational metrics
-- Customer analytics
-- Supply chain visibility
-
 ### Customer Engagement
-- Customer service chatbots
-- Product information bots
+- Customer service agents
+- Product information agents
 - Support ticket automation
 - Lead qualification
 - Appointment scheduling
 
 ---
 
-## 14. Exam Tips
+## 13. Exam Tips
 
 ### Preparation Strategy
 1. Complete all Microsoft Learn modules for PL-900
 2. Hands-on practice with each Power Platform component
-3. Create sample apps, flows, reports, and bots
+3. Create sample apps, flows and agents
 4. Understand licensing and connector types
 5. Review official practice assessments
 6. Focus on business scenarios and use cases
@@ -496,8 +422,8 @@ last-updated: 2026-11-22
 - Flow types: automated, instant, scheduled, desktop
 - Standard vs premium connectors
 - Dataverse tables, columns, and relationships
-- Power BI components: Desktop, Service, Mobile
-- Bot topics and entities
+- Copilot Studio knowledge sources, tools (MCP), channels, monitoring and evaluation
+- Plans and code apps
 - AI Builder prebuilt models
 - Security roles and DLP policies
 - Environment strategy
@@ -513,15 +439,13 @@ last-updated: 2026-11-22
 
 ---
 
-## 15. Additional Resources
+## 14. Additional Resources
 
 **[📖 Power Platform YouTube](https://www.youtube.com/channel/UCGfWR2ekfRFckLjev6eQYLg)** - Official Microsoft video tutorials.
 
 **[📖 Power Apps Community Forums](https://community.powerplatform.com/)** - Community support and discussions.
 
 **[📖 Power Automate Community](https://community.powerplatform.com/)** - Flow automation community.
-
-**[📖 Power BI Community](https://community.powerbi.com/)** - BI and analytics discussions.
 
 **[📖 Power Platform Release Plans](https://learn.microsoft.com/en-us/power-platform/release-plan/)** - Upcoming features and enhancements.
 
@@ -534,8 +458,7 @@ last-updated: 2026-11-22
 - [ ] Created at least one canvas app
 - [ ] Created at least one model-driven app
 - [ ] Built automated, instant, and scheduled flows
-- [ ] Created a Power BI report with multiple visualizations
-- [ ] Built a simple chatbot with multiple topics
+- [ ] Built a Copilot Studio agent with a knowledge source and a tool, published it and ran an evaluation
 - [ ] Understand Dataverse tables and relationships
 - [ ] Know the difference between standard and premium connectors
 - [ ] Familiar with AI Builder prebuilt models
@@ -549,7 +472,7 @@ last-updated: 2026-11-22
 - [ ] Quiet testing environment
 - [ ] Arrive early (in-person exam)
 - [ ] Read all questions carefully
-- [ ] Manage time effectively (60 minutes)
+- [ ] Manage time effectively (45 minutes)
 
 ---
 
@@ -569,5 +492,5 @@ Good luck with your exam preparation!
 ---
 
 **Document Version:** 1.0
-**Last Updated:** 2025-10-13
+**Last Updated:** 2026-12-19
 **Total Documentation Links:** 80+ embedded links to official Microsoft documentation

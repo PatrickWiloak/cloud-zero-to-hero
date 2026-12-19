@@ -1,425 +1,255 @@
+---
+last-updated: 2026-12-19
+---
+
 # Power Platform Fundamentals (PL-900) Practice Plan
 
 ## Overview
 
 **Exam:** PL-900 - Microsoft Power Platform Fundamentals
-**Timeline:** 4-6 weeks (adjust based on your experience)
+**Outline:** skills measured as of December 18, 2026 ([study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900))
+**Timeline:** 4-5 weeks (adjust based on your experience)
 **Study Time:** 5-8 hours per week
-**Difficulty:** Fundamentals level
+**Exam length:** 45 minutes ([certification page](https://learn.microsoft.com/en-us/credentials/certifications/power-platform-fundamentals/))
 
-This practice plan is designed for beginners who want to understand the Microsoft Power Platform components and their business value.
+This plan follows the five current domains. **Power BI is no longer in the skills measured** and **building Power Pages sites is not tested** (only its business value is), so neither gets a study week or a lab. Copilot Studio agents now carry 20-25% of the exam: give them a full week.
+
+| Domain | Weight | Week | Notes page |
+|---|---|---|---|
+| 1. Business value of Power Platform | 5-10% | 1 | [power-platform-business-value.md](./notes/power-platform-business-value.md) |
+| 2. Manage the Power Platform environment | 20-25% | 1-2 | [dataverse-and-administration.md](./notes/dataverse-and-administration.md) |
+| 3. Capabilities of Power Apps | 20-25% | 2 | [power-apps-capabilities.md](./notes/power-apps-capabilities.md) |
+| 4. Capabilities of Power Automate | 20-25% | 3 | [power-automate-capabilities.md](./notes/power-automate-capabilities.md) |
+| 5. Agents in Copilot Studio | 20-25% | 4 | [copilot-studio-agents.md](./notes/copilot-studio-agents.md) |
 
 ## Prerequisites
 
 - [ ] Basic understanding of business processes
-- [ ] Familiarity with Microsoft 365 (helpful)
-- [ ] Power Platform trial account (free)
-- [ ] Comfortable with web-based applications
+- [ ] Familiarity with Microsoft 365 (Teams, Outlook, SharePoint)
+- [ ] A free [Power Apps Developer Plan](https://learn.microsoft.com/en-us/power-platform/developer/plan) environment or a Power Platform trial
+- [ ] A Copilot Studio trial for week 4
 
 ## Study Resources
 
 **Primary Resources:**
-- [ ] [Official Microsoft Learn PL-900 Learning Path](https://learn.microsoft.com/en-us/certifications/power-platform-fundamentals/) (FREE)
-- [ ] [Power Platform Documentation](https://docs.microsoft.com/en-us/power-platform/)
-- [ ] README.md in this directory for detailed notes
+- [ ] [Official PL-900 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900) - the five domains and every objective
+- [ ] [Power Platform Fundamentals learning path](https://learn.microsoft.com/en-us/credentials/certifications/power-platform-fundamentals/) (FREE)
+- [ ] [Practice Assessment](http://aka.ms/PL900-PA) - Microsoft's new practice assessment on AI Skills Navigator (the legacy Learn one is no longer updated)
+- [ ] The notes pages in this folder
 
 **Additional Resources:**
 - [ ] [Complete Azure Study Resources Guide](../../../.templates/resources-azure.md)
-- [ ] Practice tests from MeasureUp or Whizlabs
-- [ ] Power Platform trial (free for 30 days)
+- [ ] Third-party practice tests: check they mention Copilot Studio agents and MCP; a bank full of Power BI questions is for the old outline
 
 ## Week-by-Week Breakdown
 
-### Week 1: Power Platform Overview and Business Value
+### Week 1: Business Value, Dataverse
 
 **Learning Objectives:**
-- Understand Power Platform components
-- Learn business value of Power Platform
-- Explore integration with Microsoft 365 and Dynamics 365
-- Understand Power Platform administration
+- Describe the value of Power Apps, Power Automate, Dataverse, connectors, Power Pages, Copilot and Copilot Studio
+- Compare Dataverse with a traditional database
+- Describe tables, columns, relationships, forms, views and business logic (Power Fx)
 
 **Daily Tasks:**
-- [ ] Day 1: Study Power Platform components overview
-- [ ] Day 2: Learn business value and use cases
-- [ ] Day 3: Explore Microsoft 365 and Dynamics 365 integration
-- [ ] Day 4: Understand Azure services integration
-- [ ] Day 5: Learn about Dataverse as the foundation
-- [ ] Day 6: Study security model and environments
-- [ ] Day 7: Complete Microsoft Learn module and review
+- [ ] Day 1: Read the study guide end to end; note the five domains and weights
+- [ ] Day 2: Business value: match each service to a scenario ([notes](./notes/power-platform-business-value.md))
+- [ ] Day 3: Dataverse vs traditional databases; table types
+- [ ] Day 4: Columns, relationships, forms and views
+- [ ] Day 5: Business rules, formula columns and Power Fx
+- [ ] Day 6: Create tables with Copilot from a description
+- [ ] Day 7: Review and practice questions
 
 **Hands-on Labs:**
-- [ ] Sign up for Power Platform trial
-- [ ] Explore Power Platform admin center
-- [ ] Create an environment
-- [ ] Explore Dataverse basics
+- [ ] Create a developer environment
+- [ ] Create a custom table with a lookup to another table
+- [ ] Add a form and a view to it
+- [ ] Add a business rule and a Power Fx formula column
+- [ ] Ask Copilot to create a table from a plain-language description
 
 **Practice Questions:**
-- [ ] Complete 20-30 questions on Power Platform overview
+- [ ] 20-30 questions on business value and Dataverse
 
-### Week 2: Power BI Capabilities
+### Week 2: Administration, Governance and Power Apps
 
 **Learning Objectives:**
-- Master Power BI components
-- Learn data connection and transformation
-- Understand reports and dashboards
-- Explore collaboration features
+- Describe environments, the security model, privacy and accessibility, monitoring, and ALM with pipelines
+- Describe canvas apps, model-driven apps, plans and code apps
+- Describe building canvas and model-driven apps with AI, and the vibe experience
 
 **Daily Tasks:**
-- [ ] Day 1: Study Power BI Desktop, Service, and Mobile
-- [ ] Day 2: Learn about datasets, reports, dashboards, workspaces
-- [ ] Day 3: Explore data connections and transformations
-- [ ] Day 4: Create visualizations and reports
-- [ ] Day 5: Learn about sharing and collaboration
-- [ ] Day 6: Study Q&A and natural language features
-- [ ] Day 7: Complete Microsoft Learn module on Power BI
+- [ ] Day 1: Environment types and environment strategy ([notes](./notes/dataverse-and-administration.md))
+- [ ] Day 2: Security roles, business units, data policies (DLP)
+- [ ] Day 3: Monitoring in the admin center; solutions and pipelines
+- [ ] Day 4: Canvas vs model-driven apps ([notes](./notes/power-apps-capabilities.md))
+- [ ] Day 5: Plans and code apps: what each is for
+- [ ] Day 6: Build apps with Copilot
+- [ ] Day 7: Review and practice questions
 
 **Hands-on Labs:**
-- [ ] Install Power BI Desktop
-- [ ] Connect to data sources (Excel, web, etc.)
-- [ ] Create basic visualizations
-- [ ] Build a simple dashboard
-- [ ] Publish to Power BI Service
-- [ ] Explore Power BI Mobile app
+- [ ] Open the Power Platform admin center; look at environments, analytics and data policies
+- [ ] Create a canvas app from a prompt, then edit it in Power Apps Studio
+- [ ] Create a model-driven app on the week 1 tables
+- [ ] Start a plan from a business problem description and see which tables, apps, flows and agents it proposes
+- [ ] Put the app in a solution (pipelines need a target environment: read the docs if you can't set one up)
 
 **Practice Questions:**
-- [ ] Complete 30-40 questions on Power BI
+- [ ] 30-40 questions on administration and Power Apps
 
-### Week 3: Power Apps Capabilities
+### Week 3: Power Automate
 
 **Learning Objectives:**
-- Understand canvas apps vs model-driven apps
-- Learn app building basics
-- Explore connectors and data sources
-- Understand Power Apps portals
+- Describe use cases for cloud and desktop flows
+- Describe approvals, Teams, Outlook, SharePoint, Forms and document automation scenarios
+- Describe connector triggers and actions, and creating cloud and desktop flows with AI
 
 **Daily Tasks:**
-- [ ] Day 1: Study canvas apps characteristics
-- [ ] Day 2: Learn model-driven apps features
-- [ ] Day 3: Explore Power Apps portals
-- [ ] Day 4: Understand connectors and data sources
-- [ ] Day 5: Learn app sharing and publishing
-- [ ] Day 6: Study integration with other Power Platform components
-- [ ] Day 7: Complete Microsoft Learn module on Power Apps
+- [ ] Day 1: Cloud flow types: automated, instant, scheduled ([notes](./notes/power-automate-capabilities.md))
+- [ ] Day 2: Desktop flows and RPA; attended vs unattended
+- [ ] Day 3: Triggers, actions, conditions and loops; standard vs premium connectors
+- [ ] Day 4: Approvals, Teams and Outlook scenarios
+- [ ] Day 5: SharePoint, Forms and document automation scenarios
+- [ ] Day 6: Build and change flows with Copilot
+- [ ] Day 7: Review and practice questions
 
 **Hands-on Labs:**
-- [ ] Create canvas app from template
-- [ ] Create canvas app from blank
-- [ ] Build simple model-driven app
-- [ ] Connect to various data sources
-- [ ] Add controls and formulas to canvas app
-- [ ] Share app with colleagues
-- [ ] Test app on mobile device
+- [ ] Automated flow: new SharePoint item sends an email
+- [ ] Instant flow started from a button
+- [ ] Scheduled flow that posts a Teams message every morning
+- [ ] Approval flow for a Forms response
+- [ ] Describe a flow to Copilot and then ask it to add a step
+- [ ] Install Power Automate for desktop and record a simple desktop flow (Windows only)
 
 **Practice Questions:**
-- [ ] Complete 30-40 questions on Power Apps
+- [ ] 30-40 questions on Power Automate
 
-### Week 4: Power Automate and Power Virtual Agents
+### Week 4: Copilot Studio Agents
 
 **Learning Objectives:**
-- Understand flow types (cloud flows, desktop flows, business process flows)
-- Learn flow creation and triggers
-- Explore Power Virtual Agents capabilities
-- Understand chatbot creation
+- Describe use cases for agents
+- Describe knowledge sources, tools (including MCP servers) and publishing to channels
+- Describe monitoring usage and adoption, and agent evaluation
 
 **Daily Tasks:**
-- [ ] Day 1: Study automated, instant, and scheduled cloud flows
-- [ ] Day 2: Learn desktop flows (RPA)
-- [ ] Day 3: Explore business process flows
-- [ ] Day 4: Understand Power Virtual Agents basics
-- [ ] Day 5: Learn chatbot topics and trigger phrases
-- [ ] Day 6: Study integration across Power Platform
-- [ ] Day 7: Complete Microsoft Learn modules
+- [ ] Day 1: What an agent is; conversational vs autonomous ([notes](./notes/copilot-studio-agents.md))
+- [ ] Day 2: Knowledge sources and their authentication
+- [ ] Day 3: Tools: connectors, agent flows, prompts, REST API, MCP, computer use
+- [ ] Day 4: Publishing, channels and authentication options
+- [ ] Day 5: The Monitor page: active users, outcomes, satisfaction
+- [ ] Day 6: Agent evaluation: test cases, test sets, graders, safety evaluators
+- [ ] Day 7: Review and practice questions
 
 **Hands-on Labs:**
-- [ ] Create automated flow (e.g., email notification)
-- [ ] Build instant flow (manual trigger)
-- [ ] Create scheduled flow
-- [ ] Explore desktop flow recorder
-- [ ] Create simple chatbot with Power Virtual Agents
-- [ ] Add topics and responses to chatbot
-- [ ] Test chatbot in demo website
+- [ ] Create an agent in Copilot Studio from a description
+- [ ] Add a public website and an uploaded document as knowledge
+- [ ] Add a connector tool (for example Outlook send email) and test it
+- [ ] Read the MCP tool page and note what an MCP server adds (tools and resources)
+- [ ] Publish to the demo website and to Teams; change something and publish again
+- [ ] Generate a test set and run an agent evaluation
 
 **Practice Questions:**
-- [ ] Complete 30-40 questions on Power Automate and PVA
+- [ ] 30-40 questions on Copilot Studio agents
 
-### Week 5: Integration and Practice
-
-**Learning Objectives:**
-- Review all Power Platform components
-- Practice with full-length exams
-- Identify weak areas
+### Week 5: Review and Exam
 
 **Daily Tasks:**
-- [ ] Day 1: Review Power Platform overview and business value
-- [ ] Day 2: Review Power BI capabilities
-- [ ] Day 3: Review Power Apps capabilities
-- [ ] Day 4: Review Power Automate and Power Virtual Agents
-- [ ] Day 5: Take full practice exam #1
-- [ ] Day 6: Review incorrect answers and study weak areas
-- [ ] Day 7: Take full practice exam #2
-
-**Practice Focus:**
-- [ ] Complete 2-3 full-length practice exams
-- [ ] Review all incorrect answers thoroughly
-- [ ] Revisit Microsoft Learn modules for weak areas
-- [ ] Practice hands-on scenarios
-
-### Week 6 (Optional): Final Review and Exam
-
-**Learning Objectives:**
-- Final review of all topics
-- Take practice exams
-- Schedule and pass exam
-
-**Daily Tasks:**
-- [ ] Day 1: Review notes and flashcards
-- [ ] Day 2: Revisit hands-on labs
-- [ ] Day 3: Take final practice exam #3
-- [ ] Day 4: Review any remaining weak areas
-- [ ] Day 5: Light review, read exam tips
-- [ ] Day 6-7: Schedule and take exam OR rest before exam day
-
-**Final Preparation:**
-- [ ] Review README.md for key concepts
-- [ ] Practice identifying which component to use for scenarios
-- [ ] Understand integration scenarios
-- [ ] Get good sleep before exam day
+- [ ] Day 1: Take Microsoft's Practice Assessment
+- [ ] Day 2: Review every wrong answer against the notes page for its domain
+- [ ] Day 3: Re-do the labs for the two weakest domains
+- [ ] Day 4: Re-read the study guide; confirm nothing changed since 2026-12-18
+- [ ] Day 5: Second practice test
+- [ ] Day 6-7: Schedule and take the exam
 
 ## Key Topics Checklist
 
-### Business Value (15-20%)
-- [ ] Power Platform components and purposes
-- [ ] Business value of extending business solutions
-- [ ] Integration with Microsoft 365 apps
-- [ ] Integration with Dynamics 365 apps
-- [ ] Integration with Azure services
-- [ ] Power Platform security model
-- [ ] Environments and data gateways
+### Business Value (5-10%)
+- [ ] Value of Power Apps, Power Automate, Dataverse and connectors
+- [ ] Value of Power Pages for external websites (value only)
+- [ ] Value of Copilot and generative AI features
+- [ ] Value of Copilot Studio for agents
 
-### Foundational Components (15-20%)
-- [ ] Dataverse as foundation
-- [ ] Tables, columns, and relationships
-- [ ] Connectors and their purposes
-- [ ] AI Builder capabilities
-- [ ] Business rules and process flows
-- [ ] Security roles and sharing
+### Manage the Environment (20-25%)
+- [ ] Dataverse vs traditional databases
+- [ ] Tables, columns and relationships
+- [ ] Forms and views
+- [ ] Business logic, including Power Fx
+- [ ] Using AI to create and edit tables, columns and relationships
+- [ ] Environments
+- [ ] Security model
+- [ ] Data privacy and accessibility
+- [ ] Monitoring and analytics
+- [ ] ALM with pipelines
 
-### Power BI (25-30%)
-- [ ] Power BI Desktop, Service, and Mobile
-- [ ] Datasets, reports, dashboards, workspaces
-- [ ] Connecting to data sources
-- [ ] Creating visualizations
-- [ ] Sharing reports and dashboards
-- [ ] Q&A natural language feature
-- [ ] Scheduled refresh and gateways
-- [ ] Row-level security
+### Power Apps (20-25%)
+- [ ] Canvas apps
+- [ ] Model-driven apps
+- [ ] Plan agents (plans)
+- [ ] Code apps
+- [ ] Using AI to create a canvas app and a model-driven app
+- [ ] The vibe experience (preview, retiring end of 2026)
 
-### Power Apps (25-30%)
-- [ ] Canvas apps vs model-driven apps
-- [ ] Power Apps portals
-- [ ] Creating apps from templates and data
-- [ ] Sharing and publishing apps
-- [ ] Common connectors
-- [ ] Integration with other Power Platform components
+### Power Automate (20-25%)
+- [ ] Cloud and desktop flow use cases
+- [ ] Approvals, Teams, Outlook, SharePoint, Forms, document automation
+- [ ] Connector triggers and actions
+- [ ] Using AI to create and modify cloud and desktop flows
 
-### Power Automate (10-15%)
-- [ ] Cloud flows (automated, instant, scheduled)
-- [ ] Desktop flows (RPA)
-- [ ] Business process flows
-- [ ] Creating flows from templates
-- [ ] Triggers and actions
-- [ ] Approval workflows
-- [ ] Integration with Power Apps and Power BI
-
-### Power Virtual Agents (10-15%)
-- [ ] Creating chatbots without code
-- [ ] Topics and trigger phrases
-- [ ] Conversation flow design
-- [ ] Entities and variables
-- [ ] Publishing bots to multiple channels
-- [ ] Bot analytics
-- [ ] Integration with other components
-
-## Hands-on Lab Checklist
-
-### Power BI Labs
-- [ ] Install Power BI Desktop
-- [ ] Connect to Excel and web data sources
-- [ ] Transform data with Power Query
-- [ ] Create bar, line, and pie charts
-- [ ] Create tables and cards
-- [ ] Build dashboard with multiple visualizations
-- [ ] Publish to Power BI Service
-- [ ] Share with colleagues
-
-### Power Apps Labs
-- [ ] Create canvas app from template
-- [ ] Create canvas app from SharePoint list
-- [ ] Add gallery, forms, and buttons
-- [ ] Write simple formulas
-- [ ] Create model-driven app
-- [ ] Customize forms and views
-- [ ] Share and test apps
-
-### Power Automate Labs
-- [ ] Create flow to send email when item added to SharePoint
-- [ ] Create button flow for instant actions
-- [ ] Create scheduled flow for daily tasks
-- [ ] Add conditions and loops
-- [ ] Create approval workflow
-- [ ] Test and monitor flows
-
-### Power Virtual Agents Labs
-- [ ] Create chatbot
-- [ ] Add greeting topic
-- [ ] Create FAQ topics
-- [ ] Add entities for capturing information
-- [ ] Use variables in conversations
-- [ ] Test bot in test canvas
-- [ ] Publish to demo website
+### Copilot Studio Agents (20-25%)
+- [ ] Agent use cases
+- [ ] Knowledge sources
+- [ ] Tools, including MCP servers
+- [ ] Publishing with channels
+- [ ] Monitoring usage and adoption
+- [ ] Agent evaluation
 
 ## Practice Exam Strategy
 
-### Before Practice Exams
-- [ ] Complete all Microsoft Learn modules
-- [ ] Finish hands-on labs
-- [ ] Review notes at least once
-
-### During Practice Exams
-- [ ] Time yourself (60 minutes for full exam)
-- [ ] Mark questions you're unsure about
-- [ ] Read questions carefully for keywords
-- [ ] Eliminate obviously wrong answers
-
-### After Practice Exams
-- [ ] Review ALL questions
-- [ ] Understand why correct answers are right
-- [ ] Study concepts behind incorrect answers
-- [ ] Revisit Microsoft Learn for weak areas
+- [ ] Time yourself to 45 minutes
+- [ ] Mark questions you're unsure about; come back at the end
+- [ ] Read for the keyword that picks the service ("external users", "legacy app with no API", "only what the user can see")
+- [ ] After each test, review ALL questions, not only the wrong ones
 
 ## Exam Day Checklist
 
-### Day Before
-- [ ] Light review only, no cramming
-- [ ] Prepare ID and exam confirmation
-- [ ] Test computer/webcam if online exam
-- [ ] Get good sleep (7-8 hours)
-
-### Exam Day
-- [ ] Eat a good meal
-- [ ] Arrive early (15-30 minutes) or log in early
-- [ ] Have water available
-- [ ] Stay calm and confident
-
-### During Exam
-- [ ] Read each question carefully
-- [ ] Use process of elimination
-- [ ] Mark questions to review later
-- [ ] Watch your time (60 minutes total)
-- [ ] Review marked questions if time permits
+- [ ] Light review only the day before; prepare ID and confirmation
+- [ ] Online exam: test the computer and webcam the day before
+- [ ] Log in early; watch the time (45 minutes)
 
 ## Tips for Success
 
-### Study Tips
-- **Hands-on practice:** Actually build apps, flows, reports, and bots
-- **Focus on scenarios:** Know when to use each component
-- **Understand integration:** Know how components work together
-- **Use templates:** Start with templates to learn faster
-- **Don't just read:** Actually click through the interfaces
-
 ### Common Pitfalls to Avoid
-- Don't confuse canvas apps and model-driven apps
-- Understand different types of Power Automate flows
-- Know Power BI licensing (Pro vs Premium)
-- Understand Dataverse vs external connectors
-- Don't overlook AI Builder capabilities
+- Don't study from a Power BI-heavy course or question bank: it is the old outline
+- Don't confuse canvas apps (design first) with model-driven apps (Dataverse first)
+- "External customers sign in to a website" is Power Pages, not Power Apps
+- "Chatbot" or "Power Virtual Agents" in older material means a Copilot Studio agent
+- An agent change is not live until you publish again
 
 ### Key Component Decisions
-- **Use Power BI when:** You need data visualization and reporting
-- **Use canvas apps when:** You need flexible, pixel-perfect UI
-- **Use model-driven apps when:** You need data-focused, form-based apps
-- **Use Power Automate when:** You need workflow automation
-- **Use Power Virtual Agents when:** You need conversational bots
+- **Canvas app:** flexible UI, any data source, mobile
+- **Model-driven app:** data-heavy process on Dataverse
+- **Plans:** whole solution from a problem description
+- **Code app:** developer-written web app on the managed platform
+- **Cloud flow:** API-based automation; **desktop flow:** UI automation of legacy apps
+- **Copilot Studio agent:** answer questions from knowledge and act through tools
+- **Power Pages:** website for external users
 
 ## Progress Tracking
 
-### Week 1 Progress
-- [ ] All daily tasks completed
-- [ ] Hands-on labs finished
-- [ ] Practice questions done
-- [ ] Feeling confident with material
-
-### Week 2 Progress
-- [ ] All daily tasks completed
-- [ ] Hands-on labs finished
-- [ ] Practice questions done
-- [ ] Feeling confident with material
-
-### Week 3 Progress
-- [ ] All daily tasks completed
-- [ ] Hands-on labs finished
-- [ ] Practice questions done
-- [ ] Feeling confident with material
-
-### Week 4 Progress
-- [ ] All daily tasks completed
-- [ ] Hands-on labs finished
-- [ ] Practice questions done
-- [ ] Feeling confident with material
-
-### Week 5 Progress
-- [ ] Practice exam 1 score: _____%
-- [ ] Practice exam 2 score: _____%
-- [ ] Weak areas identified and reviewed
-- [ ] Ready for final week
-
-### Week 6 Progress
-- [ ] Practice exam 3 score: _____%
-- [ ] All weak areas addressed
+- [ ] Week 1: Business value and Dataverse labs done
+- [ ] Week 2: Admin center tour and three apps built
+- [ ] Week 3: Five flows built
+- [ ] Week 4: Agent built, published and evaluated
+- [ ] Practice Assessment score: _____%
+- [ ] Second practice test score: _____%
 - [ ] Exam scheduled
-- [ ] Feeling confident and ready
 
 ## Additional Resources
 
-### Official Microsoft Resources
-- [PL-900 Exam Page](https://learn.microsoft.com/en-us/certifications/exams/pl-900/)
-- [Microsoft Learn Learning Path](https://learn.microsoft.com/en-us/certifications/power-platform-fundamentals/)
-- [Power Platform Documentation](https://docs.microsoft.com/en-us/power-platform/)
+**[📖 PL-900 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900)** - Skills measured as of December 18, 2026, and the change log.
 
-### Comprehensive Guide
+**[📖 Power Platform Fundamentals certification](https://learn.microsoft.com/en-us/credentials/certifications/power-platform-fundamentals/)** - Exam details, length and scheduling.
+
+**[📖 Power Platform documentation](https://learn.microsoft.com/en-us/power-platform/)** - The docs set behind every objective.
+
+**[📖 Copilot Studio documentation](https://learn.microsoft.com/en-us/microsoft-copilot-studio/)** - Agents, knowledge, tools, channels and evaluation.
+
 - [Complete Azure Study Resources](../../../.templates/resources-azure.md) - Courses, practice tests, labs, communities
-
-### Practice Resources
-- MeasureUp Practice Tests (official)
-- Whizlabs PL-900 Practice Tests
-- Microsoft Learn Knowledge Checks
-- Free practice questions online
-
-### Community and Support
-- Power Platform Community Forums
-- Reddit r/PowerPlatform
-- Power Platform User Groups
-- LinkedIn study groups
-
-## Notes Section
-
-### Key Concepts to Remember
-```
-(Use this space to write down important concepts as you study)
-```
-
-### Difficult Topics
-```
-(Note any topics you find challenging and need to revisit)
-```
-
-### Exam Day Reminders
-```
-(Write down last-minute tips or mnemonics)
-```
-
----
-
-**Good luck with your PL-900 exam preparation!**
-
-Remember: This exam focuses on understanding business scenarios and knowing which Power Platform component to use. Hands-on experience is highly recommended.

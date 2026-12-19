@@ -4,7 +4,7 @@
 
 The Power Platform Fundamentals certification validates foundational knowledge of the core components of the Microsoft Power Platform and their business value. This exam is intended for candidates who aspire to improve productivity by automating business processes, analyzing data to produce business insights, and acting more effectively by creating simple app experiences.
 
-**Exam Details:** (checked 2026-11-22 against the [certification page](https://learn.microsoft.com/en-us/credentials/certifications/power-platform-fundamentals/) and [study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900))
+**Exam Details:** (checked 2026-12-19 against the [certification page](https://learn.microsoft.com/en-us/credentials/certifications/power-platform-fundamentals/) and [study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900))
 - **Exam Code:** PL-900
 - **Duration:** 45 minutes (certification page)
 - **Number of Questions:** Not stated by Microsoft
@@ -12,41 +12,60 @@ The Power Platform Fundamentals certification validates foundational knowledge o
 - **Question Types:** Not listed for this exam; Microsoft's exam sandbox shows the possible types
 - **Cost:** Priced by the country or region where it is proctored (USD 99 in the US is a commonly quoted figure, not read on the page)
 - **Prerequisites:** None
-- **Outline:** skills measured as of July 24, 2026. The certification page says the English exam will be updated again on December 18, 2026; re-check the study guide before booking.
+- **Outline:** skills measured as of December 18, 2026 (English). Same five domains and weights as the July 24, 2026 outline; the change log marks every change Minor. Localized exams follow about eight weeks later.
 
-> **Notes lag the outline.** The July 2026 outline dropped Power BI and Power Pages and added Copilot Studio agents. The notes in this folder still follow the older outline: treat `power-bi-capabilities.md` as background only, and read "Power Virtual Agents" as Copilot Studio (Microsoft's new name for it).
+> **Notes follow the December 2026 outline.** Power BI is no longer in the skills measured and building Power Pages sites is not tested (only their business value). Copilot Studio agents (formerly Power Virtual Agents) are a full domain. One notes page per domain (linked under each domain below), and a [practice plan](./practice-plan.md) built on the same five domains.
 
 ## Exam Domains
 
-From the [study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900) (skills measured as of July 24, 2026).
+From the [study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900) (skills measured as of December 18, 2026).
+
+**What changed on 2026-12-18 (vs July 24, 2026):** weights unchanged. Plan designer is now "plan agents"; the Copilot Studio bullets no longer name conversation paths with topics, agent flows or Microsoft Agent 365; minor wording in business value and administration.
 
 ### 1. Describe the business value of Microsoft Power Platform (5-10%)
+
+Notes: [power-platform-business-value.md](./notes/power-platform-business-value.md)
+
 - Value of Power Apps, Power Automate, Dataverse, connectors, Power Pages, generative AI features, and Copilot Studio agents
 
 ### 2. Manage the Microsoft Power Platform environment (20-25%)
+
+Notes: [dataverse-and-administration.md](./notes/dataverse-and-administration.md)
+
 - **Dataverse:** traditional databases vs Dataverse; tables, columns and relationships; forms and views; business logic including Power Fx; using AI to create and edit tables
 - **Administration and governance:** environments; the security model; data privacy and accessibility; monitoring and analytics; ALM with Power Platform pipelines
 
 ### 3. Demonstrate the capabilities of Power Apps (20-25%)
-- **Capabilities and use cases:** canvas apps, model-driven apps, Plan designer, code apps
-- **Building basic apps:** using AI to create canvas and model-driven apps; AI-powered apps with the vibe experience
+
+Notes: [power-apps-capabilities.md](./notes/power-apps-capabilities.md)
+
+- **Capabilities and use cases:** canvas apps, model-driven apps, plan agents, code apps
+- **Building basic apps:** using AI to create canvas and model-driven apps; AI-powered apps with the vibe experience (preview; Microsoft's page says Vibe retires 2026-12-31)
 
 ### 4. Demonstrate the capabilities of Power Automate (20-25%)
+
+Notes: [power-automate-capabilities.md](./notes/power-automate-capabilities.md)
+
 - **Use cases:** cloud and desktop flows; approvals, Teams, Outlook, SharePoint, Forms and document automation
 - **Building basic flows:** connector triggers and actions; using AI to create and modify cloud and desktop flows
 
 ### 5. Describe features and capabilities of agents in Microsoft Copilot Studio (20-25%)
-- **Building agents:** use cases; conversation paths with topics; knowledge sources; tools, including MCP servers and agent flows; publishing to channels
-- **Managing agents:** Microsoft Agent 365; monitoring usage and adoption; agent evaluations
+
+Notes: [copilot-studio-agents.md](./notes/copilot-studio-agents.md)
+
+- **Building agents:** use cases; knowledge sources; tools, including MCP servers; publishing to channels
+- **Managing agents:** monitoring usage and adoption; agent evaluation
 
 ## Study Tips
 
-### Recommended Study Timeline: 4-6 weeks
-1. **Week 1:** Power Platform overview and business value
-2. **Week 2:** Dataverse, environments, security and governance
-3. **Week 3:** Power Apps types and building apps with AI
-4. **Week 4:** Power Automate and Copilot Studio agents
-5. **Week 5-6:** Integration scenarios and practice tests
+### Recommended Study Timeline: 4-5 weeks
+1. **Week 1:** Business value and Dataverse
+2. **Week 2:** Administration and governance, Power Apps
+3. **Week 3:** Power Automate
+4. **Week 4:** Copilot Studio agents
+5. **Week 5:** Practice Assessment, weak areas, exam
+
+Day-by-day tasks and labs: [practice-plan.md](./practice-plan.md).
 
 ### Key Study Resources
 - **Microsoft Learn Learning Paths:**
@@ -61,7 +80,7 @@ From the [study guide](https://learn.microsoft.com/en-us/credentials/certificati
 - Explore an environment in the Power Platform admin center
 - Build simple canvas and model-driven apps
 - Create automated flows with Power Automate
-- Build a basic agent in Copilot Studio with a topic and a knowledge source
+- Build a basic agent in Copilot Studio with a knowledge source and a tool, publish it, and run an agent evaluation
 - Explore Dataverse and data connectivity
 
 ### Exam Strategy
@@ -102,16 +121,19 @@ For detailed information on courses, practice tests, hands-on labs, communities,
 ### Power Apps
 - **Canvas Apps:** Flexible, pixel-perfect apps for any device
 - **Model-driven Apps:** Data-focused apps based on Dataverse
-- **Portals:** External-facing websites with business data
+- **Plans and code apps:** whole solutions from a description; developer-written web apps on the platform
+
+### Power Pages (value only)
+- **External-facing websites** on Dataverse data; building sites is not tested
 
 ### Power Automate
 - **Cloud Flows:** Automated workflows between apps and services
 - **Desktop Flows:** Robotic Process Automation (RPA)
-- **Business Process Flows:** Guided business processes
+- **AI:** create and modify cloud and desktop flows with Copilot
 
 ### Copilot Studio (formerly Power Virtual Agents)
 - **Purpose:** Building and managing agents
-- **Key Features:** Topics, knowledge sources, tools (including MCP servers and agent flows), publishing to channels, evaluations
+- **Key Features:** Knowledge sources, tools (including MCP servers), publishing to channels, monitoring, agent evaluation
 - **Use Cases:** Customer service, FAQ automation, internal help desk
 
 ### Dataverse

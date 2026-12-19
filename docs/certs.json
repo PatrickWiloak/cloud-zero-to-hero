@@ -784,7 +784,7 @@
       "format": null,
       "languages": null,
       "path": "exams/azure/pl-900",
-      "notes_count": 4,
+      "notes_count": 5,
       "files": {
         "README.md": true,
         "fact-sheet.md": true,
@@ -792,7 +792,7 @@
         "scenarios.md": false,
         "strategy.md": false
       },
-      "last_updated": "2026-11-22",
+      "last_updated": "2026-12-19",
       "exam_version": null,
       "exam_retires": null
     },
