@@ -36,14 +36,14 @@ AWS frames migration decisions as the "R" strategies. Know them by what changes:
 
 Disaster recovery is designed backward from two business numbers: **RTO** (recovery time objective: how long you can be down) and **RPO** (recovery point objective: how much data you can lose). Smaller numbers cost more. AWS describes four strategies:
 
-| Strategy | RTO / RPO | What runs in the recovery Region | Cost |
+| Strategy | RPO / RTO | What runs in the recovery Region | Cost |
 |---|---|---|---|
-| **Backup and restore** | Hours / hours | Nothing; backups are copied | Lowest |
-| **Pilot light** | Tens of minutes / minutes | Core data tier replicated; compute off or minimal | Low |
-| **Warm standby** | Minutes / seconds to minutes | Full-function but scaled-down copy | Medium |
-| **Multi-site active/active** | Near zero / near zero | Full production capacity serving traffic | Highest |
+| **Backup and restore** | Hours | Nothing; backups are copied | Lowest |
+| **Pilot light** | 10s of minutes | Core data tier replicated; compute off or minimal | Low |
+| **Warm standby** | Minutes | Full-function but scaled-down copy | Medium |
+| **Multi-site active/active** | Real-time | Full production capacity serving traffic | Highest |
 
-The whitepaper text confirms the cost ordering and that active/active can reach near-zero recovery time; the other ranges are indicative values from its strategy figure, which could not be read as text (unverified). Treat them as ordering, not guarantees.
+These are the values in the strategy figure of the AWS whitepaper [Disaster recovery options in the cloud](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html) (checked 2026-12-19), which gives one combined RPO / RTO value per strategy. Treat them as ordering, not guarantees.
 
 - **Continuous replication** (4.2.2): **AWS Elastic Disaster Recovery** continuously replicates servers to a low-cost staging area and launches recovery instances when needed.
 - **Assessment and procedures** (4.2.3, 4.2.5): **AWS Resilience Hub** assesses an application against RTO/RPO targets and recommends improvements; Systems Manager runbooks codify recovery steps; test the plan regularly, because an untested plan is an assumption.

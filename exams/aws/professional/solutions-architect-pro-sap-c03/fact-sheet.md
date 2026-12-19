@@ -30,14 +30,14 @@ exam-version: SAP-C03
 
 ## Disaster recovery strategies
 
-| Strategy | RTO / RPO | Cost |
+| Strategy | RPO / RTO | Cost |
 |----------|-----------|------|
-| Backup and restore | Hours / hours | Lowest |
-| Pilot light | Tens of minutes / minutes | Low |
-| Warm standby | Minutes / seconds to minutes | Medium |
-| Multi-site active/active | Near zero / near zero | Highest |
+| Backup and restore | Hours | Lowest ($) |
+| Pilot light | 10s of minutes | Low ($$) |
+| Warm standby | Minutes | Medium ($$$) |
+| Multi-site active/active | Real-time (near zero data loss, zero downtime) | Highest ($$$$) |
 
-The whitepaper text confirms only the cost ordering and that active/active can reach near-zero recovery time; the hours/minutes ranges are indicative values from its strategy figure, which could not be read as text (unverified).
+Values read from the strategy figure in the AWS whitepaper [Disaster recovery options in the cloud](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html) (checked 2026-12-19). The figure gives one combined RPO / RTO value per strategy; treat them as ordering, not guarantees.
 
 ## Governance controls compared
 

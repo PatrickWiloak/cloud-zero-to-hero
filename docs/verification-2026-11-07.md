@@ -113,7 +113,7 @@ Logistics confirmed with no change: KCA, CBA, CNPE, CKNE (LF pages and CNCF curr
 
 - Linux+: price and delivery (not on the CompTIA Linux+ page; how-to-get-certified and exam-objectives URLs return 404), XK0-006 CEU count (CE FAQ gives none), XK0-005 retirement date (third-party), command usage read against man pages only.
 - Terraform: question count, passing score and 003 retirement date (not on the HashiCorp certification pages, re-read 2026-11-07); plan symbol `<=`.
-- SAP-C03: DR RTO/RPO ranges (whitepaper figure is an image).
+- SAP-C03: DR RTO/RPO ranges (whitepaper figure is an image). Settled 2026-12-19: figure read as an image (Hours / 10s of minutes / Minutes / Real-time, one combined RPO/RTO value each); fact-sheet and note 04 corrected.
 - CBA: `createBackstageTheme` legacy status (the user-interface page does not mention it; it labels the MUI approach "Legacy" and uses `createUnifiedTheme`); backend dir suffixes. Frontend `yarn new` choice is `plugin` per the docs (already in the note).
 - KCA: default `resourceFilters` list (the customization page does not give a full default; it says Nodes, Events and more are skipped by default).
 - CKNE: egress default-deny blocking DNS is practice, not a page quote.
