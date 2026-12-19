@@ -41,7 +41,7 @@ jobs:
 
       - name: Run lychee
         id: lychee
-        uses: lycheeverse/lychee-action@v2
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           args: >-
             --no-progress
@@ -111,7 +111,7 @@ jobs:
 
       - name: Open or update the weekly broken-links issue
         if: github.event_name == 'schedule' && steps.lychee.outputs.exit_code == '2'
-        uses: peter-evans/create-issue-from-file@v6
+        uses: peter-evans/create-issue-from-file@317443de07254248210a7c9e4ecd6633ed4822fa # v6.1.0
         with:
           issue-number: ${{ steps.existing.outputs.number }}
           title: 'Weekly link check found broken links'

@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Run cspell
-        uses: streetsidesoftware/cspell-action@v9
+        uses: streetsidesoftware/cspell-action@6775881c37fa4d293f36b318316d59d03c839b39 # v9.3.0
         with:
           config: .cspell.json
           # Only show errors, suppress info-level "checked X files" output.
