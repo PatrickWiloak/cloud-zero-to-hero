@@ -530,3 +530,41 @@ Rules for the build:
 - `python3 .github/scripts/check-readme-counts.py --check`
 - `python3 .github/scripts/check-internal-links.py`
 - `bash .github/scripts/validate-frontmatter.sh`
+
+## Q-014: CAPA Argo Workflows note - worked examples for reuse (templateRef) and scheduling (CronWorkflow)
+
+- status: approved
+- added: 2026-12-21
+- source: docs/content-gaps-2026-11-25.md wave 4 item 9 (CAPA: "Argo Workflows, 36% of the exam, has 1,024" notes words; deepen the heaviest domain first, in-depth prose, name the curriculum page); CNCF's CAPA page (https://www.cncf.io/training/certification/capa/, fetched 2026-12-21) lists Argo Workflows at 36%, the largest of the four domains, and points to the curriculum at https://github.com/cncf/curriculum
+- allow: `exams/kubernetes/capa/notes/01-argo-workflows.md`
+
+### Spec
+
+`exams/kubernetes/capa/notes/01-argo-workflows.md` is the note for the exam's largest domain. It names WorkflowTemplate, ClusterWorkflowTemplate and CronWorkflow in a four-bullet list and a one-line key-terms entry each, and has no example of calling a reusable template or of a scheduled workflow, although the guide's own practice-plan lists "Entrypoint, templateRef, WorkflowTemplate, ClusterWorkflowTemplate" and "CronWorkflow, and the concurrency policy options" as study items. Add two sections of teaching prose with a short YAML example each. Do not edit the other CAPA files.
+
+Covered elsewhere: exams/kubernetes/capa/fact-sheet.md (lines 59 and 66 list `templateRef` and CronWorkflow as topics, no explanation), exams/kubernetes/capa/practice-plan.md (lines 17, 29 and 33 name them as checklist items and a lab), exams/kubernetes/capa/flashcards.csv (one-line definitions of WorkflowTemplate, ClusterWorkflowTemplate, CronWorkflow), exams/kubernetes/capa/strategy.md (line 28 names CronWorkflow in a study order), exams/kubernetes/capa/README.md (line 60, a lab idea), exams/kubernetes/capa/scenarios.md (Scenario 7 rejects a CronWorkflow as a polling option; no scenario builds one or reuses a template), resources/practice-questions/cncf-capa.md (questions at lines 138-148, 282-292 and 298-302 test the Forbid policy, `templateRef` with `clusterScope: true` and semaphores as multiple-choice, without a worked manifest), exams/kubernetes/capa/notes/04-argo-events.md (a Sensor creating a Workflow), docs/content-gaps-2026-11-25.md (the review asking for this). Searches for 'templateRef', 'concurrencyPolicy', 'CronWorkflow' and 'WorkflowTemplate' across the repo found no other teaching page. What this adds: a worked manifest and the reasoning for each, on the note a reader studies.
+
+Lines the item builds on (the file has them exactly so):
+> exams/kubernetes/capa/notes/01-argo-workflows.md:9: **Domain 1: Argo Workflows (36%)** - the largest domain.
+> exams/kubernetes/capa/notes/01-argo-workflows.md:20: - **CronWorkflow** - a Workflow on a schedule.
+> exams/kubernetes/capa/notes/01-argo-workflows.md:82: ## Control flow
+> exams/kubernetes/capa/notes/01-argo-workflows.md:92: ## Reliability and lifecycle
+> exams/kubernetes/capa/notes/01-argo-workflows.md:105: **Synchronization** limits concurrency with a `mutex` (one at a time) or `semaphore` (N at a time), backed by a ConfigMap. This is how you stop twenty workflows hammering the same database.
+> exams/kubernetes/capa/notes/01-argo-workflows.md:109: ## Security
+
+Changes:
+- Insert `## Reusing templates: WorkflowTemplate and templateRef` between `## Control flow` and `## Reliability and lifecycle` (keep the `---` separators): when to extract a template, a WorkflowTemplate manifest plus a Workflow that calls one of its templates with `templateRef` (name, template, and `clusterScope` for a ClusterWorkflowTemplate), how that differs from submitting a whole Workflow from a WorkflowTemplate with `workflowTemplateRef`, and the namespace consequence of choosing WorkflowTemplate or ClusterWorkflowTemplate.
+- Insert `## Scheduling: CronWorkflow` after `## Reliability and lifecycle`'s synchronization paragraph (line 105) and before `## Security`: a CronWorkflow manifest with `schedule`, `concurrencyPolicy`, `startingDeadlineSeconds` and a `workflowSpec` that carries a `retryStrategy` and an `onExit` handler, and prose on what each concurrency policy value does and how it differs from the mutex and semaphore in the paragraph above.
+- Fetch the Argo Workflows docs for both topics (https://argo-workflows.readthedocs.io/en/latest/workflow-templates/ and https://argo-workflows.readthedocs.io/en/latest/cron-workflows/) and link them in the sections; every field name, allowed value and default must come from those pages. Leave out any behaviour you cannot read there. Add a line to the note's Related section naming the CNCF curriculum page (https://github.com/cncf/curriculum) the domain follows.
+- Write in prose that explains the reasoning (why a barrier or a policy is chosen), not bullet lists; the YAML must pass `check-code-fences.py`. Do not restate the practice-question scenarios. Bump the frontmatter `last-updated` to the build date.
+
+### Done when
+
+- `grep -qF '## Reusing templates: WorkflowTemplate and templateRef' exams/kubernetes/capa/notes/01-argo-workflows.md`
+- `grep -qF '## Scheduling: CronWorkflow' exams/kubernetes/capa/notes/01-argo-workflows.md`
+- `grep -qF 'workflowTemplateRef' exams/kubernetes/capa/notes/01-argo-workflows.md`
+- `grep -qF 'startingDeadlineSeconds' exams/kubernetes/capa/notes/01-argo-workflows.md`
+- `grep -qF 'argo-workflows.readthedocs.io' exams/kubernetes/capa/notes/01-argo-workflows.md`
+- `python3 .github/scripts/check-code-fences.py`
+- `python3 .github/scripts/check-internal-links.py`
+- `bash .github/scripts/validate-frontmatter.sh`
