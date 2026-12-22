@@ -568,3 +568,37 @@ Changes:
 - `python3 .github/scripts/check-code-fences.py`
 - `python3 .github/scripts/check-internal-links.py`
 - `bash .github/scripts/validate-frontmatter.sh`
+
+## Q-015: ICA traffic management note - add a resilience section (timeouts, retries, circuit breaking, fault injection)
+
+- status: approved
+- added: 2026-12-22
+- source: docs/content-gaps-2026-11-25.md wave 4 item 9 (ICA: "traffic management 715, observability 660" notes words against an active-guide median of 7,443; in-depth prose, name the curriculum page); exams/kubernetes/ica/README.md line 33 lists "Resilience (timeouts, retries, circuit breaking, fault injection)" as an exam area
+- allow: `exams/kubernetes/ica/notes/02-traffic-management-virtualservice-destinationrule.md`, `exams/kubernetes/ica/flashcards.csv`
+
+### Spec
+
+`exams/kubernetes/ica/notes/02-traffic-management-virtualservice-destinationrule.md` lists `retries`, `fault` and `mirror` as one-line route attributes, shows `outlierDetection` as three fields inside a DestinationRule skeleton, and has no section on resilience, although the guide README lists Resilience as its own exam area. Add one section of teaching prose with worked YAML. Vendor pages could not be fetched when this item was written, so the builder fetches them (below); the spec states no vendor default or limit.
+
+Covered elsewhere: exams/kubernetes/ica/scenarios.md (Scenario 6 gives a timeout and retries manifest and Scenario 7 a 50% 7s delay, each as answer-only, with no reasoning about how they interact), exams/kubernetes/ica/fact-sheet.md (lines 69-71 list retries, circuit breakers and fault injection as topics), exams/kubernetes/ica/practice-plan.md (line 62 a circuit-breaker checklist item), exams/kubernetes/ica/flashcards.csv (line 25, outlier detection one-line card), exams/kubernetes/ica/notes/06-multi-cluster-and-ambient-mesh.md (lines 73-82, outlier detection used for locality failover), resources/practice-questions/cncf-ica.md (multiple-choice questions at lines 127-137, 146-155, 343-353 and 506-515 on outlier detection, delay injection, timeouts and connection-pool limits), learn/concepts/service-mesh-explained.md (lines 19 and 56, resilience named in general terms), exams/kubernetes/ckne/notes/03-advanced-traffic-management.md (a different exam's traffic note), resources/architecture-patterns/chaos-engineering-patterns.md (chaos testing generally, no Istio manifests). Searches for 'outlierDetection', 'perTryTimeout', 'circuit break' and 'fault injection' over those folders found no page that explains the settings together. What this adds: one note section that explains how timeout, retry budget and per-try timeout relate, how connectionPool and outlierDetection each limit a client, and how fault injection is used to test them, with a worked manifest each.
+
+Lines the item builds on (the file has them exactly so):
+> exams/kubernetes/ica/notes/02-traffic-management-virtualservice-destinationrule.md:58: - `retries`: attempts and conditions
+> exams/kubernetes/ica/notes/02-traffic-management-virtualservice-destinationrule.md:102: - **Outlier detection**: client-side circuit breaking based on consecutive errors
+> exams/kubernetes/ica/notes/02-traffic-management-virtualservice-destinationrule.md:184: ## Common Patterns
+> exams/kubernetes/ica/notes/02-traffic-management-virtualservice-destinationrule.md:211: ## Common Exam Traps
+
+Changes:
+- Insert `## Resilience: timeouts, retries, circuit breaking and fault injection` between the Sidecar section and `## Common Patterns` (keep the blank-line style the file uses). Cover, in prose that explains the reasoning: a VirtualService route with `timeout`, `retries.attempts`, `perTryTimeout` and `retryOn`, and how the overall timeout bounds all attempts; a DestinationRule `connectionPool` and `outlierDetection` manifest (`consecutive5xxErrors`, `interval`, `baseEjectionTime`, `maxEjectionPercent`) and the difference between limiting load (connection pool) and ejecting bad hosts (outlier detection); a `fault` manifest with `delay` and `abort` and `percentage`, and a short worked test: inject a delay longer than the route's `timeout` and say what the caller sees.
+- Fetch the Istio docs for the topic (https://istio.io/latest/docs/concepts/traffic-management/ , https://istio.io/latest/docs/tasks/traffic-management/fault-injection/ and https://istio.io/latest/docs/reference/config/networking/destination-rule/) and link them in the section. Every field name, allowed value, default and response code stated must be shown by those pages; leave out anything you cannot read there. Add a line to the note's end naming the CNCF curriculum page the Resilience area follows (https://github.com/cncf/curriculum, ICA) if the note has a Related or resources list, else add one line below the new section.
+- Do not copy Scenarios 6 and 7 or the practice-question situations. Add no `- **Term** - definition` bullet lines (they feed the flashcard deck); if the deck changes anyway, run `python3 .github/scripts/build-flashcards.py` and keep the result in `exams/kubernetes/ica/flashcards.csv`. The YAML must pass `check-code-fences.py`.
+
+### Done when
+
+- `grep -qF '## Resilience: timeouts, retries, circuit breaking and fault injection' exams/kubernetes/ica/notes/02-traffic-management-virtualservice-destinationrule.md`
+- `grep -qF 'maxEjectionPercent' exams/kubernetes/ica/notes/02-traffic-management-virtualservice-destinationrule.md`
+- `grep -qF 'istio.io/latest/docs/tasks/traffic-management/fault-injection' exams/kubernetes/ica/notes/02-traffic-management-virtualservice-destinationrule.md`
+- `python3 .github/scripts/check-code-fences.py`
+- `python3 .github/scripts/build-flashcards.py --check`
+- `python3 .github/scripts/check-internal-links.py`
+- `bash .github/scripts/validate-frontmatter.sh`
