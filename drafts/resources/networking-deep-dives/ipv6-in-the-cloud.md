@@ -12,14 +12,14 @@ reading-time: 9 min
 
 Turn on IPv6 in the cloud as **dual-stack**: keep IPv4 and add IPv6 next to it. Give your public edge (load balancer, CDN, DNS) IPv6 first. Leave your private internals on IPv4 until you have a reason to move them.
 
-The reason to do it is not fashion. IPv4 addresses are scarce, public IPv4 addresses cost money on at least one major cloud, and a growing share of mobile and ISP users reach you over IPv6 anyway. The reason to go slowly is that IPv6 changes one habit: **there is no NAT by default, so every address is globally reachable until a firewall says otherwise.**
+The reason to do it is not fashion. IPv4 addresses are scarce, public IPv4 addresses cost money on at least one major cloud, and a growing share of mobile and ISP users reach you over IPv6 anyway. The reason to go slowly is that IPv6 changes one habit: **there is no NAT by default, so a public IPv6 address with a route to the internet is reachable unless a firewall blocks it.**
 
 ## What actually changes
 
 | Topic | IPv4 habit | IPv6 reality |
 |---|---|---|
 | Address supply | Scarce, you plan around it | Effectively unlimited, you stop rationing |
-| Private vs public | Private ranges (RFC 1918) plus NAT | Addresses are globally unique; "private" is a routing and firewall decision |
+| Private vs public | Private ranges (RFC 1918) plus NAT | Public addresses are globally unique; "private" is usually a routing and firewall decision (private IPv6 ranges exist too) |
 | Outbound-only access | NAT gateway | No NAT needed; you block inbound instead |
 | Subnet size | You pick a size to fit your hosts (limits differ by cloud) | Almost always a /64 |
 | DNS record | `A` | `AAAA` (see [DNS explained](../../learn/concepts/dns-explained.md)) |
@@ -34,7 +34,7 @@ All three support dual-stack. The details differ.
 ### AWS
 
 - A VPC can get an IPv6 CIDR from Amazon's pool, from your own range (BYOIP) or from IPAM. With an Amazon-provided CIDR, the VPC gets a **/56** and each subnet gets a **/64** out of it. Other sources can allow other sizes, so check the VPC docs for your case.
-- IPv6 addresses on AWS are globally unique. For **outbound-only** access you use an **egress-only internet gateway**, which allows connections your instances start and blocks connections started from the internet. It is the IPv6 counterpart of what a NAT gateway does for IPv4.
+- Public IPv6 addresses on AWS are globally unique. AWS also offers **private IPv6 addresses** through IPAM, which are never advertised to the internet and cannot reach it directly, even through an egress-only internet gateway. For public ranges, **outbound-only** access you use an **egress-only internet gateway**, which allows connections your instances start and blocks connections started from the internet. It is the IPv6 counterpart of what a NAT gateway does for IPv4.
 - You can run **dual-stack subnets** or **IPv6-only subnets**. An IPv6-only subnet that needs to reach an IPv4-only service uses **DNS64 and NAT64**.
 - Public IPv4 addresses are billed hourly, in use or not. That is a real incentive to put more of the stack on IPv6. Check the current rate on the pricing page before you plan around it.
 
@@ -57,7 +57,7 @@ All three support dual-stack. The details differ.
 
 ### Google Cloud
 
-- You enable IPv6 per **subnet**, as a dual-stack subnet, and choose an **external** or **internal** IPv6 access type.
+- You enable IPv6 per **subnet**, as a **dual-stack** or **IPv6-only** subnet (custom mode VPC networks only), and choose an **external** or **internal** IPv6 access type.
 - Internal IPv6 uses unique local addresses (ULA) from a range allocated to the VPC network. External IPv6 uses globally routable addresses.
 - Each VM with IPv6 gets a small range of addresses, not a single address, so do not assume one VM equals one IPv6 address in firewall rules and logs.
 
@@ -128,7 +128,7 @@ The private tier stays IPv4. You get IPv6 reach for users and you did not touch 
 
     <details>
     <summary>Answer</summary>
-    Addresses are globally unique, so there is nothing to translate. You block inbound connections instead, for example with an egress-only internet gateway on AWS. See: <a href="#the-firewall-trap">The firewall trap</a>
+    Public IPv6 addresses are globally unique, so there is nothing to translate. You block inbound connections instead, for example with an egress-only internet gateway on AWS. See: <a href="#the-firewall-trap">The firewall trap</a>
     </details>
 
 2. What is the safest first step to adopt IPv6 on a public web app?
