@@ -602,3 +602,42 @@ Changes:
 - `python3 .github/scripts/build-flashcards.py --check`
 - `python3 .github/scripts/check-internal-links.py`
 - `bash .github/scripts/validate-frontmatter.sh`
+
+## Q-016: ICA observability note - wire a provider end to end (extensionProviders, Telemetry scoping, a missing-trace checklist)
+
+- status: approved
+- added: 2026-12-27
+- source: docs/content-gaps-2026-11-25.md wave 4 item 9 (ICA: "traffic management 715, observability 660" notes words against an active-guide median of 7,443; in-depth prose, name the curriculum page); exams/kubernetes/ica/README.md line 32 lists "Observability (telemetry, metrics, tracing, access logs)" as an exam area
+- allow: `exams/kubernetes/ica/notes/04-observability-metrics-traces-logs.md`, `exams/kubernetes/ica/flashcards.csv`
+
+### Spec
+
+`exams/kubernetes/ica/notes/04-observability-metrics-traces-logs.md` shows Telemetry resources that name providers (`jaeger`, `otel`) but never shows where a provider is defined, and it does not explain how Telemetry resources at mesh, namespace and workload scope combine. A whole-repo Grep for `extensionProviders` and `extensionProvider` returned no match in any file. Add one section of teaching prose with worked YAML. This session could not fetch vendor pages, so the spec states no vendor default or limit: the builder fetches the pages below and every field name, value, default and behaviour comes from them.
+
+Covered elsewhere: exams/kubernetes/ica/fact-sheet.md (lines 60-64 and 112, Domain 4 topic list naming the Telemetry API, no manifests), exams/kubernetes/ica/practice-plan.md (lines 51-59 and 76, a Week 4 checklist item "Use Telemetry API to customize access logs and trace sampling"), exams/kubernetes/ica/strategy.md (lines 45-46 and 90, one-line Telemetry mentions and the `kubectl logs <pod> -c istio-proxy` step), exams/kubernetes/ica/flashcards.csv (lines 37-39, one-line cards on metrics, tracing and access logs), exams/kubernetes/ica/scenarios.md (line 95, a 503 NR access-log scenario, not about enabling telemetry), exams/kubernetes/ica/notes/03-security-mtls-authn-authz.md (line 208, a 403 RBAC access-log remark), exams/kubernetes/ica/notes/01-istio-architecture-and-control-plane.md (line 5, observability named in the overview), exams/kubernetes/ica/notes/05-installation-istioctl-helm-operator.md (install-time mesh settings), resources/practice-questions/cncf-ica.md (multiple-choice questions on observability), exams/kubernetes/otca/notes/02-collector.md (the OpenTelemetry Collector, a different exam), exams/kubernetes/ckne/notes/05-observability.md (a different exam's observability note), exams/kubernetes/cca/notes/03-service-mesh-and-observability.md (Cilium, a different exam), learn/concepts/service-mesh-explained.md (line-level mesh overview), resources/service-comparison-observability-monitoring.md (tool comparison). What this adds: how a provider is declared in mesh configuration and then selected by Telemetry, how scope and overrides combine, and a short ordered checklist for "I enabled it and see nothing".
+
+Lines the item builds on (the file has them exactly so):
+> exams/kubernetes/ica/notes/04-observability-metrics-traces-logs.md:91: ### Sampling
+> exams/kubernetes/ica/notes/04-observability-metrics-traces-logs.md:114: ### Enable access logs
+> exams/kubernetes/ica/notes/04-observability-metrics-traces-logs.md:180: ## Telemetry API Highlights
+> exams/kubernetes/ica/notes/04-observability-metrics-traces-logs.md:197: Scope by placement: `istio-system` for mesh, app namespace for namespace, with selector for workload.
+> exams/kubernetes/ica/notes/04-observability-metrics-traces-logs.md:199: ## Common Exam Traps
+
+Vendor pages the builder fetches: https://istio.io/latest/docs/tasks/observability/distributed-tracing/telemetry-api/ , https://istio.io/latest/docs/tasks/observability/logs/access-log/ , https://istio.io/latest/docs/reference/config/telemetry/ and https://istio.io/latest/docs/reference/config/istio.mesh.v1alpha1/ (for `extensionProviders`).
+
+Changes:
+- Insert `## Wiring a provider end to end` between the end of `## Telemetry API Highlights` (line 197) and `## Common Exam Traps`, keeping the `---` separators if the file uses them. Cover in prose that explains the reasoning: a `meshConfig.extensionProviders` entry for one tracing provider and one access-log provider, set at install time or in the Istio configuration; the Telemetry resource that selects each by name; why a Telemetry naming an undefined provider produces nothing; how a mesh-wide, a namespace and a workload-selector Telemetry relate (which wins, and what a narrower one inherits or replaces, as the Telemetry reference states); and one worked change, such as raising trace sampling for one workload only.
+- Add a short numbered "enabled it, see nothing" checklist (provider defined, name matches, Telemetry scope matches the workload, application propagates headers, backend reachable from the proxy), each step with the command or field to inspect. Do not restate the existing response-flags table.
+- Link the fetched pages in the section and add one line naming the CNCF curriculum page the Observability area follows (https://github.com/cncf/curriculum, ICA) at the end of the new section.
+- Add no `- **Term** - definition` bullet lines (they feed the flashcard deck); if the deck changes anyway, run `python3 .github/scripts/build-flashcards.py` and keep the result in `exams/kubernetes/ica/flashcards.csv`. The YAML must pass `check-code-fences.py`. Bump the frontmatter `last-updated` only if the file has one.
+
+### Done when
+
+- `grep -qF '## Wiring a provider end to end' exams/kubernetes/ica/notes/04-observability-metrics-traces-logs.md`
+- `grep -qF 'extensionProviders' exams/kubernetes/ica/notes/04-observability-metrics-traces-logs.md`
+- `grep -qF 'istio.io/latest/docs/tasks/observability' exams/kubernetes/ica/notes/04-observability-metrics-traces-logs.md`
+- `grep -qF 'github.com/cncf/curriculum' exams/kubernetes/ica/notes/04-observability-metrics-traces-logs.md`
+- `python3 .github/scripts/check-code-fences.py`
+- `python3 .github/scripts/build-flashcards.py --check`
+- `python3 .github/scripts/check-internal-links.py`
+- `bash .github/scripts/validate-frontmatter.sh`
