@@ -641,3 +641,35 @@ Changes:
 - `python3 .github/scripts/build-flashcards.py --check`
 - `python3 .github/scripts/check-internal-links.py`
 - `bash .github/scripts/validate-frontmatter.sh`
+
+## Q-018: CLF-C02 README - correct the question count and add the analytics services to Domain 3
+
+- status: approved
+- added: 2026-12-29
+- source: docs/content-gaps-2026-11-25.md wave 1 intro and TODO.md "Re-verify the 40 fact-sheets from 12 vendors" (content half only): the README's exam details disagree with AWS's exam guide and with the guide's own fact sheet
+- allow: `exams/aws/foundational/cloud-practitioner-clf-c02/README.md`
+- after: Q-017
+
+### Spec
+
+AWS's CLF-C02 exam guide (https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html, read 2026-12-29) says: "The exam includes 50 questions that affect your score." and "The exam includes 15 unscored questions that do not affect your score." Its Domain 3 page (https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html) titles Task Statement 3.7 "Identify AWS artificial intelligence and machine learning (AI/ML) services and analytics services." and lists Amazon Athena, Amazon Kinesis, AWS Glue and Amazon Quick as analytics examples. The README disagrees twice: it says 65 scored questions, and its Domain 3 bullet leaves out analytics. The fact sheet already says "65 (50 scored + 15 unscored)", and the flashcards agree. A Grep for `analytics`, `unscored` and `50 scored` in the README matched nothing. Passing score 700 and the four domain weights in the README already match the vendor page; leave them. Do not touch duration, cost, language or delivery (the vendor page fetched does not show them) and do not change anything about the exam's availability or version.
+
+Covered elsewhere: exams/aws/foundational/cloud-practitioner-clf-c02/fact-sheet.md (line 11 has the correct "65 (50 scored + 15 unscored)" count; this item does not edit it), exams/aws/foundational/cloud-practitioner-clf-c02/flashcards.csv (line 3 has the correct count), resources/practice-questions/aws-cloud-practitioner.md (practice questions, no exam-detail bullets). This item only brings the README in line with those and with the vendor page.
+
+Lines the item changes (the file has them exactly so):
+> exams/aws/foundational/cloud-practitioner-clf-c02/README.md:11: - **Number of Questions**: 65 scored questions
+> exams/aws/foundational/cloud-practitioner-clf-c02/README.md:38: - Identify AWS artificial intelligence and machine learning (AI/ML) services
+
+Changes:
+- Line 11: change to `- **Number of Questions**: 65 (50 scored and 15 unscored; unscored questions are not identified on the exam)`.
+- Line 38: change to `- Identify AWS artificial intelligence and machine learning (AI/ML) services and analytics services` and add one sub-bullet naming Amazon Athena, Amazon Kinesis, AWS Glue and Amazon Quick as the vendor's analytics examples.
+- Do not edit the Quick Links block (Q-017 adds one line there).
+
+### Done when
+
+- `grep -qF '50 scored and 15 unscored' exams/aws/foundational/cloud-practitioner-clf-c02/README.md`
+- `grep -qF 'and analytics services' exams/aws/foundational/cloud-practitioner-clf-c02/README.md`
+- `grep -qF 'AWS Glue' exams/aws/foundational/cloud-practitioner-clf-c02/README.md`
+- `python3 .github/scripts/build-certs-index.py --check`
+- `python3 .github/scripts/check-internal-links.py`
+- `bash .github/scripts/validate-frontmatter.sh`
