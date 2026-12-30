@@ -648,7 +648,6 @@ Changes:
 - added: 2026-12-29
 - source: docs/content-gaps-2026-11-25.md wave 1 intro and TODO.md "Re-verify the 40 fact-sheets from 12 vendors" (content half only): the README's exam details disagree with AWS's exam guide and with the guide's own fact sheet
 - allow: `exams/aws/foundational/cloud-practitioner-clf-c02/README.md`
-- after: Q-017
 
 ### Spec
 
@@ -663,7 +662,7 @@ Lines the item changes (the file has them exactly so):
 Changes:
 - Line 11: change to `- **Number of Questions**: 65 (50 scored and 15 unscored; unscored questions are not identified on the exam)`.
 - Line 38: change to `- Identify AWS artificial intelligence and machine learning (AI/ML) services and analytics services` and add one sub-bullet naming Amazon Athena, Amazon Kinesis, AWS Glue and Amazon Quick as the vendor's analytics examples.
-- Do not edit the Quick Links block (Q-017 adds one line there).
+- Do not edit the Quick Links block.
 
 ### Done when
 
