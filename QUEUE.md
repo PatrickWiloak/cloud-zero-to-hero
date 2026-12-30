@@ -84,7 +84,7 @@ Cover, using only facts stated in `exams/github/foundations/README.md`, `exams/g
 - added: 2026-11-21
 - after: Q-001
 - source: HashiCorp's certifications page (developer.hashicorp.com/certifications, read 2026-11-21) lists Vault Associate (Vault 1.19 tested); the repo has no Vault guide while its Packer and Nomad guides were relabelled study tracks (no exam)
-- allow: `exams/hashicorp/vault-associate/**`, `exams/hashicorp/README.md`, `docs/certs.json`, `README.md`, `STUDY-HUB.md`, `docs/freshness.md`
+- allow: `exams/hashicorp/vault-associate/**`, `exams/hashicorp/README.md`, `docs/certs.json`, `README.md`, `STUDY-HUB.md`, `docs/freshness.md`, `resources/hands-on-projects/labs-by-cert.md`
 
 ### Spec
 
@@ -94,8 +94,11 @@ Every exam fact (exam name and version, objectives and their numbering, duration
 
 Q-001 adds a line to `exams/hashicorp/README.md` saying the repo has no Vault guide yet: change that line so it links the new guide and only says the Vault Operations Advanced and Terraform Infrastructure Engineer Professional exams have no guide yet.
 
+Adding a cert directory changes the "N of M" count in `resources/hands-on-projects/labs-by-cert.md`: run `python3 .github/scripts/build-lab-map.py` after the guide exists and keep its output (added 2026-12-30: the 12-30 run failed only because this file was outside `allow`).
+
 ### Done when
 
+- `python3 .github/scripts/build-lab-map.py --check`
 - `test -f exams/hashicorp/vault-associate/README.md`
 - `test -f exams/hashicorp/vault-associate/fact-sheet.md`
 - `test -f exams/hashicorp/vault-associate/scenarios.md`
@@ -111,8 +114,9 @@ Q-001 adds a line to `exams/hashicorp/README.md` saying the repo has no Vault gu
 
 ## Q-004: Splunk Core Certified Power User study guide
 
-- status: approved
+- status: proposed
 - added: 2026-11-22
+- result: 2026-12-30 back to proposed: www.splunk.com refuses the loop\'s fetches (the domain is allowed), so the Power User page, blueprint PDF and FAQ cannot be checked. Approve again once the facts can be read some other way, or drop it.
 - source: TODO.md "Other Splunk and Datadog exams not built" (Power User first); Splunk page (splunk.com/en_us/training/certification-track/splunk-core-certified-power-user.html, read 2026-11-22): 65 multiple-choice questions, 60 minutes, USD 130, entry level, no prerequisites, Pearson VUE
 - allow: `exams/splunk/power-user/**`, `exams/splunk/README.md`, `exams/splunk/core-user/fact-sheet.md`, `docs/certs.json`, `README.md`, `STUDY-HUB.md`, `docs/freshness.md`
 
@@ -142,7 +146,7 @@ Exam facts come only from Splunk's own pages: the Power User certification page,
 - status: approved
 - added: 2026-11-22
 - source: TODO.md "Elastic Certified Observability Engineer SKIPPED"; the exam page (elastic.co/training/elastic-certified-observability-engineer-exam) renders client-side, so it was read in a headless browser on 2026-11-22 and the facts are copied into the spec below
-- allow: `exams/elastic/**`, `docs/certs.json`, `README.md`, `STUDY-HUB.md`, `docs/freshness.md`
+- allow: `exams/elastic/**`, `docs/certs.json`, `README.md`, `STUDY-HUB.md`, `docs/freshness.md`, `.github/scripts/build-provider-indexes.py`, `.github/scripts/build-certs-index.py`, `resources/hands-on-projects/labs-by-cert.md`
 
 ### Spec
 
@@ -158,8 +162,11 @@ Exam facts as read on 2026-11-22 (cite the exam page URL; WebFetch returns no bo
 
 Technical notes may use elastic.co/docs and elastic.co/guide. Where the current docs have renamed or replaced an app the objectives name (for example the Uptime app vs Synthetics), say so and teach both, since the stack version is unknown.
 
+A new provider directory needs its index entries: add `elastic` to `PROVIDER_HIGHLIGHTS` and `PROVIDER_EMOJI` in `.github/scripts/build-provider-indexes.py` and to `PROVIDER_NAMES` in `.github/scripts/build-certs-index.py`, shaped like the existing entries (no other change to those scripts). Then run `python3 .github/scripts/build-lab-map.py` and keep its output (added 2026-12-30: the 12-30 run failed only because these files were outside `allow`).
+
 ### Done when
 
+- `python3 .github/scripts/build-lab-map.py --check`
 - `test -f exams/elastic/README.md`
 - `test -f exams/elastic/observability-engineer/README.md`
 - `test -f exams/elastic/observability-engineer/fact-sheet.md`
@@ -402,7 +409,7 @@ Changes:
 - status: approved
 - added: 2026-12-10
 - source: docs/content-gaps-2026-11-25.md wave 3 item 6 (AI-200); Microsoft's AI-200 exam page (learn.microsoft.com/en-us/credentials/certifications/exams/ai-200/, read 2026-12-10) offers "Schedule exam" through Pearson VUE
-- allow: `exams/azure/ai-200/**`, `exams/azure/README.md`, `docs/certs.json`, `README.md`, `STUDY-HUB.md`
+- allow: `exams/azure/ai-200/**`, `exams/azure/README.md`, `docs/certs.json`, `README.md`, `STUDY-HUB.md`, `resources/hands-on-projects/labs-by-cert.md`
 
 ### Spec
 
@@ -434,8 +441,11 @@ Rules for the build:
 - Technical claims in the notes and scenarios link the learn.microsoft.com page that shows them. Put both URLs above under "Official resources" in the README.
 - Then run `python3 .github/scripts/build-certs-index.py`, `python3 .github/scripts/build-provider-indexes.py`, `python3 .github/scripts/build-flashcards.py` and `python3 .github/scripts/check-readme-counts.py --fix`.
 
+Adding a cert directory changes the "N of M" count in `resources/hands-on-projects/labs-by-cert.md`: run `python3 .github/scripts/build-lab-map.py` after the guide exists and keep its output (added 2026-12-30: the 12-30 run failed only because this file was outside `allow`).
+
 ### Done when
 
+- `python3 .github/scripts/build-lab-map.py --check`
 - `test -f exams/azure/ai-200/README.md`
 - `test -f exams/azure/ai-200/fact-sheet.md`
 - `test -f exams/azure/ai-200/practice-plan.md`
