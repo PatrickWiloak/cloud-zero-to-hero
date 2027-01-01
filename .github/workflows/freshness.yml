@@ -27,8 +27,10 @@ jobs:
         run: python3 .github/scripts/check-freshness.py --self-test
 
       - name: Report (advisory)
+        env:
+          DAYS: ${{ inputs.days || '120' }}
         run: |
-          python3 .github/scripts/check-freshness.py --days "${{ inputs.days || '120' }}" --report freshness-report.md
+          python3 .github/scripts/check-freshness.py --days "$DAYS" --report freshness-report.md
           cat freshness-report.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload report
