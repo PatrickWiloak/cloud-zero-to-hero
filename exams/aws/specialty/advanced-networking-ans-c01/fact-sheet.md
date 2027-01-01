@@ -6,7 +6,7 @@ exam-retires: 2026-12-31
 
 # AWS Certified Advanced Networking - Specialty (ANS-C01) - Fact Sheet
 
-> ⚠️ **RETIRING December 31, 2026.** AWS has announced that the exam is being withdrawn after this date and names no replacement.
+> ⚠️ **RETIRED December 31, 2026.** AWS withdrew the exam after this date and names no replacement.
 
 ## Quick Reference
 

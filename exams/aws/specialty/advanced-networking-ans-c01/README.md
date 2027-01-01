@@ -1,8 +1,10 @@
-# AWS Certified Advanced Networking - Specialty (ANS-C01) Exam Guide
+# AWS Certified Advanced Networking - Specialty (ANS-C01) Exam Guide - RETIRED
+
+> **This exam was retired on 2026-12-31.** The vendor no longer offers it ([vendor page](https://aws.amazon.com/certification/certified-advanced-networking-specialty/), checked 2027-01-01). This guide is kept for people who hold the credential.
 
 ## Important Notice
 
-**The ANS-C01 exam retires on December 31, 2026.** Until then it can still be taken; after that date this guide describes a withdrawn exam. AWS has announced that the exam is being withdrawn after this date and names no replacement.
+**The ANS-C01 exam retired on December 31, 2026.** It can no longer be taken; this guide describes a withdrawn exam. AWS withdrew the exam after this date and names no replacement.
 
 Source: [AWS Certified Advanced Networking - Specialty](https://aws.amazon.com/certification/certified-advanced-networking-specialty/)
 
