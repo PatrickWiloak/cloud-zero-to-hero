@@ -59,7 +59,11 @@ Cisco lists four things to judge: **data classification, output format, persona,
 
 ### Poor and better
 
+Poor:
+
 > Here is my config, why is it broken? [full running config]
+
+Better:
 
 > You are a senior network engineer. Two Catalyst 9300 switches running IOS XE have a Layer 2 EtherChannel that stays down. Below is `show etherchannel summary` from both, with hostnames changed and no credentials. List the three most likely causes in order of likelihood. Return a table with columns: cause, evidence in this output, command to confirm. Do not suggest changes that interrupt other ports. If the output is not enough, say what else you need.
 
