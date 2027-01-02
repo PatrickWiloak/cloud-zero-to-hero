@@ -144,7 +144,7 @@ Find the smallest block whose usable hosts (two to the power of the host bits, m
 | Reaches some neighbors but not others | Mask too long on one host. It thinks a neighbor is remote |
 | `% 10.1.1.0 overlaps with GigabitEthernet0/0` | Two router interfaces were given overlapping subnets. IOS refuses |
 | `Bad mask /27 for address 10.1.1.32` | You typed the network or broadcast address as a host address |
-| Address is 169.254.x.x | No DHCP lease arrived |
+| Address is 169.254.x.x, or a Linux host with no IPv4 address | No DHCP lease arrived |
 | Works, then drops at random | Duplicate address. Look for `%IP-4-DUPADDR` |
 
 Private ranges (10/8, 172.16/12, 192.168/16) are not routed on the internet, so those hosts need NAT. Check the second one with care: `172.32.0.1` is **public**.
@@ -277,14 +277,14 @@ The first "no" tells you where the fault is. If 3 works and 4 does not, it is DN
 | Renew DHCP | `ipconfig /release`, then `/renew` | `sudo ipconfig set en0 DHCP` | `nmcli connection up NAME` |
 | Path | `tracert` | `traceroute` | `traceroute` or `tracepath` |
 | DNS lookup | `nslookup` | `dig` or `nslookup` | `dig` or `nslookup` |
-| Clear DNS cache | `ipconfig /flushdns` | `sudo dscacheutil -flushcache` | `resolvectl flush-caches` |
+| Clear DNS cache | `ipconfig /flushdns` | `sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder` | `resolvectl flush-caches` |
 | Wi-Fi details | `netsh wlan show interfaces` | Option-click the Wi-Fi icon | `iw dev wlan0 link`, `nmcli dev wifi` |
 
 ### Reading what you find
 
 | Finding | Meaning |
 |---|---|
-| `169.254.x.x` on any system | DHCP failed. Check the VLAN, the relay and the pool |
+| `169.254.x.x` on Windows or macOS; on Linux often no IPv4 address at all | DHCP failed. Check the VLAN, the relay and the pool |
 | `ip route` shows no `default via` line | Local traffic works, everything else fails |
 | Gateway's MAC missing or incomplete in the ARP table | Layer 2 fault: wrong VLAN, unplugged, wrong subnet |
 | Right address from the wrong subnet | The port is in the wrong VLAN, or a rogue DHCP server answered |
@@ -338,9 +338,10 @@ The server also needs a **route back** to the giaddr address.
 |---|---|---|
 | Leases | `show ip dhcp binding` | Is the client listed? |
 | Pool use | `show ip dhcp pool` | Leased addresses equal to total: the pool is full |
-| Conflicts | `show ip dhcp conflict` | Addresses the server set aside because something answered a ping. Clear with `clear ip dhcp conflict *` |
+| Conflicts | `show ip dhcp conflict` | Addresses the server set aside because something answered a ping, or a client refused the address as a duplicate. Clear with `clear ip dhcp conflict *` |
 | Messages | `show ip dhcp server statistics` | Discovers counted but no offers: no matching pool |
 | Relay | `show ip interface vlan 10` | "Helper address is ..." |
+| Client | `show ip interface brief`, `show dhcp lease` | Method `DHCP` and an address. If it is `unassigned`, check the cable and that `ip address dhcp` is on the right interface |
 | Service | `show running-config \| include service dhcp` | `no service dhcp` turns off both server and relay |
 
 If clients get an address but cannot leave the subnet, the pool is missing `default-router`. If names fail, it is missing `dns-server`. If a static device clashes with a client, its address was never excluded.

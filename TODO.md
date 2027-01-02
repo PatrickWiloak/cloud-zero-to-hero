@@ -7,7 +7,7 @@ Working task list for **cloud-zero-to-hero** (Cloud Zero to Hero, https://cloud.
 ## CCNA v2.0 (2027-01-01)
 
 - [ ] 2027-02-03 (Pat OK first) v1.1 is over: remove `exams/cisco/ccna-200-301/notes/06-v11-only-topics.md` and the "Sitting v1.1" sections, rerun the generators, and mirror the same in gitgood.dev `content/certifications/`.
-- [x] 2027-01-01 CCNA 200-301 guide, questions and deck rewritten for v2.0 (commit in CHANGELOG 2027-01-01); not pushed until the independent review of the gitGood bank is done.
+- [x] 2027-01-01 CCNA 200-301 guide, questions and deck rewritten for v2.0 (commit in CHANGELOG 2027-01-01); ✅ 2027-01-02 fact-checked line by line against Cisco's v2.0 and v1.1 topic PDFs, errors fixed, all 25 practice questions re-solved blind (25 of 25 match), queued for push. Next: the 2027-02-03 cleanup above.
 
 ## llms.txt (2026-12-09)
 

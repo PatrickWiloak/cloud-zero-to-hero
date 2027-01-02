@@ -250,15 +250,31 @@ What to conclude:
 - It has priority 110, which may be higher than the other router's, but the **P is missing**. Without preempt, a router that comes back after a failure does not take over. Add `standby 10 preempt` if it should.
 - `local` always means "this router".
 
+HSRP states:
+
 | State | Meaning |
 |---|---|
-| Init | The interface is down or has no address |
+| Init | HSRP is not running yet, for example because the interface is down |
+| Learn | Waiting to hear the virtual IP from the active router |
 | Listen | Knows the virtual IP, and is neither active nor standby |
 | Speak | Sending hellos, taking part in the election |
 | Standby | Next in line |
 | Active | Forwarding for the virtual IP |
 
-**Both routers say Active.** They cannot hear each other. Look for a VLAN missing from a trunk, an ACL blocking the hellos, different group numbers, or different HSRP versions.
+VRRP has only three states: Init, Backup and Master. Its table has different columns:
+
+```
+R1# show vrrp brief
+Interface          Grp Pri Time  Own Pre State   Master addr     Group addr
+Vl10               10  110 3570       Y  Backup  10.10.10.3      10.10.10.1
+```
+
+- **State** is this router's role. **Master addr** is the router forwarding now, and **Group addr** is the virtual IP.
+- **Pre** shows `Y` without any extra command. **Own** is marked only when this router's real address is the virtual IP, and its priority is then 255.
+- Since preempt is on, a Backup should have a lower priority than the master (or a lower address, if they tie). If it does not, check the other router for `no vrrp 10 preempt`.
+- Newer standards (RFC 9568) say Active where older ones, and this output, say Master.
+
+**Both routers say Active, or both say Master.** They cannot hear each other. Look for a VLAN missing from a trunk, an ACL blocking the hellos, different group numbers, or different protocol versions.
 
 **Highest priority wins, then highest interface IP.** In VRRP, preemption being on means the higher priority router takes over by itself when it returns.
 

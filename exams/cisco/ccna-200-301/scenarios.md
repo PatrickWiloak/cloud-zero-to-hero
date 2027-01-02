@@ -16,7 +16,7 @@ Users say a file server is slow. Pings work. The switch port shows:
 GigabitEthernet1/0/5 is up, line protocol is up (connected)
   Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX
      0 input errors, 0 CRC
-     0 output errors, 6120 collisions
+     914 output errors, 6120 collisions
      914 late collision
 ```
 
@@ -360,7 +360,7 @@ line vty 0 15
  access-class MGMT in
 ```
 
-SSH also needs a hostname, a domain name and an RSA key.
+SSH also needs a hostname, a domain name and an RSA key. For TACACS+ users, the server must return privilege level 15, because exec authorization takes the level from the server.
 
 - **Server off:** after a timeout, `rescue` logs in.
 - **Server on, user rejected:** the login fails, even with `rescue`'s correct local password, unless `rescue` also exists on the server. A reject is an answer.
@@ -383,6 +383,8 @@ Backup, either form:
 R1# copy running-config scp://backup@10.10.50.30/r1.cfg
 R1# copy running-config sftp://backup@10.10.50.30/r1.cfg
 ```
+
+Before the SFTP form, set `ip ssh source-interface` to the interface that reaches the server. Cisco's guide lists it as a required step for the SFTP client.
 
 SW1 as an SCP server:
 

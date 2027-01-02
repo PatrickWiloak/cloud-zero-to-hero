@@ -76,7 +76,7 @@ Two things decide the result: **subnetting speed** and **time spent typing and b
 
 - [ ] A Layer 2 LACP channel, then a Layer 3 one
 - [ ] Three switches in a triangle. Predict the root, root ports and the blocked port **before** you look
-- [ ] Move the root with `root primary`, then with a port cost
+- [ ] Move the root bridge with `root primary`. Then move a root **port** by changing a port cost
 - [ ] PortFast, BPDU guard, root guard, loop guard: trigger each and recover
 
 **Break it:** passive on both sides, one member in a different VLAN, a switch plugged into an edge port.

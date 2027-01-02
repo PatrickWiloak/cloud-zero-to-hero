@@ -20,7 +20,8 @@ vlan 20
 ```
 
 - VLAN 1 exists by default and cannot be deleted. Every port starts in it.
-- An access port assigned to a VLAN that does not exist goes inactive on most switches. If you delete a VLAN, its ports go quiet. `show vlan brief` no longer lists them.
+- If you assign an access port to a VLAN that does not exist, many Catalyst switches create the VLAN for you (`% Access VLAN does not exist. Creating vlan 30`). Do not rely on it: create the VLAN first.
+- If you later **delete** a VLAN, its ports stay assigned to it and go inactive. `show vlan brief` no longer lists them.
 - 802.1Q adds a 4-byte tag holding a 12-bit VLAN ID.
 
 ---
@@ -118,7 +119,7 @@ Group  Port-channel  Protocol    Ports
 ```
 
 - `S` or `R` is Layer 2 or Layer 3. `U` is in use and `D` is down.
-- `P` is bundled. `I` is stand-alone: the port is up, but no LACP partner answered. `s` is suspended: its settings do not match.
+- `P` is bundled. `I` is stand-alone: the port is up, but no LACP partner answered. `s` is suspended: its settings do not match, or, on platforms where `port-channel standalone-disable` is the default, no LACP partner answered.
 - If you expected a routed channel and see `S`, someone forgot `no switchport`.
 
 One flow uses one member link, chosen by a hash. Two 1 Gbps links give 2 Gbps in total but never more than 1 Gbps to a single transfer.
@@ -192,7 +193,7 @@ The switch tells the phone its voice VLAN over CDP or LLDP-MED. The phone tags i
 |---|---|---|
 | 802.3af | PoE | 15.4 W |
 | 802.3at | PoE+ | 30 W |
-| 802.3bt | UPOE, UPOE+ on Cisco switches | 60 W, 90 W |
+| 802.3bt | PoE++, Type 3 and Type 4 (Cisco's UPOE and UPOE+ are the same power levels) | 60 W, 90 W |
 
 - `power inline auto` is the default. `power inline never` turns it off. `power inline static` reserves the power even when nothing is attached.
 - The switch has a **total budget**. When it runs out, a new device is denied power although the port is fine. `show power inline` lists Available, Used and Remaining at the top.
@@ -220,7 +221,7 @@ interface gigabitethernet1/0/20
 
 Plain `spanning-tree portfast` has **no effect on a trunk**. Newer software spells the trunk form `spanning-tree portfast edge trunk`. Use it only toward a host, never toward another switch.
 
-For an appliance that runs LACP, set at least one side to `active`. If the appliance only supports a static bundle, use `mode on`. If the switch side is `active` and the appliance has no LACP, the ports show `I`, not `P`.
+For an appliance that runs LACP, set at least one side to `active`. If the appliance only supports a static bundle, use `mode on`. If the switch side is `active` and the appliance has no LACP, the ports show `I` or `s`, never `P`.
 
 ---
 
@@ -251,7 +252,7 @@ Read each row as "my **Local Intrfce** connects to **Device ID** on its **Port I
 
 Limits to remember:
 
-- Both show **directly connected** devices only. An unmanaged switch in the middle is invisible, and its neighbors appear as if they were directly attached.
+- Both show **directly connected** devices only. An unmanaged switch in the middle does not appear. If it passes the frames on, the devices behind it look directly attached; if it drops them, they are missing.
 - An entry stays until the hold time ends, so a device unplugged a minute ago is still listed.
 - A missing neighbor may just have the protocol turned off. Check the MAC address table before you decide the diagram is wrong.
 - Turn both off on ports facing users you do not trust or a provider. They reveal model, software and addresses.
@@ -313,7 +314,7 @@ monitor capture CAP match ipv4 host 10.10.10.25 any
 monitor capture CAP start
 monitor capture CAP stop
 show monitor capture CAP buffer brief
-monitor capture CAP export flash:cap.pcap
+monitor capture CAP export flash:cap.pcap      ! some releases: export location flash:cap.pcap
 ```
 
 What the patterns mean:
@@ -354,7 +355,7 @@ spanning-tree vlan 20 root secondary
 spanning-tree vlan 30 priority 4096
 ```
 
-- `root primary` sets 24576. If the current root is already at or below that, it goes 4096 lower than the root.
+- `root primary` sets 24576 if that is enough to win. If the current root's priority is lower than that, it goes 4096 below the root's value.
 - `root secondary` sets 28672, which beats the default but not the primary.
 - These commands act **once**, when you type them. They do not defend the position later. Root guard does.
 - If you never set a priority, the lowest MAC address wins, and that is often the oldest switch.

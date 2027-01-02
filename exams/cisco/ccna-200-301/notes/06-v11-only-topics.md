@@ -21,6 +21,8 @@ Topic numbers below are **v1.1** numbers.
 | IPS | Sits in the path and **blocks** attacks. An IDS only watches and alerts |
 | Access point | Bridges Wi-Fi to the wire |
 | Controller | Configures and watches many devices from one place |
+| Endpoint | The user's device: PC, phone, printer, camera |
+| Server | Provides a service to endpoints, such as DNS, DHCP or files |
 | PoE | Power and data on one cable |
 
 ### 1.2 Topology architectures
@@ -33,6 +35,10 @@ Topic numbers below are **v1.1** numbers.
 | SOHO | One box is router, switch, firewall and AP | Home, small office |
 | WAN | Leased line, MPLS, internet VPN | Joining sites |
 | Cloud | Someone else's data center, reached over the internet, a VPN or a private link | On demand |
+
+### 1.3 Shared media and point-to-point
+
+On **shared media** (an old hub, or Wi-Fi) everyone uses the same medium and only one device sends at a time, so Ethernet hubs run half duplex with CSMA/CD and collisions are normal. A **point-to-point** link, such as a PC to a switch port, has one device at each end and runs full duplex with no collisions. Cable types are in [notes 01](01-network-fundamentals.md).
 
 ### 1.5 TCP compared to UDP
 
@@ -56,6 +62,10 @@ Topic numbers below are **v1.1** numbers.
 | Anycast | The **nearest** of several hosts sharing one address | Looks like unicast. Marked with the `anycast` keyword on IOS |
 
 IPv6 has **no broadcast**.
+
+### 1.11 SSID
+
+The **SSID** is the network's name. Each AP radio sends it with its own MAC-style **BSSID**, and many APs can offer the same SSID so clients can roam. Hiding the SSID is not security: clients still reveal the name when they connect.
 
 ### 1.12 VRFs
 
@@ -184,7 +194,7 @@ Know these attacks by description: phishing, spear phishing (one target), whalin
 ### 5.2 and 5.4 Programs, passwords and alternatives
 
 - **User awareness:** short regular messages to everyone. **Training:** formal lessons for a role. **Physical access control:** badges, locks, cameras.
-- **Password policy:** length, no reuse, no sharing, a password manager, lockout after failures.
+- **Password policy:** length, complexity (mixed character types), no reuse, no sharing, a password manager, lockout after failures.
 - **Factors:** something you know, something you have, something you are. Two passwords are **one** factor. A password and a phone prompt are two.
 - **Certificates** prove a device's or person's identity without sending a secret. **Biometrics** cannot be changed if stolen.
 
@@ -251,7 +261,7 @@ Machine learning is the method under both: the system learns patterns from data 
 | 404 | No such resource |
 | 500, 503 | The server failed, or is unavailable |
 
-Authentication types: **Basic** (username and password in Base64, which is not encryption), **bearer token**, **API key**, **OAuth**. REST is stateless: every request carries everything the server needs.
+Authentication types: **Basic** (username and password in Base64, which is not encryption), **bearer token**, **API key**, **OAuth**. Data is usually encoded as **JSON**, sometimes **XML** or YAML. REST is stateless: every request carries everything the server needs.
 
 ### 6.6 Ansible and Terraform
 

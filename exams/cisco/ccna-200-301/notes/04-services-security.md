@@ -43,7 +43,7 @@ aaa accounting exec default start-stop group tacacs+
 username rescue privilege 15 secret Break-Glass
 ```
 
-**The fallback rule.** IOS tries the next method only when the current one gives **no answer**: the server is down, unreachable, or the key is wrong. If the server answers "no", the login fails there. A local user with the right password does **not** get in while the server is healthy.
+**The fallback rule.** IOS tries the next method only when the current one gives **no answer**: the server is down or unreachable, or (with TACACS+) the shared key does not match. If the server answers "no", the login fails there. A local user with the right password does **not** get in while the server is healthy.
 
 - `aaa new-model` takes effect at once on all lines. Create a local user first, and keep your session open while you test from a second one.
 - Put `local` last in every list, so a dead server does not lock you out.
@@ -56,13 +56,24 @@ username rescue privilege 15 secret Break-Glass
 | Authentication and authorization | Separate, so each command can be checked | Combined in one reply |
 | Typical use | Device administration | Wi-Fi, VPN and 802.1X users |
 
+The RADIUS version has the same shape. Set the ports: many IOS releases default to the older 1645 and 1646.
+
+```
+radius server RAD1
+ address ipv4 10.10.50.21 auth-port 1812 acct-port 1813
+ key RadKey
+!
+aaa authentication login default group radius local
+aaa authorization exec default group radius local
+```
+
 Troubleshoot with `test aaa group tacacs+ admin S3cure-Pass legacy`, `show aaa servers`, and `debug aaa authentication`.
 
 ---
 
 ## 4.2 Moving files with SFTP and SCP
 
-Both run over SSH on TCP 22. TFTP and FTP send everything in clear text, which is why v2.0 names only these two.
+Both run over SSH on TCP 22. TFTP and FTP send everything in clear text, and v2.0 no longer lists them.
 
 | | SCP | SFTP |
 |---|---|---|
@@ -90,7 +101,7 @@ If SSH login works but the copy is refused, check three things: `ip scp server e
 - **Integrity:** `verify /md5 flash:image.bin`, compared with the value on Cisco's download page.
 - **Backup first:** `copy running-config scp://user@10.10.50.30/r1.cfg`.
 - **Direction:** the first argument is the source. `copy startup-config running-config` **merges**. It does not replace.
-- **Source address:** `ip ssh source-interface loopback0` when the server's firewall expects one address.
+- **Source address:** `ip ssh source-interface loopback0`. Cisco's guide lists it as a required step before using the SFTP client, and it gives the server's firewall one address to expect.
 
 ---
 
@@ -213,7 +224,7 @@ On IOS: `ip name-server 10.10.50.53` and `ip domain lookup`.
 | IKE (v1, v2) | Authenticates the peers and agrees the keys | UDP 500 |
 | NAT traversal | Wraps ESP in UDP so it survives NAT | UDP 4500 |
 | ESP | Encrypts and authenticates the data | IP protocol 50 |
-| AH | Authenticates only, no encryption. Breaks through NAT | IP protocol 51 |
+| AH | Authenticates only, no encryption. Does not work across NAT | IP protocol 51 |
 
 The order is: IKE builds a protected channel and authenticates the peers with a pre-shared key or certificates, then it negotiates the IPsec security associations that carry the data. IKEv1 calls these phase 1 and phase 2.
 
@@ -222,7 +233,7 @@ The order is: IKE builds a protected channel and authenticates the peers with a 
 | | Tunnel | Transport |
 |---|---|---|
 | Protects | The **whole original packet**, including its IP header | The payload only |
-| Adds | A new outer IP header | Nothing. The original header stays |
+| IP header | A new outer one is added | The original one stays |
 | Use | Gateway to gateway, and remote access | Host to host, or over GRE that already has an outer header |
 
 With private addresses at both sites, you need tunnel mode: the internet must see only the gateways' public addresses.
@@ -250,6 +261,15 @@ Encryption overhead shrinks the usable packet size. If small pings cross the VPN
 | Place | Near the **destination** | Near the **source** |
 
 ### Writing one
+
+Numbered lists are typed line by line in global configuration. A standard one, then an extended one:
+
+```
+access-list 10 permit 10.10.10.0 0.0.0.255
+access-list 110 permit tcp 10.10.10.0 0.0.0.255 any eq 443
+```
+
+Named lists do the same job and are easier to edit:
 
 ```
 ip access-list extended USERS-IN
@@ -332,7 +352,7 @@ arp access-list PRINTERS
 ip arp inspection filter PRINTERS vlan 10
 ```
 
-Turn on snooping first and let clients renew. Otherwise DAI drops everyone.
+Turn on snooping first and let clients renew. Otherwise DAI drops everyone. Untrusted ports are also limited to 15 ARP packets a second by default, and a port that goes over is err-disabled.
 
 ### Storm control
 

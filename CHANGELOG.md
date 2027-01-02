@@ -11,6 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Changed
 
 - **Cisco CCNA (200-301)** now follows the v2.0 exam topics, which Cisco tests from February 3, 2027: README, fact sheet, five domain notes, 12-week plan, 16 lab scenarios, 25 new practice questions and the flashcard deck. Each page says what to do differently if you sit v1.1 by February 2, 2027.
+- Independent fact check 2027-01-02: fixed the missing-VLAN, suspended-member and `root primary` rules, the practice plan's root-port lab and a late-collision counter, and added RADIUS, numbered ACL and VRRP output examples.
 - Removed figures Cisco does not publish (question count, passing score, number of lab items) and corrected older errors, including how administrative distance and longest-prefix match interact, the outside NAT terms, and a link to a dump site.
 
 ### Added

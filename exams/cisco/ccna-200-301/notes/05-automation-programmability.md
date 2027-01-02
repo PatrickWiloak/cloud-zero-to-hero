@@ -127,7 +127,7 @@ snmp-server host 10.10.50.60 version 3 priv monitor
 snmp-server enable traps
 ```
 
-**Polling and traps work together.** Polling draws the graph. Traps tell you at once. A device that loses power cannot send a trap about it, so only polling notices.
+**Polling and traps work together.** Polling draws the graph. Traps tell you at once. A device that loses power usually cannot send a trap about it, so polling is what notices.
 
 ---
 
@@ -218,7 +218,7 @@ sw2 : ok=0  changed=0  unreachable=1  failed=0
 
 | Piece | Value |
 |---|---|
-| Timestamp | `*Jan 14 09:12:04.511`. The `*` means the clock is not trusted, usually because NTP is not in sync |
+| Timestamp | `*Jan 14 09:12:04.511`. The `*` means the clock is not authoritative: never set, or never synchronized. A `.` means it was, but NTP is not synchronized now |
 | Facility | `LINEPROTO`: the part of the system that spoke |
 | Severity | `5` |
 | Mnemonic | `UPDOWN` |

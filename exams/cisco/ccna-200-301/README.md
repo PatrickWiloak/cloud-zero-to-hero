@@ -80,7 +80,7 @@ Half the exam is domains 1 and 2. Get fast at reading `show interfaces`, `show i
 
 ### No longer listed in v2.0
 
-- Topology architectures (two-tier, three-tier, spine-leaf), TCP compared to UDP, VRFs
+- Network component roles, topology architectures (two-tier, three-tier, spine-leaf), TCP compared to UDP, VRFs, and MAC learning as its own topic
 - NTP configuration, QoS per-hop behavior, TFTP and FTP
 - Cisco wireless architectures, AP modes, and WLAN setup in the controller GUI
 - Security program elements and password policy as their own topics

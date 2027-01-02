@@ -1,5 +1,5 @@
 ---
-last-updated: 2027-01-01
+last-updated: 2027-01-02
 ---
 
 # CCNA (200-301) - Fact Sheet
@@ -127,7 +127,7 @@ IP protocol numbers, which are not ports: ICMP 1, TCP 6, UDP 17, ESP 50, AH 51, 
 | Normal VLANs | 1 to 1005 (1002 to 1005 reserved); extended 1006 to 4094 |
 | Default native VLAN | 1, and it must match on both ends |
 | LACP modes | active/active or active/passive form a channel; passive/passive does not |
-| `show etherchannel summary` flags | `SU` Layer 2 in use, `RU` Layer 3 in use, `SD` or `RD` down, `P` bundled, `I` stand-alone, `s` suspended |
+| `show etherchannel summary` flags | `SU` Layer 2 in use, `RU` Layer 3 in use, `SD` or `RD` down, `P` bundled, `I` stand-alone (no LACP partner), `s` suspended |
 | CDP | On by default on most Cisco devices; hello 60 s, hold 180 s |
 | LLDP | Off by default on IOS (`lldp run`); hello 30 s, hold 120 s |
 
