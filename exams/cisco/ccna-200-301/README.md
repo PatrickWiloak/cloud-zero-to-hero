@@ -2,9 +2,11 @@
 
 ## Overview
 
-The CCNA (200-301) is the industry-standard entry-level networking certification. It validates fundamental knowledge of network engineering: IP services, network access (switching, VLANs), IP connectivity (routing), security fundamentals, and network automation / programmability.
+The CCNA (200-301) is Cisco's associate-level networking certification. It covers the day-to-day work of a network engineer: cabling and addressing, switching, routing, network services, security on the access layer, and how networks are now managed with automation and AI.
 
-Despite the rise of cloud, CCNA remains relevant because cloud networking still depends on the same underlying protocols (TCP/IP, BGP, OSPF, VLANs, NAT, ACLs). Cloud engineers, SREs, and platform engineers benefit from CCNA-depth networking knowledge.
+**This guide follows CCNA v2.0**, the version you take from **February 3, 2027**. The exam code stays 200-301. If you have a seat on or before **February 2, 2027**, you are taking v1.1: read [Sitting v1.1 by February 2, 2027?](#sitting-v11-by-february-2-2027) first.
+
+v2.0 moves the exam from describing things to fixing them. Many topic lines now start with "troubleshoot", "diagnose" or "interpret", and Cisco's exam description says you may be asked to evaluate output and recommendations from agentic AI and digital network assistants.
 
 ---
 
@@ -13,127 +15,151 @@ Despite the rise of cloud, CCNA remains relevant because cloud networking still 
 | Detail | Info |
 |---|---|
 | **Exam Code** | 200-301 (CCNA) |
-| **Full Name** | Cisco Certified Network Associate |
+| **Full Name** | Implementing and Administering Cisco Solutions (200-301 CCNA) v2.0 |
 | **Provider** | Cisco |
-| **Format** | Multiple choice + drag-and-drop + simulation lab items |
+| **Format** | Performance-based questions, multiple choice, drag-and-drop |
 | **Duration** | 120 minutes |
-| **Questions** | ~100-120 |
-| **Passing Score** | Cisco does not publish a fixed cut score; commonly cited target: 825/1000 |
-| **Cost** | $300 USD |
+| **Questions** | Not published by Cisco |
+| **Passing Score** | Not published by Cisco |
+| **Cost** | $300 USD, or Cisco Learning Credits |
+| **Languages** | English, Japanese |
 | **Validity** | 3 years |
-| **Delivery** | Pearson VUE testing center or online proctoring |
+| **First v2.0 test day** | February 3, 2027 |
+| **Last v1.1 test day** | February 2, 2027 |
 | **Prerequisites** | None formally |
 
-**[📖 Official CCNA page](https://learningnetwork.cisco.com/s/ccna)**
-**[📖 200-301 Exam Topics](https://learningnetwork.cisco.com/s/ccna-exam-topics)**
+Any question count or passing score you see elsewhere is an estimate. Plan around the 120 minutes, which Cisco does publish.
+
+- **[📖 CCNA v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf)** - the official list this guide is built on
+- **[📖 CCNA v2.0 exam topics (Learning Network)](https://learningnetwork.cisco.com/s/ccna-v2-exam-topics)** - first test day, price, languages and question types
+- **[📖 Get certified before the CCNA refresh](https://blogs.cisco.com/learning/stay-on-track-get-certified-before-the-ccna-refresh)** - Cisco's dates for both versions
 
 ---
 
-## Exam Domains
+## Exam Domains (v2.0)
 
-| # | Domain | Weight |
+| # | Domain | Weight | Notes |
+|---|---|---|---|
+| 1 | Network Infrastructure and Connectivity | 25% | [notes/01](notes/01-network-fundamentals.md) |
+| 2 | Switching and Network Access | 25% | [notes/02](notes/02-network-access-vlans.md) |
+| 3 | IP Routing | 20% | [notes/03](notes/03-ip-connectivity-routing.md) |
+| 4 | Network Services and Security | 20% | [notes/04](notes/04-services-security.md) |
+| 5 | AI, and Network Operations and Management | 10% | [notes/05](notes/05-automation-programmability.md) |
+
+Half the exam is domains 1 and 2. Get fast at reading `show interfaces`, `show interfaces trunk`, `show etherchannel summary` and `show spanning-tree`, and at subnetting, before you polish anything else.
+
+---
+
+## What changed from v1.1
+
+| v1.1 domain | Weight | v2.0 domain | Weight |
+|---|---|---|---|
+| 1. Network Fundamentals | 20% | 1. Network Infrastructure and Connectivity | 25% |
+| 2. Network Access | 20% | 2. Switching and Network Access | 25% |
+| 3. IP Connectivity | 25% | 3. IP Routing | 20% |
+| 4. IP Services | 10% | 4. Network Services and Security (one domain) | 20% |
+| 5. Security Fundamentals | 15% | (merged into 4) | |
+| 6. Automation and Programmability | 10% | 5. AI, and Network Operations and Management | 10% |
+
+### New or deeper in v2.0
+
+- Fiber signal levels, distance and pinouts as faults to diagnose
+- Troubleshooting Windows, macOS and Linux clients, wired and wireless
+- A router as DHCP **server**, not only client and relay
+- Switch ports for specific devices: APs, phones, virtualized hosts, network appliances
+- Checking network documentation against CDP and LLDP output
+- Reading packet capture output and logs
+- **OSPFv3** configuration next to OSPFv2
+- Reading HSRP **and** VRRP status
+- Moving config and software files with **SFTP and SCP**
+- Diagnosing DNS records: A, AAAA, CNAME, MX, NS, PTR
+- **Storm control** and **RA guard**
+- Agentic AI in network operations, and choosing a good prompt for generative AI
+- Comparing device-, cloud-, controller- and automation-based management, and infrastructure as code
+- **Using** Ansible to run commands, where v1.1 only asked you to recognize it
+
+### No longer listed in v2.0
+
+- Topology architectures (two-tier, three-tier, spine-leaf), TCP compared to UDP, VRFs
+- NTP configuration, QoS per-hop behavior, TFTP and FTP
+- Cisco wireless architectures, AP modes, and WLAN setup in the controller GUI
+- Security program elements and password policy as their own topics
+- Overlay, underlay and fabric; northbound and southbound APIs; REST API details; JSON; Terraform
+- BPDU filter; anycast and multicast IPv6 address types by name
+
+Cisco states that related topics may still appear on any exam, so "not listed" means lower priority, not impossible. You still need TCP and UDP to read a packet capture or write an ACL.
+
+---
+
+## Sitting v1.1 by February 2, 2027?
+
+Cisco's last test day for v1.1 is **February 2, 2027**. A v1.1 pass is a full CCNA; the version is not a lesser one.
+
+**Use this guide like this:**
+
+1. Study notes 01 to 05. Nearly all of it is on v1.1 too, apart from the items marked "v2.0 only" below.
+2. Then study [notes/06-v11-only-topics.md](notes/06-v11-only-topics.md). It collects what v1.1 lists and v2.0 dropped.
+3. Use the v1.1 weights: Network Fundamentals 20%, Network Access 20%, IP Connectivity 25%, IP Services 10%, Security Fundamentals 15%, Automation and Programmability 10%.
+
+**Safe to skip for v1.1 (v2.0 only):** OSPFv3 configuration, RA guard, storm control, the SFTP and SCP setup, agentic AI and prompt choice, VRRP output, and the packet capture drills.
+
+**Not sure you will be ready?** Work back from the date. If your practice results are not where you want them about two weeks before your seat, move to v2.0 and carry on. Most of what you learned carries over.
+
+**[📖 CCNA v1.1 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf)** - the official v1.1 list
+
+---
+
+## Who Should Take This
+
+- People starting in networking, help desk, or a network operations center
+- System administrators and cloud engineers who want to understand the network under their workloads
+- Anyone aiming at CCNP, or at the networking specialty exams from the cloud providers
+
+---
+
+## Study Path
+
+Plan on roughly 12 weeks at two to three hours a day if networking is new to you, and less if you already work with switches and routers.
+
+- [ ] [Fact sheet](fact-sheet.md): the tables to memorize
+- [ ] [Notes](notes/): one file per domain
+- [ ] [Practice plan](practice-plan.md): week by week, with labs
+- [ ] [Scenarios](scenarios.md): hands-on configuration and troubleshooting tasks
+- [ ] [Practice questions](../../../resources/practice-questions/cisco-ccna.md): 25 scenario questions
+
+### Lab options
+
+| Tool | Cost | Good for |
 |---|---|---|
-| 1 | Network Fundamentals | 20% |
-| 2 | Network Access | 20% |
-| 3 | IP Connectivity | 25% |
-| 4 | IP Services | 10% |
-| 5 | Security Fundamentals | 15% |
-| 6 | Automation and Programmability | 10% |
+| **Cisco Packet Tracer** | Free with a Cisco Networking Academy account | Most of domains 2, 3 and 4. It simulates IOS, so some commands are missing |
+| **Cisco Modeling Labs (CML)** | Paid, with a free tier that has limits | Real IOS images, packet capture, Ansible against a real CLI |
+| **GNS3 or EVE-NG** | Free software; you supply the images | Same as CML if you have licensed images |
+| **Used Catalyst switch** | Varies | PoE, real cabling faults, fiber optics |
+
+Wireshark and Ansible are both free. Use them: v2.0 names packet captures and Ansible directly.
 
 ---
 
-## Domain Summary
+## Exam Tips
 
-### 1 - Network Fundamentals (20%)
-
-OSI model, TCP/IP stack, network topologies, cable types, IPv4 / IPv6 addressing and subnetting, wireless basics, virtualization concepts (VMs, containers, switches in the cloud).
-
-### 2 - Network Access (20%)
-
-VLANs and trunking (802.1Q), Spanning Tree Protocol (STP, RSTP), EtherChannel (LACP, PAgP), wireless architecture (WLC, autonomous APs, lightweight APs), Layer 2 discovery (CDP, LLDP).
-
-### 3 - IP Connectivity (25%)
-
-Routing fundamentals, static routing, OSPFv2 single-area, default routes, first-hop redundancy (HSRP, VRRP, GLBP at concept level).
-
-### 4 - IP Services (10%)
-
-NAT (static, dynamic, PAT), NTP, DHCP, DNS, SNMP, Syslog, QoS basics, SSH for management.
-
-### 5 - Security Fundamentals (15%)
-
-Access lists (standard, extended, named), port security, AAA (TACACS+, RADIUS), security program elements (user awareness, training, physical security), VPN concepts (site-to-site, remote access), wireless security (WPA2, WPA3, 802.1X).
-
-### 6 - Automation and Programmability (10%)
-
-REST APIs, JSON, SDN (controller-based vs traditional), Cisco DNA Center, Ansible / Puppet / Chef concepts, configuration management at high level.
+1. **Subnet fast.** Addressing sits under troubleshooting, routing, ACL, NAT and OSPF questions alike.
+2. **Read output from the top.** Most troubleshooting questions are answered by one line of a `show` command. Find the line that is wrong before reading the choices.
+3. **Name the layer.** Interface down is layer 1 or 2. Interface up with no reachability is addressing, VLAN, routing or an ACL.
+4. **Know the defaults.** HSRP does not preempt by default and VRRP does. Port security shuts the port by default. Storm control only drops traffic by default. LLDP is off by default.
+5. **Check AI advice like a colleague's.** If a question shows a recommendation from an assistant, compare it with the output given. The evidence wins.
+6. **Practice the commands by hand.** Performance-based questions need you to type configuration, not recognize it.
 
 ---
 
-## Study Materials in This Guide
+## Related Certifications
 
-| File | Description |
-|---|---|
-| [fact-sheet.md](fact-sheet.md) | Reference with subnetting tables, command reference, and high-yield facts |
-| [notes/01-network-fundamentals.md](notes/01-network-fundamentals.md) | OSI, TCP/IP, addressing, subnetting |
-| [notes/02-network-access-vlans.md](notes/02-network-access-vlans.md) | VLANs, trunking, STP, EtherChannel |
-| [notes/03-ip-connectivity-routing.md](notes/03-ip-connectivity-routing.md) | Static routing, OSPF, FHRP |
-| [notes/04-services-security.md](notes/04-services-security.md) | NAT, DHCP, DNS, ACLs, port security, AAA |
-| [notes/05-automation-programmability.md](notes/05-automation-programmability.md) | REST, JSON, SDN, Ansible |
-| [practice-plan.md](practice-plan.md) | 12-week study plan |
-| [scenarios.md](scenarios.md) | 15 lab/simulation scenarios |
-
----
-
-## Recommended Study Time
-
-| Background | Estimated Prep Time |
-|---|---|
-| Networking experience (5+ years), no Cisco | 6-8 weeks |
-| Some networking knowledge, no Cisco | 10-12 weeks |
-| New to networking | 14-18 weeks |
-
-Plan on 1-2 hours daily of theory plus 1 hour of hands-on lab.
-
----
-
-## Lab Setup
-
-You **cannot pass CCNA without hands-on practice**. Free / cheap options:
-
-- **Cisco Packet Tracer** (free, requires Cisco Networking Academy account) - simulator covering most CCNA topics
-- **GNS3** (free) - run real Cisco IOS images (you supply licensed images)
-- **EVE-NG Community** (free) - similar to GNS3, web-based
-
-For physical labs, used Cisco 2900 / 3500 series switches and 1900 / 2900 series routers are inexpensive on the secondary market but unnecessary for exam prep.
+- **[CCNP Enterprise ENCOR (350-401)](../ccnp-enterprise-encor-350-401/)** - the next step in the Cisco track
+- **[CompTIA Network+](../../comptia/network-plus/)** - vendor-neutral, broader and lighter on configuration
+- **[AWS Advanced Networking](../../aws/)** and **[Azure AZ-700](../../azure/az-700/)** - the same protocols applied in the cloud
 
 ---
 
 ## Companion Materials in This Repo
 
 - **[Networking deep dives](../../../resources/networking-deep-dives/)** - hybrid connectivity, multi-cloud networking, DNS, load balancing
-- **[AWS Advanced Networking ANS-C01](../../aws/specialty/advanced-networking-ans-c01/)** - AWS counterpart
-- **[GCP Cloud Network Engineer](../../gcp/cloud-network-engineer/)** - GCP counterpart
-
----
-
-## Exam-Day Tips
-
-1. **Subnetting must be automatic.** Practice until you can subnet IPv4 (/24, /23, /22, /28, /30) in under 30 seconds without paper. The exam doesn't give you a calculator.
-2. **Simulations are weighted heavily.** Cisco includes simulation labs that take 8-15 minutes each. Practice in Packet Tracer until config is muscle memory.
-3. **Watch for "best" answers.** Some multi-choice questions have multiple working answers; Cisco wants the BEST.
-4. **Memorize port numbers**: SSH 22, Telnet 23, DNS 53, DHCP 67/68, HTTP 80, HTTPS 443, SNMP 161/162, Syslog 514, NTP 123.
-5. **Time management.** ~120 minutes for ~110 items including labs. Budget 8-12 minutes for each lab.
-6. **You cannot return to a question** in the CCNA exam once you submit it. Be sure before clicking Next.
-
----
-
-## After CCNA
-
-Common next steps:
-
-- **CCNP Enterprise (350-401 ENCOR + concentration)** - professional-tier, broader and deeper
-- **CCNP Security, Data Center, Service Provider, Collaboration**
-- **CCIE Enterprise** - expert-tier (8-hour lab exam, hardcore)
-- **AWS Advanced Networking Specialty** - cloud networking
-- **Juniper JNCIA / JNCIS** - vendor-neutral networking parallel
+- **[GCP Cloud Network Engineer](../../gcp/cloud-network-engineer/)** - the Google Cloud counterpart

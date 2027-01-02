@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [2027-01-01] - CCNA guide rewritten for v2.0
+
+### Changed
+
+- **Cisco CCNA (200-301)** now follows the v2.0 exam topics, which Cisco tests from February 3, 2027: README, fact sheet, five domain notes, 12-week plan, 16 lab scenarios, 25 new practice questions and the flashcard deck. Each page says what to do differently if you sit v1.1 by February 2, 2027.
+- Removed figures Cisco does not publish (question count, passing score, number of lab items) and corrected older errors, including how administrative distance and longest-prefix match interact, the outside NAT terms, and a link to a dump site.
+
+### Added
+
+- `notes/06-v11-only-topics.md`: the topics v1.1 lists and v2.0 dropped (NTP, QoS, WLAN in the controller GUI, REST, JSON, controllers and more). It can be removed after February 2, 2027.
+
 ## [2026-12-02] - Search index pruned; exam pages link to gitGood practice
 
 ### Changed

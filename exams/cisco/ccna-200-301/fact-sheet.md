@@ -1,6 +1,5 @@
 ---
-last-updated: 2026-05-03
-exam-retires: 2027-02-02
+last-updated: 2027-01-01
 ---
 
 # CCNA (200-301) - Fact Sheet
@@ -8,71 +7,82 @@ exam-retires: 2027-02-02
 ## Quick Reference
 
 **Exam Code:** 200-301
+**Version:** v2.0, from February 3, 2027 (last v1.1 test day: February 2, 2027)
 **Duration:** 120 minutes
-**Format:** Multiple choice + drag-and-drop + simulation/lab items
+**Format:** Performance-based questions, multiple choice, drag-and-drop
+**Question count and passing score:** not published by Cisco
 **Cost:** $300 USD
 **Validity:** 3 years
 
-**[📖 Cisco Learning Network CCNA hub](https://learningnetwork.cisco.com/s/ccna)**
-**[📖 Official 200-301 exam topics](https://learningnetwork.cisco.com/s/ccna-exam-topics)**
+**[📖 CCNA v2.0 exam topics (PDF)](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf)** - official topic list
+**[📖 CCNA v2.0 exam page](https://learningnetwork.cisco.com/s/ccna-v2-exam-topics)** - price, languages, question types
 
 ---
 
-## Domain Weights
+## Domain Weights (v2.0)
 
 | Domain | Weight |
 |---|---|
-| 1.0 Network Fundamentals | 20% |
-| 2.0 Network Access | 20% |
-| 3.0 IP Connectivity | 25% |
-| 4.0 IP Services | 10% |
-| 5.0 Security Fundamentals | 15% |
-| 6.0 Automation and Programmability | 10% |
+| 1.0 Network Infrastructure and Connectivity | 25% |
+| 2.0 Switching and Network Access | 25% |
+| 3.0 IP Routing | 20% |
+| 4.0 Network Services and Security | 20% |
+| 5.0 AI, and Network Operations and Management | 10% |
+
+**Sitting v1.1 by February 2, 2027?** Its weights are Network Fundamentals 20%, Network Access 20%, IP Connectivity 25%, IP Services 10%, Security Fundamentals 15%, Automation and Programmability 10%. Everything on this sheet helps, and [notes/06-v11-only-topics.md](notes/06-v11-only-topics.md) adds what v1.1 lists and v2.0 does not.
 
 ---
 
-## OSI vs TCP/IP
+## Interface faults at a glance
 
-| OSI | TCP/IP | Examples |
-|---|---|---|
-| 7. Application | Application | HTTP, HTTPS, FTP, DNS, SSH |
-| 6. Presentation | Application | TLS, JPEG, ASCII |
-| 5. Session | Application | NetBIOS, RPC |
-| 4. Transport | Transport | TCP, UDP |
-| 3. Network | Internet | IP, ICMP, OSPF, BGP |
-| 2. Data Link | Network Access | Ethernet, PPP, ARP, VLAN, STP |
-| 1. Physical | Network Access | Cables, hubs, signals |
+| What you see | Most likely cause |
+|---|---|
+| `down/down`, notconnect | No cable, wrong cable, far end off, fiber strands swapped, speed mismatch |
+| `administratively down` | `shutdown` is configured |
+| `down/down (err-disabled)` | BPDU guard, port security, storm control shutdown, and others: `show interfaces status err-disabled` |
+| Late collisions on this side | This side is half duplex and the other is full, or the copper run is too long |
+| CRC or FCS errors, runts on this side | This side is full duplex and the other is half; or a bad cable, interference, a dirty fiber |
+| Input errors climb, duplex matches | Cable, connector, transceiver or electrical noise |
+| Rx power below the low threshold | Dirty or bent fiber, too long a run, wrong transceiver |
+| Giants | MTU larger than this interface expects |
+
+Copper Ethernet (Cat 5e and up) runs to 100 m. Multimode fiber covers a building or a campus; single-mode covers kilometers. The transceiver type sets the real limit, and both ends must match in wavelength and fiber type.
 
 ---
 
-## Common Port Numbers (memorize)
+## Common Port Numbers
 
 | Port | Protocol |
 |---|---|
-| 20/21 | FTP (data/control) |
-| 22 | SSH / SCP / SFTP |
-| 23 | Telnet |
-| 25 | SMTP |
-| 53 | DNS |
-| 67/68 | DHCP (server/client) |
-| 69 | TFTP |
-| 80 | HTTP |
-| 110 | POP3 |
-| 123 | NTP |
-| 143 | IMAP |
-| 161/162 | SNMP / SNMP traps |
-| 443 | HTTPS |
-| 514 | Syslog |
-| 636 | LDAPS |
-| 993 | IMAPS |
-| 3389 | RDP |
+| TCP 20/21 | FTP (data/control) |
+| TCP 22 | SSH, SCP, SFTP |
+| TCP 23 | Telnet |
+| TCP 25 | SMTP |
+| TCP 49 | TACACS+ |
+| UDP/TCP 53 | DNS |
+| UDP 67/68 | DHCP (server/client) |
+| UDP 69 | TFTP |
+| TCP 80 / 443 | HTTP / HTTPS |
+| UDP 123 | NTP |
+| UDP 161/162 | SNMP polls / traps and informs |
+| UDP 500 / 4500 | IKE / IPsec NAT traversal |
+| UDP 514 | Syslog |
+| UDP 1812/1813 | RADIUS authentication / accounting |
+| UDP 5246/5247 | CAPWAP control / data |
+
+IP protocol numbers, which are not ports: ICMP 1, TCP 6, UDP 17, ESP 50, AH 51, OSPF 89, VRRP 112.
 
 ---
 
-## IPv4 Subnetting Cheat Sheet
+## IPv4 Subnetting
 
-| CIDR | Mask | # Hosts | Wildcard |
+| CIDR | Mask | Usable hosts | Wildcard |
 |---|---|---:|---|
+| /16 | 255.255.0.0 | 65534 | 0.0.255.255 |
+| /20 | 255.255.240.0 | 4094 | 0.0.15.255 |
+| /21 | 255.255.248.0 | 2046 | 0.0.7.255 |
+| /22 | 255.255.252.0 | 1022 | 0.0.3.255 |
+| /23 | 255.255.254.0 | 510 | 0.0.1.255 |
 | /24 | 255.255.255.0 | 254 | 0.0.0.255 |
 | /25 | 255.255.255.128 | 126 | 0.0.0.127 |
 | /26 | 255.255.255.192 | 62 | 0.0.0.63 |
@@ -80,437 +90,193 @@ exam-retires: 2027-02-02
 | /28 | 255.255.255.240 | 14 | 0.0.0.15 |
 | /29 | 255.255.255.248 | 6 | 0.0.0.7 |
 | /30 | 255.255.255.252 | 2 | 0.0.0.3 |
-| /31 | 255.255.255.254 | 0 (P2P) | 0.0.0.1 |
-| /23 | 255.255.254.0 | 510 | 0.0.1.255 |
-| /22 | 255.255.252.0 | 1022 | 0.0.3.255 |
-| /20 | 255.255.240.0 | 4094 | 0.0.15.255 |
-| /16 | 255.255.0.0 | 65534 | 0.0.255.255 |
+| /31 | 255.255.255.254 | 2 (point-to-point only) | 0.0.0.1 |
+| /32 | 255.255.255.255 | one address (host route) | 0.0.0.0 |
 
-`# Hosts = 2^h - 2` where h is host bits.
+**Block size** = 256 minus the interesting octet of the mask. Count up in blocks from 0 to find the subnet; the broadcast is one less than the next block.
 
-### Quick subnetting trick
-
-For /N where 24 < N < 32:
-
-- Bits in last octet = `N - 24`
-- Block size = `2^(8 - bits_in_last_octet) = 256 - mask_value`
-
-Example: /27 has 3 host-bit borrows; mask = 224; block size = 32. Subnets: 0, 32, 64, 96, 128, 160, 192, 224.
-
-### Reserved IP ranges
-
-- **127.0.0.0/8** - loopback
-- **169.254.0.0/16** - APIPA (link-local)
-- **0.0.0.0** - unspecified / default route
-- **255.255.255.255** - limited broadcast
-
-### Private (RFC 1918)
-
-- **10.0.0.0/8**
-- **172.16.0.0/12** (172.16.x.x - 172.31.x.x)
-- **192.168.0.0/16**
+| Range | Use |
+|---|---|
+| 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 | Private (RFC 1918). 172.16.0.0/12 ends at 172.31.255.255 |
+| 127.0.0.0/8 | Loopback |
+| 169.254.0.0/16 | Link-local. A client showing this did not get a DHCP lease |
+| 224.0.0.0/4 | Multicast |
 
 ---
 
-## IPv6 Basics
+## IPv6
 
-- **128 bits**, written as 8 groups of 4 hex digits.
-- **Compress** consecutive zero groups with `::` (only once per address).
-- **Loopback:** `::1`
-- **Unspecified:** `::`
-- **Link-local:** `fe80::/10`
-- **Unique local:** `fc00::/7` (RFC 4193, like IPv4 private)
-- **Multicast:** `ff00::/8`
-- **Global unicast:** `2000::/3`
+| Type | Prefix |
+|---|---|
+| Global unicast | `2000::/3` |
+| Unique local | `fc00::/7` (in practice `fd00::/8`) |
+| Link-local | `fe80::/10` |
+| Multicast | `ff00::/8` |
+| Loopback / unspecified | `::1/128` / `::/128` |
 
-### EUI-64
-
-Auto-generate the host portion of an IPv6 address from the MAC:
-
-1. Split the 48-bit MAC in half.
-2. Insert `FFFE` in the middle.
-3. Flip the 7th bit of the first byte (universally administered → locally administered).
+- LANs use **/64**. SLAAC does not work on any other length.
+- **Modified EUI-64**: split the MAC in half, insert `fffe`, flip the seventh bit. `0050.56aa.bb01` becomes `0250:56ff:feaa:bb01`.
+- `ipv6 unicast-routing` is off by default. Without it a router forwards no IPv6 and sends no router advertisements.
 
 ---
 
-## Cisco IOS Command Cheat Sheet
+## Switching
 
-### Modes
+| Fact | Value |
+|---|---|
+| Normal VLANs | 1 to 1005 (1002 to 1005 reserved); extended 1006 to 4094 |
+| Default native VLAN | 1, and it must match on both ends |
+| LACP modes | active/active or active/passive form a channel; passive/passive does not |
+| `show etherchannel summary` flags | `SU` Layer 2 in use, `RU` Layer 3 in use, `SD` or `RD` down, `P` bundled, `I` stand-alone, `s` suspended |
+| CDP | On by default on most Cisco devices; hello 60 s, hold 180 s |
+| LLDP | Off by default on IOS (`lldp run`); hello 30 s, hold 120 s |
 
-```
-Switch>                  user EXEC mode
-Switch> enable
-Switch#                  privileged EXEC mode
-Switch# configure terminal
-Switch(config)#          global config
-Switch(config-if)#       interface config
-Switch(config-vlan)#     VLAN config
-Switch(config-router)#   routing protocol config
-```
+### Rapid PVST+
 
-### Common configuration
+| Item | Value |
+|---|---|
+| States | Discarding, learning, forwarding |
+| Roles | Root, designated, alternate, backup |
+| Default priority | 32768 plus the VLAN number; changes in steps of 4096 |
+| `root primary` / `root secondary` | 24576 (or lower if needed to win) / 28672 |
+| Root port choice | Lowest root path cost, then lowest sender bridge ID, then lowest sender port ID |
 
-```bash
-hostname R1
-no ip domain-lookup        # disable DNS lookups for typos
-service password-encryption
-enable secret cisco123
-line console 0
- password cisco
- login
- logging synchronous
-line vty 0 4
- transport input ssh
- login local
-username admin privilege 15 secret cisco
-```
+| Link | Short cost | Long cost |
+|---|---:|---:|
+| 100 Mbps | 19 | 200000 |
+| 1 Gbps | 4 | 20000 |
+| 10 Gbps | 2 | 2000 |
 
-### SSH setup (most common)
+Older switches default to short costs, many newer Catalysts to long. `show spanning-tree summary` tells you which.
 
-```
-hostname R1
-ip domain-name example.com
-crypto key generate rsa modulus 2048
-username admin privilege 15 secret cisco
-line vty 0 4
- transport input ssh
- login local
-exit
-ip ssh version 2
-```
-
-### Interface config
-
-```
-interface gi0/1
- description Uplink to core
- ip address 192.168.1.1 255.255.255.0
- no shutdown
-
-interface vlan 10
- ip address 10.10.10.1 255.255.255.0
- no shutdown
-```
-
-### Static route
-
-```
-ip route 0.0.0.0 0.0.0.0 192.168.1.1               # default route
-ip route 10.0.0.0 255.0.0.0 10.10.10.1
-ip route 10.20.0.0 255.255.0.0 GigabitEthernet0/1   # via interface
-```
-
-### OSPF (single area)
-
-```
-router ospf 1
- router-id 1.1.1.1
- network 10.0.0.0 0.0.255.255 area 0
- network 192.168.1.0 0.0.0.255 area 0
- passive-interface default
- no passive-interface gi0/1
-```
-
-### VLANs (switch)
-
-```
-vlan 10
- name SALES
-vlan 20
- name ENG
-
-interface fa0/1
- switchport mode access
- switchport access vlan 10
-
-interface gi0/1
- switchport mode trunk
- switchport trunk allowed vlan 10,20,30
- switchport trunk native vlan 99
-```
-
-### Inter-VLAN routing on a router (router-on-a-stick)
-
-```
-interface gi0/0.10
- encapsulation dot1q 10
- ip address 10.10.10.1 255.255.255.0
-
-interface gi0/0.20
- encapsulation dot1q 20
- ip address 10.10.20.1 255.255.255.0
-```
-
-### Inter-VLAN routing on L3 switch (SVI)
-
-```
-ip routing
-interface vlan 10
- ip address 10.10.10.1 255.255.255.0
- no shutdown
-
-interface vlan 20
- ip address 10.10.20.1 255.255.255.0
- no shutdown
-```
-
-### EtherChannel
-
-```
-interface range gi0/1 - 2
- channel-group 1 mode active                 # LACP
- ! or "channel-group 1 mode desirable"       # PAgP
- ! or "channel-group 1 mode on"              # static (no negotiation)
-```
-
-### Port security
-
-```
-interface fa0/1
- switchport mode access
- switchport port-security
- switchport port-security maximum 2
- switchport port-security mac-address sticky
- switchport port-security violation restrict   # protect | restrict | shutdown
-```
-
-### NAT (PAT - port address translation)
-
-```
-ip nat inside source list 1 interface gi0/1 overload
-access-list 1 permit 10.0.0.0 0.255.255.255
-interface gi0/0
- ip nat inside
-interface gi0/1
- ip nat outside
-```
-
-### DHCP server on Cisco router
-
-```
-ip dhcp excluded-address 10.10.10.1 10.10.10.10
-ip dhcp pool LAN
- network 10.10.10.0 /24
- default-router 10.10.10.1
- dns-server 8.8.8.8
- lease 7
-```
-
-### NTP client
-
-```
-ntp server 10.0.0.1
-clock timezone EST -5
-clock summer-time EDT recurring
-```
-
-### Syslog
-
-```
-logging host 10.0.0.50
-logging trap informational
-service timestamps log datetime msec
-```
-
-### ACL (access list)
-
-```
-! Standard (1-99): match by source IP only
-access-list 10 permit 10.0.0.0 0.255.255.255
-access-list 10 deny any log
-interface gi0/1
- ip access-group 10 in
-
-! Extended (100-199): match by source, dest, protocol, ports
-access-list 110 permit tcp 10.0.0.0 0.255.255.255 any eq 80
-access-list 110 permit tcp 10.0.0.0 0.255.255.255 any eq 443
-access-list 110 deny ip any any log
-
-! Named ACL (preferred)
-ip access-list extended WEB-ONLY
- permit tcp 10.0.0.0 0.255.255.255 any eq 80
- permit tcp 10.0.0.0 0.255.255.255 any eq 443
- deny ip any any log
-interface gi0/1
- ip access-group WEB-ONLY in
-```
-
-### show / debug commands (high-yield)
-
-```
-show running-config
-show startup-config
-show ip interface brief                      # quick interface status
-show interfaces                              # detailed
-show interfaces gi0/1                        # specific
-show vlan brief
-show vlan id 10
-show interfaces trunk
-show etherchannel summary
-show spanning-tree
-show ip route
-show ip route 192.168.1.0
-show ip ospf
-show ip ospf neighbor
-show ip ospf interface
-show ip protocols
-show ip nat translations
-show ip nat statistics
-show ip dhcp binding
-show port-security
-show port-security interface fa0/1
-show ssh
-show users
-show clock
-show mac address-table
-show cdp neighbors
-show cdp neighbors detail
-show lldp neighbors
-show version
-```
-
----
-
-## Spanning Tree (STP)
-
-- **STP** (802.1D) - blocks redundant paths to prevent loops. Default in older switches; convergence ~30s.
-- **RSTP** (802.1w) - faster convergence (~6s). Default in modern Cisco.
-- **PVST+** - per-VLAN STP. Each VLAN has its own STP topology.
-- **Rapid-PVST+** - per-VLAN RSTP. Cisco default.
-- **MSTP** (802.1s) - groups VLANs into instances.
-
-### Bridge ID and root election
-
-- Bridge ID = priority + MAC. Lowest BID = root.
-- Default priority = 32768. Lower priority wins.
-- `spanning-tree vlan 10 priority 4096` to make a switch the root for VLAN 10.
-- `spanning-tree vlan 10 root primary` (sets priority to 24576 or 4096 less than current root).
-
-### Port roles
-
-- **Root port** - on a non-root switch, the port closest to the root.
-- **Designated port** - on each segment, the port that forwards toward leaf.
-- **Alternate / blocked port** - blocking port to prevent loop.
-
-### Port states
-
-`Disabled → Blocking → Listening → Learning → Forwarding` (STP)
-`Discarding → Learning → Forwarding` (RSTP)
-
-### PortFast
-
-```
-spanning-tree portfast default
-interface fa0/1
- spanning-tree portfast
- spanning-tree bpduguard enable
-```
-
-PortFast skips listening/learning for end-host ports. BPDUguard shuts the port if a BPDU arrives (someone plugged in a switch).
-
----
-
-## OSPF Quick Reference
-
-- **Type:** Link-state
-- **Algorithm:** Dijkstra (SPF)
-- **Cost metric:** Reference bandwidth / interface bandwidth
-- **Default reference bandwidth:** 100 Mbps (so 1Gbps and 10Gbps both end up cost=1; bump with `auto-cost reference-bandwidth 100000`)
-- **Hello interval:** 10s on broadcast, 30s on NBMA
-- **Dead interval:** 4× hello (40s / 120s)
-- **Multicast addresses:** 224.0.0.5 (all OSPF), 224.0.0.6 (DR/BDR)
-- **Router ID:** highest configured loopback IP, else highest active interface IP, or manually with `router-id`
-- **Areas:** Single-area is on CCNA. Backbone is `area 0`. All areas connect to area 0.
-- **Neighbor states:** Down → Init → 2-way → Exstart → Exchange → Loading → Full
-
-### Adjacency requirements (must match)
-
-- Hello / dead intervals
-- Area ID
-- Subnet (same subnet on the same OSPF interface)
-- MTU
-- Authentication (if enabled)
-- Stub flags
-
-If `show ip ospf neighbor` shows stuck in `Init` or `Exstart`, check these.
-
----
-
-## First-Hop Redundancy (concept-level)
-
-| Protocol | Vendor | Notes |
+| Guard | Put it on | When it trips |
 |---|---|---|
-| **HSRP** | Cisco proprietary | Active/standby, virtual MAC `0000.0c07.acXX` |
-| **VRRP** | Open standard (RFC 5798) | Master/backup |
-| **GLBP** | Cisco proprietary | Active/active load balancing |
-
-You won't be asked to configure these in depth on CCNA, just to recognize concepts and choose between them.
+| BPDU guard | Edge ports | Any BPDU arrives: port goes err-disabled |
+| Root guard | Designated ports facing switches that must never be root | A better BPDU arrives: root-inconsistent, recovers by itself |
+| Loop guard | Root and alternate ports | BPDUs stop arriving: loop-inconsistent, recovers by itself |
 
 ---
 
-## Wireless Quick Reference
+## Routing
 
-- **WLC** (Wireless LAN Controller) manages lightweight APs (LWAPP / CAPWAP).
-- **Autonomous AP** has its own config; **Lightweight AP** depends on WLC.
-- **CAPWAP** has separate control (5246) and data (5247) channels.
-- **2.4 GHz** has channels 1, 6, 11 (non-overlapping in US).
-- **5 GHz** has many non-overlapping channels.
-- **Security:** WPA2-PSK (PSK), WPA2-Enterprise (802.1X), WPA3 (newer).
+**Order of decision:** longest prefix match, then lowest administrative distance, then lowest metric. Distance and metric only compare routes to the **same** prefix and length.
+
+| Source | AD | Code |
+|---|---:|---|
+| Connected / local | 0 | C / L |
+| Static | 1 | S |
+| eBGP | 20 | B |
+| EIGRP internal | 90 | D |
+| OSPF | 110 | O |
+| IS-IS | 115 | i |
+| RIP | 120 | R |
+| EIGRP external | 170 | D EX |
+| iBGP | 200 | B |
+| Never used | 255 | |
+
+In `O 10.1.1.0/24 [110/3] via 10.0.0.2`, 110 is the distance and 3 is the metric.
+
+### OSPF
+
+| Item | Value |
+|---|---|
+| Cost | Reference bandwidth (100 Mbps by default) divided by interface bandwidth, minimum 1 |
+| Hello / dead | 10 / 40 s on broadcast and point-to-point |
+| Router ID | Configured, else highest loopback IPv4, else highest active interface IPv4 |
+| DR election | Highest priority (default 1, 0 never), then highest router ID. No preemption |
+| Must match | Area, hello and dead timers, subnet and mask (OSPFv2 broadcast), stub flag, authentication, MTU |
+| Groups | 224.0.0.5 and 224.0.0.6; `ff02::5` and `ff02::6` |
+
+| Stuck state | Look at |
+|---|---|
+| No neighbor | Passive interface, area, timers, subnet, ACL, wrong `network` line |
+| Init | Hellos are one-way |
+| 2-Way | Normal between two DROTHERs |
+| Exstart or Exchange | MTU mismatch |
+| Full, no routes | Network type mismatch, or nothing advertised |
+
+### First hop redundancy
+
+| | HSRP | VRRP |
+|---|---|---|
+| Standard | Cisco | Open |
+| Roles | Active, standby | Master, backup |
+| Default priority | 100 | 100 (255 if it owns the virtual IP) |
+| Preempt by default | **No** | **Yes** |
+| Group address | 224.0.0.2 (v1), 224.0.0.102 (v2) | 224.0.0.18 |
+| Virtual MAC (IPv4) | `0000.0c07.acXX` (v1), `0000.0c9f.fXXX` (v2) | `0000.5e00.01XX` |
 
 ---
 
-## Automation Quick Reference
+## Services and Security
 
-- **REST API:** stateless HTTP-based. GET/POST/PUT/PATCH/DELETE. Body usually JSON.
-- **JSON:** key-value, arrays, nested. Most APIs use it.
-- **YAML:** indentation-based; common for configs (Ansible playbooks).
-- **SDN:** Software-Defined Networking - separate control plane from data plane. Examples: Cisco DNA Center, Cisco SD-WAN, OpenFlow.
-- **Traditional vs SDN:** traditional has distributed control (each device); SDN has centralized control via a controller.
-- **Configuration management:** Ansible (agentless, SSH/network plugins), Puppet (agent-based), Chef (agent-based).
+| Topic | Remember |
+|---|---|
+| AAA method lists | The next method is tried only when a server does not answer. A reject is final |
+| TACACS+ / RADIUS | TCP 49, full body encrypted, separate authorization / UDP 1812 and 1813, only the password hidden |
+| NAT terms | Inside local = the host's own address. Inside global = what the internet sees |
+| Standard ACL | 1 to 99 and 1300 to 1999, source only, place near the destination |
+| Extended ACL | 100 to 199 and 2000 to 2699, place near the source |
+| Every ACL | First match wins, and an unmatched packet is denied |
+| IPsec | ESP encrypts (protocol 50). AH only authenticates (51). Tunnel mode wraps the whole packet |
+| Port security default | Maximum 1 MAC address, violation mode `shutdown` |
+| DHCP snooping | Every port is untrusted until you trust the uplink |
+| DAI | Checks ARP against the snooping table. Static hosts need an ARP ACL or a trusted port |
+| Storm control default | Drops the excess and keeps the port up |
+| RA guard | Blocks router advertisements from ports that should only have hosts |
 
-### Ansible playbook example
+### DNS records
 
-```yaml
-- name: Configure interfaces
-  hosts: routers
-  gather_facts: no
-  tasks:
-    - name: Set hostname
-      cisco.ios.ios_config:
-        lines:
-          - hostname R1
-    - name: Configure GigabitEthernet0/1
-      cisco.ios.ios_config:
-        lines:
-          - description Uplink
-          - ip address 192.168.1.1 255.255.255.0
-          - no shutdown
-        parents: interface GigabitEthernet0/1
+| Record | Holds | Record | Holds |
+|---|---|---|---|
+| A | Name to IPv4 | MX | Mail servers, lowest preference first |
+| AAAA | Name to IPv6 | NS | Name servers for a zone |
+| CNAME | Alias to another name | PTR | Address to name |
+
+---
+
+## Operations
+
+### Syslog severities
+
+| 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| Emergency | Alert | Critical | Error | Warning | Notification | Informational | Debug |
+
+Lower is worse. `logging trap warnings` sends 0 to 4. In `%LINEPROTO-5-UPDOWN`, LINEPROTO is the facility, 5 the severity and UPDOWN the mnemonic.
+
+### SNMP
+
+The manager sends Get, GetNext, GetBulk and Set to UDP 161. The agent sends Trap (no reply) and Inform (acknowledged) to UDP 162. Only v3 adds authentication and encryption.
+
+### Management approaches
+
+| Approach | Where you make the change |
+|---|---|
+| Device-based | On each box, over the CLI or its web page |
+| Controller-based | Once on a controller that pushes to the devices |
+| Cloud-based | In a vendor's cloud dashboard |
+| Automation-based | In scripts and playbooks, such as Ansible |
+| Infrastructure as code | In version-controlled files that describe the wanted state |
+
+---
+
+## Commands worth knowing cold
+
 ```
-
----
-
-## Things candidates commonly forget
-
-- **`no shutdown`** is required after configuring an interface.
-- **`copy running-config startup-config`** to save (or `write memory`).
-- **Wildcard mask** in OSPF / ACL is INVERTED from subnet mask (e.g., 255.255.255.0 → 0.0.0.255).
-- **PortFast / BPDUguard** belong on access ports facing endpoints, not trunks.
-- **Trunk native VLAN** must match on both sides (default 1; common to change to 99 to avoid).
-- **OSPF router-id** sticks until cleared; reload or `clear ip ospf process` to apply changes.
-- **Loopbacks** are always up; useful as router-id source.
-- **`switchport mode access`** on user-facing ports prevents trunk negotiation issues (DTP).
-
----
-
-## High-yield memorization list
-
-- All port numbers in the table above
-- Subnetting: be able to do /24 → /30 quickly without paper
-- OSI vs TCP/IP layers and example protocols at each
-- STP timers (default), port states, bridge ID
-- OSPF metrics, neighbor states, adjacency requirements
-- VLAN trunking with 802.1Q
-- ACL placement: standard near destination, extended near source
-- NAT: inside local / inside global / outside local / outside global terminology
-- AAA: TACACS+ encrypts entire packet; RADIUS only password
+show ip interface brief              show ipv6 interface brief
+show interfaces gi1/0/1              show interfaces status
+show interfaces trunk                show interfaces gi1/0/1 switchport
+show vlan brief                      show mac address-table
+show etherchannel summary            show spanning-tree vlan 10
+show cdp neighbors detail            show lldp neighbors detail
+show power inline                    show interfaces transceiver detail
+show ip route                        show ipv6 route
+show ip ospf neighbor                show ipv6 ospf neighbor
+show ip ospf interface brief         show standby brief
+show vrrp brief                      show ip dhcp binding
+show ip nat translations             show access-lists
+show ip dhcp snooping binding        show ip arp inspection
+show port-security interface gi1/0/1 show storm-control
+show logging                         show running-config | section ospf
+```

@@ -1,247 +1,196 @@
 # CCNA (200-301) - 12-Week Practice Plan
 
-This plan assumes 1.5-2 hours of theory + 1 hour of hands-on lab per day. Adjust if you have less or more networking background.
+This plan follows **CCNA v2.0** (first test day February 3, 2027). It assumes two to three hours a day. Go faster if you already work with switches and routers.
 
-The single biggest factor in passing CCNA is **subnetting fluency** + **simulator hands-on time**.
+Two things decide the result: **subnetting speed** and **time spent typing and breaking configurations**. v2.0 puts troubleshooting first, so most weeks end with a "break it" session. Build something that works, have someone else break it, or break it yourself and come back the next day.
 
----
-
-## Lab setup (do this in week 1, day 1)
-
-- [ ] Install **Cisco Packet Tracer** (free, requires Cisco Networking Academy account)
-- [ ] Optional: **GNS3** or **EVE-NG** if you have Cisco IOS images
-- [ ] Build a baseline topology: 2 routers, 2 L3 switches, 2 L2 switches, 4 end hosts
-- [ ] Save it as your default starting topology - load fresh each lab session
+> **Sitting v1.1 by February 2, 2027?** Use the short plan [at the end](#short-plan-for-v11-by-february-2-2027).
 
 ---
 
-## Week 1 - Networking Fundamentals + Subnetting
+## Lab setup (week 1, day 1)
 
-### Reading
-- [ ] [README.md](./README.md), [fact-sheet.md](./fact-sheet.md) skim
-- [ ] [notes/01-network-fundamentals.md](./notes/01-network-fundamentals.md) deep read
-- [ ] OSI vs TCP/IP layers cold
-
-### Hands-on
-- [ ] In Packet Tracer: build a single-subnet network with two PCs and a switch; ping
-- [ ] Add a router; configure interfaces; ping across router
-- [ ] Practice console / SSH into devices
-
-### Subnetting drills
-- [ ] Daily 30-minute subnetting practice
-- [ ] [subnettingpractice.com](https://subnettingpractice.com) or printed worksheets
-- [ ] Goal: do any /24-/30 subnetting in <30 seconds without paper
+- [ ] Install **Cisco Packet Tracer** (free with a Networking Academy account)
+- [ ] Optional: **Cisco Modeling Labs**, GNS3 or EVE-NG for real IOS. You will want it in weeks 8 and 11
+- [ ] Install **Wireshark**
+- [ ] Build a base topology: 2 routers, 2 Layer 3 switches, 2 Layer 2 switches, 4 PCs. Save it and start each lab from a fresh copy
+- [ ] Start a log: date, what broke, what you saw, what fixed it. This is your best revision material
 
 ---
 
-## Week 2 - More Subnetting + IPv6
+## Week 1 - Interfaces, cables and subnetting
 
-### Reading
-- [ ] [notes/01-network-fundamentals.md](./notes/01-network-fundamentals.md) IPv6 section
+**Read:** [README](./README.md), [fact sheet](./fact-sheet.md), [notes 01](./notes/01-network-fundamentals.md) sections 1.1 to 1.3
 
-### Hands-on
-- [ ] Configure static IPv4 + IPv6 addresses on routers and PCs in Packet Tracer
-- [ ] Configure SLAAC (`ipv6 address autoconfig`)
-- [ ] Verify with `show ipv6 interface`
+- [ ] Two PCs and a switch: ping. Add a router: ping across it
+- [ ] Force a duplex mismatch (one side `duplex full`, the other auto) and watch the counters on both sides
+- [ ] Shut, unplug, and err-disable a port. Compare what `show ip interface brief` says each time
+- [ ] Explain when you would pick a VM and when a container
 
-### Subnetting drills
-- [ ] Continue daily 30 min
-- [ ] Add VLSM (Variable Length Subnet Masking) practice: given a network, design subnets for different host counts
+**Every day for the whole plan:** 15 to 20 minutes of subnetting. Goal by week 4: any /20 to /30 in under 30 seconds.
 
 ---
 
-## Week 3 - Switches and VLANs
+## Week 2 - IPv6 and client troubleshooting
 
-### Reading
-- [ ] [notes/02-network-access-vlans.md](./notes/02-network-access-vlans.md) - VLANs section
+**Read:** notes 01, sections 1.4 and 1.6
 
-### Hands-on
-- [ ] Create VLANs on two switches; assign access ports
-- [ ] Configure 802.1Q trunk between switches
-- [ ] Native VLAN configuration
-- [ ] Verify with `show vlan brief`, `show interfaces trunk`
-- [ ] Add inter-VLAN routing with router-on-a-stick AND with L3 SVI
+- [ ] Configure IPv6 on two LANs with `ipv6 unicast-routing`, one address by hand and one with EUI-64
+- [ ] Let a PC use SLAAC. Then remove `ipv6 unicast-routing` and note what the PC loses
+- [ ] Convert five MAC addresses to EUI-64 on paper, and convert them back
+- [ ] On every computer you own, find the address, gateway, DNS server and ARP table. Learn the command on all three systems
 
-### Self-check
-- [ ] Can I configure access ports and trunks from memory?
-- [ ] Can I diagnose a native VLAN mismatch?
-- [ ] Can I configure inter-VLAN routing both ways?
+**Break it:** wrong mask, wrong gateway, wrong DNS. Name the fault from the client alone.
 
 ---
 
-## Week 4 - STP and EtherChannel
+## Week 3 - DHCP and wireless
 
-### Reading
-- [ ] [notes/02-network-access-vlans.md](./notes/02-network-access-vlans.md) - STP / EtherChannel sections
+**Read:** notes 01, sections 1.5 and 1.7
 
-### Hands-on
-- [ ] In Packet Tracer: create a triangle of 3 switches with redundant links; observe which port is blocked
-- [ ] Identify root bridge, root ports, designated ports, blocked ports
-- [ ] Manipulate root with `spanning-tree vlan X priority`
-- [ ] Configure PortFast and BPDUguard on access ports
-- [ ] Configure LACP EtherChannel between two switches; verify with `show etherchannel summary`
+- [ ] Router as DHCP server for two VLANs, with exclusions
+- [ ] Move the server to another subnet and add a relay
+- [ ] Use a Wi-Fi analyzer app at home: list channels, widths and signal, and find the overlap
+- [ ] Write the WPA2, WPA3 and 6 GHz rules from memory
 
----
-
-## Week 5 - Static Routing
-
-### Reading
-- [ ] [notes/03-ip-connectivity-routing.md](./notes/03-ip-connectivity-routing.md) - Routing fundamentals + Static section
-
-### Hands-on
-- [ ] 3-router topology: configure full reachability with static routes
-- [ ] Add a default route on the edge router
-- [ ] Configure floating static (backup with high AD)
-- [ ] Verify with `show ip route`, `traceroute`
+**Break it:** helper on the wrong interface, no pool for the relay's subnet, full pool, missing `default-router`.
 
 ---
 
-## Week 6 - OSPF Single-Area
+## Week 4 - VLANs, trunks and edge ports
 
-### Reading
-- [ ] [notes/03-ip-connectivity-routing.md](./notes/03-ip-connectivity-routing.md) - OSPF section
+**Read:** [notes 02](./notes/02-network-access-vlans.md), sections 2.1 and 2.2
 
-### Hands-on
-- [ ] 3-router OSPF area 0 topology
-- [ ] Configure router-IDs explicitly
-- [ ] Use loopbacks
-- [ ] Add `passive-interface default` + `no passive-interface` on uplinks
-- [ ] Verify neighbors (`show ip ospf neighbor`)
-- [ ] Diagnose adjacency issue (mismatch hello/dead, area, MTU - simulate one)
-- [ ] Add `default-information originate` for default route
+- [ ] VLANs across two switches, a trunk, an unused native VLAN
+- [ ] Inter-VLAN routing twice: router-on-a-stick, then SVIs
+- [ ] A phone port with a voice VLAN, an access port for a controller-based AP, a trunk for a standalone AP, a trunk for a virtualized host
+- [ ] Read `show power inline` and work out what else fits in the budget
 
-### Self-check
-- [ ] Can I memorize OSPF neighbor states (Down→Init→2-Way→Exstart→Exchange→Loading→Full)?
-- [ ] Can I diagnose stuck-in-EXSTART (MTU mismatch)?
-- [ ] Can I make a router DR with `ip ospf priority`?
+**Break it:** overwrite the allowed list, mismatch the native VLAN, delete a VLAN, take the last port in a VLAN down and look at its SVI.
 
 ---
 
-## Week 7 - IP Services
+## Week 5 - EtherChannel and Rapid PVST+
 
-### Reading
-- [ ] [notes/04-services-security.md](./notes/04-services-security.md) - NAT, DHCP, DNS, NTP, SNMP, Syslog sections
+**Read:** notes 02, sections 2.1 (EtherChannel) and 2.5
 
-### Hands-on
-- [ ] Configure PAT on edge router; verify with `show ip nat translations`
-- [ ] Configure router as DHCP server with excluded addresses
-- [ ] Configure DHCP relay (`ip helper-address`)
-- [ ] Configure NTP client + server
-- [ ] Configure Syslog to a remote server
-- [ ] Configure SNMPv3 with auth and priv
+- [ ] A Layer 2 LACP channel, then a Layer 3 one
+- [ ] Three switches in a triangle. Predict the root, root ports and the blocked port **before** you look
+- [ ] Move the root with `root primary`, then with a port cost
+- [ ] PortFast, BPDU guard, root guard, loop guard: trigger each and recover
+
+**Break it:** passive on both sides, one member in a different VLAN, a switch plugged into an edge port.
 
 ---
 
-## Week 8 - ACLs and Port Security
+## Week 6 - CDP, LLDP and the troubleshooting toolkit
 
-### Reading
-- [ ] [notes/04-services-security.md](./notes/04-services-security.md) - ACL + Port Security sections
+**Read:** notes 02, sections 2.3 and 2.4
 
-### Hands-on
-- [ ] Standard numbered ACL: allow only one subnet
-- [ ] Extended numbered ACL: allow only HTTP/HTTPS to a server
-- [ ] Named extended ACL with insertions
-- [ ] Apply inbound vs outbound on different interfaces
-- [ ] Diagnose: trace why a packet is denied
-- [ ] Configure port security with sticky MACs and shutdown violation
-- [ ] Trigger a violation, recover with errdisable
+- [ ] Draw your lab from CDP output alone, then compare it with the real topology
+- [ ] Turn on LLDP and repeat
+- [ ] Extended ping with a source, and with `df-bit`
+- [ ] In Wireshark: capture a web page, a DNS lookup and a DHCP renewal. Then capture a connection to a closed port and to an address that does not exist, and describe the difference
+
+**Checkpoint:** [scenarios](./scenarios.md) 1 to 8.
 
 ---
 
-## Week 9 - Security Fundamentals + AAA + VPN concepts
+## Week 7 - Routing table and static routes
 
-### Reading
-- [ ] [notes/04-services-security.md](./notes/04-services-security.md) - AAA + VPN + Wireless security
+**Read:** [notes 03](./notes/03-ip-connectivity-routing.md), sections 3.1 and 3.2
 
-### Hands-on
-- [ ] Configure SSH-only access with `transport input ssh`
-- [ ] Configure local users with privilege levels
-- [ ] Configure AAA with RADIUS + local fallback (Packet Tracer has limited RADIUS support)
-- [ ] Configure DHCP snooping concept
-- [ ] Configure DAI (Dynamic ARP Inspection) concept
+- [ ] Three routers with static routes for IPv4 **and** IPv6: default, network, host
+- [ ] A floating static route. Fail the primary, and watch the change
+- [ ] Take ten routing tables from the internet or your lab. For each, pick five addresses and name the route used
 
-### Self-check
-- [ ] TACACS+ vs RADIUS differences
-- [ ] WPA2 vs WPA3
-- [ ] What is 802.1X and where are the three roles?
+**Break it:** missing return route, wrong mask, IPv6 link-local next hop with no interface.
 
 ---
 
-## Week 10 - Wireless + Automation
+## Week 8 - OSPFv2 and OSPFv3
 
-### Reading
-- [ ] [notes/01-network-fundamentals.md](./notes/01-network-fundamentals.md) - Wireless section
-- [ ] [notes/05-automation-programmability.md](./notes/05-automation-programmability.md) full
+**Read:** notes 03, section 3.3
 
-### Hands-on
-- [ ] Configure a WLC in Packet Tracer (basic SSID, security, AP onboarding)
-- [ ] Read sample JSON / YAML; identify keys, values, types
-- [ ] Read a sample Ansible playbook; identify hosts, tasks, modules
-- [ ] Make a REST GET against any public API (httpbin.org, JSONPlaceholder)
+- [ ] OSPFv2 on three routers, once with `network` and once per interface
+- [ ] The same topology with OSPFv3. Try it on a router with no IPv4 address and no router ID
+- [ ] Put four routers on one segment. Find the DR, BDR and DROTHERs, and change them
+- [ ] Set a link to point-to-point on one side only. Look at the neighbor state, then at the routing table
 
-### Self-check
-- [ ] Can I tell apart 2.4 GHz and 5 GHz characteristics?
-- [ ] Do I know REST verbs and common status codes?
-- [ ] Can I identify YAML errors at a glance?
+**Break it:** area, timers, MTU, passive interface, duplicate router ID. Write down the state each one stops in.
 
 ---
 
-## Week 11 - Practice Exams + Weak Areas
+## Week 9 - HSRP, VRRP, NAT and DNS
 
-### Reading
-- [ ] Re-read [fact-sheet.md](./fact-sheet.md) end to end
-- [ ] [scenarios.md](./scenarios.md) - work through all 15
+**Read:** notes 03, section 3.4, and [notes 04](./notes/04-services-security.md), sections 4.3 and 4.4
 
-### Practice exams
-- [ ] Boson ExSim CCNA (paid, considered hardest and best - if budget allows)
-- [ ] Cisco Press CCNA Cert Library practice exams
-- [ ] Free practice on [exam-labs](https://www.examtopics.com/exams/cisco/200-301/)
-- [ ] Score 85%+ on multiple practice exams
-
-### Drill weak areas
-- [ ] Re-read notes for the weak domain
-- [ ] Build a Packet Tracer lab for that topic and complete it under time
+- [ ] HSRP on two switches. Fail the active one. Bring it back with and without preempt
+- [ ] VRRP if your lab supports it. Compare the preempt behavior
+- [ ] Static NAT, a pool, then PAT. Exhaust the pool on purpose
+- [ ] Look up every record type for a domain you know with `nslookup` or `dig`
 
 ---
 
-## Week 12 - Final Review and Schedule
+## Week 10 - Access, file copies, ACLs and VPN
 
-### Reviews
-- [ ] Subnetting: drill until /22, /23, /24, /26, /27, /28, /29, /30 are instant
-- [ ] OSPF: states, adjacency requirements, DR election
-- [ ] STP: roles, states, root election
-- [ ] ACL placement: standard near destination, extended near source
-- [ ] Port numbers (memorize the table in fact-sheet.md)
+**Read:** notes 04, sections 4.1, 4.2, 4.5 and 4.6
 
-### Mock exams
-- [ ] Two full mock exams, timed (120 minutes each)
-- [ ] Score 85%+ on both
-- [ ] Review every wrong answer
-
-### Schedule the exam
-- [ ] Book through [Pearson VUE](https://www.pearsonvue.com/us/en/cisco.html)
-- [ ] Choose testing center or online proctor
-- [ ] Budget for 120 minutes plus 15 minutes check-in
+- [ ] SSH with local users, then AAA with TACACS+ and a local fallback. Test both a dead server and a rejected login
+- [ ] Copy a config to a server with SCP and with SFTP
+- [ ] Standard, extended, numbered and named ACLs. Insert a line in the middle
+- [ ] Write one ACL that blocks DHCP by accident, and find out why
+- [ ] Explain tunnel and transport mode aloud in under a minute
 
 ---
 
-## Daily routine (suggested)
+## Week 11 - Layer 2 security, management and AI
 
-| Time | Activity |
+**Read:** notes 04, section 4.7, and [notes 05](./notes/05-automation-programmability.md)
+
+- [ ] DHCP snooping, then DAI with one static host
+- [ ] Port security in all three violation modes
+- [ ] Storm control and RA guard (real IOS needed, or read the output in the notes)
+- [ ] Send syslog to a server at two different levels, and see what is missing
+- [ ] Install Ansible and run a `show` command against a lab device. Then push two lines and save them
+- [ ] Write a prompt for a real fault, sanitized, with a persona, limits and an output format. Check the answer against your lab and find one thing wrong with it
+
+**Checkpoint:** scenarios 9 to 16.
+
+---
+
+## Week 12 - Review
+
+- [ ] Re-read the [fact sheet](./fact-sheet.md) and write the tables from memory
+- [ ] [Practice questions](../../../resources/practice-questions/cisco-ccna.md), then a timed practice exam from a source that writes its own questions. **Avoid dump sites.** They break the exam agreement, and the answers are often wrong
+- [ ] Read the official exam topics line by line. For each line, say what you would type or look at. Any silence is a study item
+- [ ] Redo every lab in your log that took more than 15 minutes
+- [ ] Book the exam at [Pearson VUE](https://www.pearsonvue.com/us/en/cisco.html)
+
+---
+
+## Ready when
+
+- [ ] Any subnet from /20 to /30 in under 30 seconds
+- [ ] From an empty topology to VLANs, trunks, a channel, SVIs, OSPF and PAT in about 30 minutes, without notes
+- [ ] You can name the OSPF state for five different faults
+- [ ] You find a fault someone else made in under 10 minutes, most of the time
+- [ ] You score well on two timed practice exams in a row that you had not seen before. Cisco does not publish a pass mark, so leave yourself a margin
+
+---
+
+## Short plan for v1.1, by February 2, 2027
+
+For people already part way through. Keep the seat only if you are close to ready.
+
+| Days | Do |
 |---|---|
-| 30 min | Read notes / fact-sheet section |
-| 30 min | Subnetting drills (every day, no exceptions) |
-| 60 min | Hands-on lab in Packet Tracer |
-| 30 min | Practice questions on the day's topic |
+| 1 to 3 | Read the [v1.1 exam topics](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf). Mark every line green, yellow or red |
+| 4 to 10 | Red lines first. Start with IP Connectivity (25%): routing table, static routes, OSPFv2 |
+| 11 to 16 | [notes/06](./notes/06-v11-only-topics.md): NTP, QoS, WLAN in the GUI, security concepts, REST, JSON, controllers |
+| 17 to 20 | VLANs, trunks, EtherChannel, STP, ACLs, NAT by hand |
+| 21 onward | Timed practice exams, then only your weak topics |
 
----
+**Decision point:** two weeks before your seat, take a timed practice exam. If it goes badly, move to v2.0. Check Pearson VUE's rescheduling rules before the date, because late changes can cost the fee.
 
-## Stop signals (when you're ready)
-
-- [ ] Subnetting is automatic - any /22 to /30 in under 30 seconds without paper
-- [ ] You can build a full multi-VLAN, multi-router, OSPF-routed network in Packet Tracer in <30 minutes
-- [ ] You can write extended ACL syntax from memory
-- [ ] You can configure port-security, OSPF, NAT, DHCP, syslog from memory
-- [ ] You score 85%+ on two practice exams in a row
-
-When all are true, schedule the exam.
+On v1.1 you can skip OSPFv3, storm control, RA guard, SFTP and SCP setup, agentic AI, and prompts.

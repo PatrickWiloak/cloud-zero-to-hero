@@ -811,10 +811,10 @@
       "cost": "$300 USD",
       "validity": "3 years",
       "delivery": null,
-      "format": "Multiple choice + drag-and-drop + simulation/lab items",
+      "format": "Performance-based questions, multiple choice, drag-and-drop",
       "languages": null,
       "path": "exams/cisco/ccna-200-301",
-      "notes_count": 5,
+      "notes_count": 6,
       "files": {
         "README.md": true,
         "fact-sheet.md": true,
@@ -822,9 +822,9 @@
         "scenarios.md": true,
         "strategy.md": false
       },
-      "last_updated": "2026-05-03",
+      "last_updated": "2027-01-01",
       "exam_version": null,
-      "exam_retires": "2027-02-02"
+      "exam_retires": null
     },
     {
       "id": "cisco/ccnp-enterprise-encor-350-401",

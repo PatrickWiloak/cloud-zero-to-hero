@@ -4,6 +4,11 @@ Working task list for **cloud-zero-to-hero** (Cloud Zero to Hero, https://cloud.
 
 ---
 
+## CCNA v2.0 (2027-01-01)
+
+- [ ] 2027-02-03 (Pat OK first) v1.1 is over: remove `exams/cisco/ccna-200-301/notes/06-v11-only-topics.md` and the "Sitting v1.1" sections, rerun the generators, and mirror the same in gitgood.dev `content/certifications/`.
+- [x] 2027-01-01 CCNA 200-301 guide, questions and deck rewritten for v2.0 (commit in CHANGELOG 2027-01-01); not pushed until the independent review of the gitGood bank is done.
+
 ## llms.txt (2026-12-09)
 
 - [x] ✅ 2026-12-09 live, 200. Was: 2026-12-10 (Claude) after the deploy, check `curl -sI https://cloud.noblerworks.com/llms.txt` is 200 and the key-facts numbers match the home page; then tick engineering-standards TODO (llms.txt, rule 8).
